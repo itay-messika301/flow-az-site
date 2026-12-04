@@ -6,7 +6,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    
     
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -19,7 +19,7 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Heebo', 'sans-serif'],
+                        sans: ['Satoshi', 'system-ui', 'sans-serif'],
                     },
                     colors: {
                         gemini: {
@@ -90,11 +90,11 @@
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "המדריך השלם לעבודה עם Gemini", "description": "מדריך חינמי בעברית לעבודה עם Google Gemini: כתיבת פרומפטים נכונה, טכניקות מתקדמות, שימושים נפוצים וטיפים פרקטיים.", "inLanguage": "he", "url": "https://flow-az.com/guides/gemini/", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Mor Nissim", "url": "https://flow-az.com/about"}, "publisher": {"@type": "Organization", "name": "Flow", "url": "https://flow-az.com"}}</script>
-</head>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&display=swap" rel="stylesheet"></head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-200 transition-colors duration-300">
 <!-- flow topbar -->
 <style>
-.flow-topbar{position:sticky;top:0;z-index:999;display:flex;align-items:center;justify-content:space-between;gap:12px;direction:rtl;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:rgba(8,12,20,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.12);font-family:'Rubik','Heebo',-apple-system,sans-serif}
+.flow-topbar{position:sticky;top:0;z-index:999;display:flex;align-items:center;justify-content:space-between;gap:12px;direction:rtl;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:rgba(8,12,20,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.12);font-family:'Satoshi',system-ui,-apple-system,sans-serif}
 .flow-topbar a{color:#fff;text-decoration:none;font-size:14.5px;font-weight:600;display:inline-flex;align-items:center;gap:7px}
 .flow-topbar a:hover{text-decoration:underline}
 .flow-topbar .ft-home{opacity:.85;font-weight:500}
@@ -528,9 +528,27 @@
 
         sections.forEach(section => observer.observe(section));
     </script>
+<!-- flow socials -->
+<style>
+.flow-social{direction:rtl;font-family:'Satoshi',system-ui,-apple-system,sans-serif;max-width:680px;margin:40px auto 0;padding:0 16px;text-align:center}
+.flow-social h3{margin:0 0 14px;font-size:19px;font-weight:800;color:inherit}
+.flow-social .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.flow-social a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:15.5px;padding:11px 20px;border-radius:999px;border:1px solid rgba(128,148,180,.45);color:inherit;background:rgba(128,148,180,.08)}
+.flow-social a:hover{border-color:#3B82F6}
+.flow-social a i{width:10px;height:10px;border-radius:50%;flex:none}
+@media print{.flow-social{display:none}}
+</style>
+<div class="flow-social">
+  <h3>בואו נמשיך ביחד 💙</h3>
+  <div class="row">
+    <a href="https://chat.whatsapp.com/Lsso3Pf0vlE8ya2yvNBNpJ" target="_blank" rel="noopener"><i style="background:#25D366"></i>קהילת טכנו-Tips בוואצאפ</a>
+    <a href="https://youtube.com/@MorNissim" target="_blank" rel="noopener"><i style="background:#FF3B30"></i>ערוץ היוטיוב שלי</a>
+    <a href="https://www.instagram.com/mornissim_/" target="_blank" rel="noopener"><i style="background:#E1306C"></i>האינסטגרם שלי</a>
+  </div>
+</div>
 <!-- flow newsletter + tracking -->
 <style>
-.flow-nl{direction:rtl;font-family:'Rubik','Heebo',-apple-system,sans-serif;max-width:680px;margin:48px auto 56px;padding:26px 22px;border-radius:18px;background:rgba(14,19,32,.92);border:1px solid rgba(141,180,240,.3);color:#F4F6FA;box-shadow:0 18px 50px -25px rgba(0,0,0,.6)}
+.flow-nl{direction:rtl;font-family:'Satoshi',system-ui,-apple-system,sans-serif;max-width:680px;margin:48px auto 56px;padding:26px 22px;border-radius:18px;background:rgba(14,19,32,.92);border:1px solid rgba(141,180,240,.3);color:#F4F6FA;box-shadow:0 18px 50px -25px rgba(0,0,0,.6)}
 .flow-nl h3{margin:0 0 6px;font-size:21px;font-weight:800}
 .flow-nl p{margin:0 0 14px;font-size:15px;color:#C3CAD6;line-height:1.6}
 .flow-nl .row{display:flex;flex-wrap:wrap;gap:10px}
