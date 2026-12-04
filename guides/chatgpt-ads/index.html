@@ -1,0 +1,295 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>יצירת מודעות בקליק עם ChatGPT — המדריך המלא — מור נסים | Flow</title>
+<meta name="description" content="מדריך חינמי בעברית ל-OpenAI Ads Manager: פרסום בתוך ChatGPT צעד אחר צעד — מהקמת המודעה הראשונה ועד הדשבורד, התקציב והמדדים.">
+<link rel="canonical" href="https://flow-az.com/guides/chatgpt-ads/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="יצירת מודעות בקליק עם ChatGPT — המדריך המלא">
+<meta property="og:description" content="מדריך חינמי בעברית ל-OpenAI Ads Manager: פרסום בתוך ChatGPT צעד אחר צעד — מהקמת המודעה הראשונה ועד הדשבורד, התקציב והמדדים.">
+<meta property="og:url" content="https://flow-az.com/guides/chatgpt-ads/">
+<meta property="og:image" content="https://flow-az.com/images/flow-logo.png">
+<meta property="og:locale" content="he_IL">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "יצירת מודעות בקליק עם ChatGPT — המדריך המלא", "description": "מדריך חינמי בעברית ל-OpenAI Ads Manager: פרסום בתוך ChatGPT צעד אחר צעד — מהקמת המודעה הראשונה ועד הדשבורד, התקציב והמדדים.", "inLanguage": "he", "url": "https://flow-az.com/guides/chatgpt-ads/", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Mor Nissim", "url": "https://flow-az.com/about"}, "publisher": {"@type": "Organization", "name": "Flow", "url": "https://flow-az.com"}}</script>
+</head><body>
+<!-- flow topbar -->
+<style>
+.flow-topbar{position:sticky;top:0;z-index:999;display:flex;align-items:center;justify-content:space-between;gap:12px;direction:rtl;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:rgba(8,12,20,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.12);font-family:'Satoshi',system-ui,-apple-system,sans-serif}
+.flow-topbar a{color:#fff;text-decoration:none;font-size:14.5px;font-weight:600;display:inline-flex;align-items:center;gap:7px}
+.flow-topbar a:hover{text-decoration:underline}
+.flow-topbar .ft-home{opacity:.85;font-weight:500}
+</style>
+<nav class="flow-topbar" aria-label="ניווט מדריכים">
+  <a href="/guides/">→ לכל המדריכים החינמיים</a>
+  <a class="ft-home" href="https://flow-az.com/">flow-az.com</a>
+</nav>
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap">
+<style>
+  /* Written guide for Mor's video on OpenAI Ads Manager. Same world as her carousels: near-black, sky glow, one blue. */
+  :root {
+    --bg:#05070D; --glow:rgba(62,86,128,.55); --panel:#0E1320; --line:rgba(195,202,214,.18);
+    --ink:#F4F6FA; --soft:#C3CAD6; --dim:#8A93A5; --blue:#8DB4F0; --btn:#3B82F6;
+    --text:'Satoshi',system-ui,-apple-system,sans-serif; --hand:'Caveat', cursive;
+    color-scheme: dark;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--text); font-size:17px; line-height:1.65;
+    background-image: radial-gradient(70% 40% at 100% 0%, var(--glow), transparent 70%); background-repeat:no-repeat; }
+  .wrap { max-width:720px; margin:0 auto; padding-block:48px 64px;
+    padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));
+    display:flex; flex-direction:column; gap:30px; }
+  header { display:flex; flex-direction:column; gap:14px; }
+  .eyebrow { color:var(--blue); font-weight:700; font-size:15px; letter-spacing:.4px; }
+  h1 { margin:0; font-weight:900; font-size:clamp(32px, 8vw, 46px); line-height:1.12; text-wrap:balance; }
+  h1 span { color:var(--blue); }
+  .lead { margin:0; color:var(--soft); font-size:18px; max-width:60ch; }
+  .video { display:flex; flex-direction:column; gap:8px; padding:16px 18px; border-radius:14px;
+    background:rgba(141,180,240,.08); border:1px solid rgba(141,180,240,.25); }
+  .video a { color:var(--ink); font-weight:800; font-size:18px; text-decoration:none; }
+  .video a:hover { color:var(--blue); }
+  .video a:focus-visible { outline:3px solid var(--blue); outline-offset:3px; border-radius:6px; }
+  .video small { color:var(--dim); font-size:14px; }
+
+  .step { display:flex; flex-direction:column; gap:12px; padding-top:24px; border-top:1px solid var(--line); }
+  .step h2 { margin:0; display:flex; align-items:baseline; gap:10px; font-size:24px; font-weight:800; line-height:1.25; text-wrap:balance; }
+  .step h2 .n { color:var(--blue); font-weight:900; flex:none; }
+  .step p { margin:0; color:var(--soft); font-size:16.5px; }
+  .step p b, .step li b { color:var(--ink); }
+  .step ul { margin:0; padding-right:20px; display:flex; flex-direction:column; gap:8px; color:var(--soft); font-size:16.5px; }
+  .tip { margin:0; color:var(--soft); font-size:16px; padding-right:14px; border-right:3px solid var(--blue); }
+  .warn { margin:0; padding:14px 16px; border-radius:12px; background:rgba(255,180,120,.07); border:1px solid rgba(255,180,120,.3); color:var(--soft); font-size:16px; }
+  .warn b { color:var(--ink); }
+  .prompt { position:relative; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 18px 64px; white-space:pre-wrap; font-size:16.5px; line-height:1.7; min-width:0; overflow-wrap:anywhere; }
+  .copy { position:absolute; left:12px; bottom:12px; font:inherit; font-size:15px; font-weight:700; color:#fff; background:var(--btn); border:0; border-radius:999px; padding:9px 20px; cursor:pointer; }
+  .copy:hover { filter:brightness(1.1); }
+  .copy:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+  .copy.done { background:#1F8F5F; }
+  .ph { color:var(--blue); font-weight:600; }
+  .tools { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .tools li { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px; color:var(--soft); font-size:16px; }
+  .tools li b { color:var(--ink); display:block; margin-bottom:2px; font-size:16.5px; }
+  .en { direction:ltr; unicode-bidi:isolate; }
+
+  footer { padding-top:28px; border-top:1px solid var(--line); display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; }
+  footer p { margin:0; font-size:19px; font-weight:700; text-wrap:balance; }
+  .more { display:flex; flex-direction:column; align-items:center; gap:12px; margin-top:12px; }
+  .more-h { color:var(--blue); font-weight:700; font-size:16px; }
+  .social { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+  .social a { display:inline-flex; align-items:center; gap:9px; color:var(--ink); text-decoration:none; font-weight:700; font-size:16px; padding:11px 20px; border-radius:999px; border:1px solid var(--line); background:rgba(244,246,250,.05); }
+  .social a:hover { border-color:var(--blue); }
+  .social a:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
+  .social a i { width:10px; height:10px; border-radius:50%; flex:none; }
+  .sig { font-family:var(--hand); font-size:40px; color:var(--ink); direction:ltr; line-height:1; }
+  .sig a { color:inherit; text-decoration:none; }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+</style>
+
+<main class="wrap" dir="rtl" lang="he">
+  <header>
+    <div class="eyebrow">המדריך המלא 📣</div>
+    <h1>יצירת מודעות בקליק <span>עם ChatGPT.</span></h1>
+    <p class="lead">OpenAI הכניסו מודעות לתוך ChatGPT, וכל אחד מכם יכול להעלות מודעה ראשונה לעסק תוך כמה דקות — בלי קמפיינר ובלי טובות מאף אחד. הנה כל התהליך, שלב אחרי שלב.</p>
+    <div class="video">
+      <a href="https://youtu.be/2CDx5esSbCE" target="_blank" rel="noopener">לצפייה בסרטון המלא ביוטיוב ←</a>
+      <small>המדריך הזה מבוסס על הסרטון, שהוקלט כשהכלי עוד בגרסת בטא. הכלי ממשיך להתפתח, אז יכול להיות שאצלכם דברים ייראו קצת אחרת.</small>
+    </div>
+  </header>
+
+  <section class="step">
+    <h2>רגע, למה בכלל לפרסם בצ'אט?</h2>
+    <p>פעם חיפשנו הכל בגוגל וקיבלנו מודעות בין תוצאות החיפוש. אחר כך התרגלנו למודעות בסטוריז באינסטגרם ובפיד של פייסבוק. והיום? אנחנו מחפשים הכל ומתייעצים על הכל עם הצ'אט — גם שאלות עסקיות, גם שאלות אישיות.</p>
+    <p>עד עכשיו, מי שרצה להופיע בתשובות של הצ'אט היה צריך להתאים את הנכסים הדיגיטליים שלו לבינה מלאכותית (יש לי סרטון שלם על זה בערוץ). עכשיו OpenAI פתחו את הדלת גם למי שמשלם: אתם מחפשים חיפוש פשוט, ובין התשובות הראשונות מופיעות מודעות שתואמות את החיפוש שלכם, עם סימון "ממומן". בסרטון אני מראה דוגמה אמיתית: חיפשתי המלצה על מקום לשחיית תינוקות, והתוצאה הראשונה הייתה מודעה — כולל ציונים, שעות פתיחה ואפשרות לחייג. עבודה שמכוונת ממש לסגירת עסקה.</p>
+    <p>בשלב הזה המודעות מוצגות למשתמשים החינמיים ולמשתמשי Go — כלומר למנויים הזולים יותר. בהמשך יכול להיות שזה יגיע גם למנויים הכבדים.</p>
+  </section>
+
+  <section class="step">
+    <h2>מה צריך לפני שמתחילים</h2>
+    <ul>
+      <li><b>חשבון OpenAI</b> — אותו חשבון שאתם מתחברים איתו ל-ChatGPT.</li>
+      <li><b>לינק שהמודעה תוביל אליו</b> — האתר שלכם, דף נחיתה של קורס, ואפילו עמוד אינסטגרם. כל אחד והחושבים שלו.</li>
+      <li><b>כרטיס אשראי</b> — ולא חייב להיות אותו כרטיס שמשלם על המנוי שלכם ל-ChatGPT.</li>
+      <li><b>תקציב מינימלי</b> — המערכת לא נותנת להעלות קמפיין מתחת ל-25 דולר. ניסיתי לשים דולר אחד, והיא מיד הקפיצה את המינימום.</li>
+    </ul>
+  </section>
+
+  <section class="step">
+    <h2><span class="n">1</span>נכנסים ל-Ads Manager</h2>
+    <p>גולשים אל <b class="en">ads.openai.com</b> ומתחברים עם החשבון הקיים שלכם ל-OpenAI. זהו, אתם בפנים. נכון להקלטת הסרטון ה-Ads Manager עדיין בגרסת בטא, אז דברים יתווספו עם הזמן — אבל המהות נשארת אותה מהות.</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="n">2</span>מקבלים מודעה מוכנה מהאתר שלכם</h2>
+    <p>כבר בכניסה המערכת מציעה: שימו את כתובת האתר שלכם, ותקבלו הדגמה של איך מודעה תיראה עבורכם. היא בונה את הכל לבד, בהתבסס על האתר בלבד — אני לא עשיתי שום דבר מעבר.</p>
+    <p>את התצוגה המקדימה אפשר כמובן לערוך: שם המפרסם, הכותרת, תת-הכותרת והקופי של המודעה עצמה. ומי שמכיר את העבודה עם ה-Business Manager של Meta יודע שזה טיפה מורכב — פה זה הרבה יותר אינטואיטיבי. המערכת אפילו כותבת שהיא ממליצה על הקמפיין בהתבסס על העסק שלכם, ומציעה להעלות אותו במקום.</p>
+    <p class="tip">המודעות בצ'אט מסומנות כממומנות (תראו את הסימון החדש על התשובות). מה שאתם בונים פה זה בדיוק מה שהגולשים יראו.</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="n">3</span>מגדירים את פרטי הקמפיין</h2>
+    <ul>
+      <li><b>מטרה (Objective):</b> מה מודדים — הקלקות או הגעה (Reach).</li>
+      <li><b>מיקומים:</b> ברירת המחדל היא ארצות הברית — שנו לישראל. ושימו לב, זה לא רק ברמת מדינה אלא גם ברמת מחוזות: אפשר לכוון לדרום, למרכז, לצפון, לתל אביב. מאוד מאוד אינטואיטיבי.</li>
+      <li><b>תקציב:</b> בוחרים בין תקציב יומי לתקציב כולל לקמפיין, ואפשר לשנות איך שרוצים. זכרו: המינימום הוא 25 דולר.</li>
+      <li><b>אסטרטגיה:</b> מקסימום תוצאות באופן אוטומטי, או עבודה ידנית.</li>
+    </ul>
+    <p class="warn"><b>לפני שממשיכים:</b> המודעה בסוף מפנה בהקלקה למקום מסוים. ודאו שהלינק תקין ושהכל נבדק כמו שצריך. חבל לשלם על קליקים שמגיעים לדף שבור.</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="n">4</span>אימות וחשבון מודעות</h2>
+    <p>כשלוחצים Continue, המערכת מעבירה אתכם להזדהות במייל — היא לא רוצה שמישהו שמחובר חלילה לחשבון שלכם יבצע פעולות בשמכם. ודאו שהמייל מתקבל ואשרו.</p>
+    <p>בשלב הזה גם בוחרים על איזה חשבון מודעות עובדים: החשבון האישי שאתם כבר מחוברים אליו, או חשבון אחר. בהמשך מגדירים גם מטבע ומדינה.</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="n">5</span>מוסיפים אמצעי תשלום</h2>
+    <p>לוחצים Continue to billing ומוסיפים כרטיס אשראי. כמה דברים חשובים לדעת:</p>
+    <ul>
+      <li>בהוספת הכרטיס נלקחים <b>50 דולר כהחזקת מסגרת</b> — לא בהכרח תראו את זה מיד, אלא רק אחרי כשמונה ימים, כמו שכתוב שם.</li>
+      <li>זה <b>לא חייב להיות הכרטיס שמשלם על המנוי</b> שלכם — חשוב לזכור.</li>
+      <li><b>אפשר להתחרט:</b> גם אחרי שממשיכים, אפשר לעצור את הקמפיין אחר כך.</li>
+      <li>בזמן ההקלטה הופיע שם <b>קידום למצטרפים</b> עם קרדיט לפרסום — שווה לבדוק מה מוצע אצלכם, המבצעים משתנים.</li>
+    </ul>
+    <p>מרגע שתאשרו — האשראי יחויב והקמפיין יתחיל לרוץ ברמת החיפושים. בעיניי זה סופר נכון וחכם: זו עוד פלטפורמה נהדרת, כל סוכנויות השיווק כבר שם, וזה כל כך קל שאתם מגיעים לזה לגמרי בלי קמפיינר.</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="n">6</span>מכירים את הדשבורד</h2>
+    <p>חשבון המודעות שלכם ב-Ads Manager של OpenAI מאוד מזכיר את Meta, רק פשוט יותר:</p>
+    <ul>
+      <li><b>הפעלה וכיבוי</b> של כל מודעה בלחיצה, עם סטטוס, מה נשאר ומה צריך לעשות.</li>
+      <li><b>כל המדדים</b> במקום אחד: מעורבות, חשיפות, הוצאה (Spend), CTR — הכל בצורה שפשוט רואים בפשטות.</li>
+      <li><b>קמפיין, קבוצות ומודעות:</b> הקמפיין הוא המטרייה הגדולה, ותחתיו קבוצות מודעות ומודעות שונות. לדוגמה: קמפיין אחד שמביא ארגונים לסגור איתי הרצאות וסדנאות, ותחתיו חמש מודעות שונות. מחליפים טקסט, תמונות, הצעות — ורואים מה ממיר יותר.</li>
+      <li><b>מסננים</b> וחיפוש מודעות לפי טווח תאריכים, כדי לראות איך הן עבדו.</li>
+      <li><b>תפריט צד</b> שמרכז הכל: משימות שעוד לא עשיתם, ביצועים בשבעה ימים, שבועיים, 30 יום או כל טווח שתבחרו.</li>
+      <li><b>יצירה והעלאה:</b> מודעה חדשה, קבוצת מודעות, קמפיין חדש — ואפילו העלאה ב-Bulk, חבילה אחת מסודרת. מבחינתי משהו מדהים.</li>
+    </ul>
+    <p>ומה יפה? אם בפייסבוק היינו צריכים ליצור את המודעות בעצמנו, פה אנחנו בכלי ג'נרטיבי — הוא יוצר את המודעות בשבילנו. רוצים משהו? פשוט כותבים את זה במילים פשוטות: מה צריך לעשות, מה צריך לראות, איך זה ייראה.</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="n">7</span>הטיפ שלי: לא מסתפקים במודעה האוטומטית</h2>
+    <p>זה שהמערכת לוקחת את האתר שלכם ויוצרת מודעה בעצמה — זה חמוד. אבל אנחנו יודעים שדברים יכולים להיות הרבה יותר טובים וממירים אם נכניס קצת מחשבה. אם הייתי אתם, לפני שמשיקים הייתי עושה קודם שיחה עם ChatGPT, Claude או Gemini — איטרציה מחשבתית ביחד עם כלי ה-AI — כדי להבין מה נכון לכם לפרסם. הנה נקודת פתיחה לשיחה כזאת:</p>
+    <div class="prompt" id="p1">אני רוצה להעלות מודעה ב-Ads Manager של OpenAI (מודעות בתוך ChatGPT). הנה מידע על העסק שלי: <span class="ph">[מי אתם, מה אתם מוכרים, מי קהל היעד, ולינק לאתר או לדף הנחיתה]</span>
+
+בוא נעשה יחד איטרציה מחשבתית: שאל אותי שאלות כדי להבין מה הכי נכון לי לפרסם, ואז הצע לי כיוון למודעה — כולל כותרת, תת-כותרת וקופי קצר, ולאיזה לינק הכי נכון להפנות. תתחשב בזה שהמודעה תופיע בתוך תשובות של צ'אט, כתשובה לחיפוש של אנשים.<button class="copy" type="button" data-for="p1">העתקה</button></div>
+    <p class="tip">בסרטון לא נתתי פרומפט מדויק — זו ההמלצה שלי מהסרטון, מנוסחת כפרומפט מוכן. שנו אותו שירגיש שלכם.</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="n">8</span>סיור בכלים (Tools)</h2>
+    <p>תחת Tools מחכים לכם ארבעה כלים מעניינים:</p>
+    <ul class="tools">
+      <li><b>Conversions — מקורות מידע והמרות</b>מכניסים מקור מידע כ-Data source: אתר, עמוד פייסבוק, עמוד אינסטגרם — מה שתחליטו. עוקבים אחרי מה שממיר לכם ויוצרים אירועים על בסיס זה. להבין מה באמת ממיר — זה סופר קריטי בעיניי.</li>
+      <li><b>Feeds — פידים</b>כאן רואים פידים שחיברתם (כמו מ-Meta), ואפשר להעלות פידים נוספים: זמינות, עמודים, מחירים. אם זה מעניין אתכם — יש מצב לסרטון המשך על הכנסת פידים.</li>
+      <li><b>Change History — היסטוריית שינויים</b>כשמו כן הוא: כל השינויים שנעשו בקמפיינים — מי עשה, מה, כמה ולמה. נדיר שתצטרכו את זה כשאתם עובדים לבד, ושווה זהב כשעובדים עם עוד אנשים.</li>
+      <li><b>Audiences — קהלים</b>תחום שמשתנה כל הזמן. אני ממליצה לחקור אותו ולהכניס אותו כמו שצריך. ויותר מהכל: אם כבר יש לכם מקורות מידע — קובץ קהלים מ-Meta, רשימת אנשי קשר מהדיוור שלכם — תעלו אותם ותנצלו את האזור הזה ברמה טובה.</li>
+    </ul>
+    <p>חוץ מזה: תחת <b>Billing</b> כל מה שרלוונטי לחשבונות ולתשלומים. תחת <b>Settings</b> פרטי המשתמש, אימות (Verification) וחיבורי API — מודעה יכולה להוביל לכל מיני דברים גם ברמת אוטומציה, וזה סופר מעניין לחקור (רוצים סרטון המשך על זה? תרשמו לי בתגובות). ותחת <b>Users</b> מוסיפים משתמשים נוספים — משווקים, אנשי אוטומציות, מה שתחליטו — ומקשרים אפליקציות וחיבורים נוספים.</p>
+  </section>
+
+  <section class="step">
+    <h2>ועוד דבר אחד, לפני שאתם משלמים</h2>
+    <p>לפני שאתם מכניסים הכל לרמת מודעות, ודאו שהנכסים הדיגיטליים שלכם <b>מדברים בינה מלאכותית</b>. כשהאתר שלכם בנוי נכון, כלי ה-AI יכול לזכור אותו ולהמליץ עליכם — בחינם. ככה תחסכו כסף על מודעות, ויש מצב שהצ'אט פשוט יקפיץ את השם שלכם אוטומטית.</p>
+    <p>זה מה שעבד עד היום. מהיום — מי שמשלם תופס את הבמה. אז אתם רוצים לעשות גם וגם: קודם למצות את המקסימום ברמה החינמית, ואז לדעת לעבוד גם עם האפיקים בתשלום.</p>
+  </section>
+
+  <footer>
+    <p>יש לנו כאן אפיק סופר רלוונטי — אל תירדמו עליו. בהצלחה! 💙</p>
+    <div class="more">
+      <span class="more-h">רוצים עוד מדריכים כאלה?</span>
+      <div class="social">
+        <a href="https://chat.whatsapp.com/Lsso3Pf0vlE8ya2yvNBNpJ" target="_blank" rel="noopener"><i style="background:#25D366"></i>קהילת הוואטסאפ</a>
+        <a href="https://youtube.com/@MorNissim" target="_blank" rel="noopener"><i style="background:#FF3B30"></i>יוטיוב</a>
+        <a href="https://www.instagram.com/mornissim_/" target="_blank" rel="noopener"><i style="background:#E1306C"></i>אינסטגרם</a>
+      </div>
+    </div>
+    <div class="sig"><a href="https://www.instagram.com/mornissim_/">@mornissim_</a></div>
+  </footer>
+</main>
+
+<script>
+  const textOf = box => [...box.childNodes].filter(n => !(n.classList && n.classList.contains('copy'))).map(n => n.textContent).join('').trim();
+  document.querySelectorAll('.copy').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const box = document.getElementById(btn.dataset.for);
+      const text = textOf(box);
+      const done = () => { btn.textContent = 'הועתק ✓'; btn.classList.add('done'); setTimeout(() => { btn.textContent = 'העתקה'; btn.classList.remove('done'); }, 2000); };
+      const fallback = () => { const r = document.createRange(); r.selectNodeContents(box); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'סמנתי, העתיקו ידנית'; };
+      try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+    });
+  });
+</script>
+
+<!-- flow socials -->
+<style>
+.flow-social{direction:rtl;font-family:'Satoshi',system-ui,-apple-system,sans-serif;max-width:680px;margin:40px auto 0;padding:0 16px;text-align:center}
+.flow-social h3{margin:0 0 14px;font-size:19px;font-weight:800;color:inherit}
+.flow-social .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.flow-social a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:15.5px;padding:11px 20px;border-radius:999px;border:1px solid rgba(128,148,180,.45);color:inherit;background:rgba(128,148,180,.08)}
+.flow-social a:hover{border-color:#3B82F6}
+.flow-social a i{width:10px;height:10px;border-radius:50%;flex:none}
+@media print{.flow-social{display:none}}
+</style>
+<div class="flow-social">
+  <h3>בואו נמשיך ביחד 💙</h3>
+  <div class="row">
+    <a href="https://chat.whatsapp.com/Lsso3Pf0vlE8ya2yvNBNpJ" target="_blank" rel="noopener"><i style="background:#25D366"></i>קהילת טכנו-Tips בוואצאפ</a>
+    <a href="https://youtube.com/@MorNissim" target="_blank" rel="noopener"><i style="background:#FF3B30"></i>ערוץ היוטיוב שלי</a>
+    <a href="https://www.instagram.com/mornissim_/" target="_blank" rel="noopener"><i style="background:#E1306C"></i>האינסטגרם שלי</a>
+  </div>
+</div>
+<!-- flow newsletter + tracking -->
+<style>
+.flow-nl{direction:rtl;font-family:'Satoshi',system-ui,-apple-system,sans-serif;max-width:680px;margin:48px auto 56px;padding:26px 22px;border-radius:18px;background:rgba(14,19,32,.92);border:1px solid rgba(141,180,240,.3);color:#F4F6FA;box-shadow:0 18px 50px -25px rgba(0,0,0,.6)}
+.flow-nl h3{margin:0 0 6px;font-size:21px;font-weight:800}
+.flow-nl p{margin:0 0 14px;font-size:15px;color:#C3CAD6;line-height:1.6}
+.flow-nl .row{display:flex;flex-wrap:wrap;gap:10px}
+.flow-nl input[type=text],.flow-nl input[type=email]{flex:1 1 150px;min-width:0;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-size:15px}
+.flow-nl input::placeholder{color:#8A93A5}
+.flow-nl button{flex:0 0 auto;padding:11px 22px;border:0;border-radius:999px;background:#3B82F6;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.flow-nl button:disabled{opacity:.6}
+.flow-nl label.consent{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;color:#8A93A5;line-height:1.5;margin-top:12px}
+.flow-nl label.consent input{margin-top:3px;flex-shrink:0}
+.flow-nl .ok{display:none;font-size:16px;font-weight:700;color:#7ee2b0;margin-top:8px}
+@media print{.flow-nl,.flow-topbar{display:none}}
+</style>
+<div class="flow-nl" id="flowNl">
+  <h3>רוצים עוד מדריכים כאלה? 💙</h3>
+  <p>הצטרפו לניוזלטר שלי וקבלו טיפים, מדריכים וכלים חדשים ישירות למייל.</p>
+  <form id="flowNlForm" novalidate>
+    <div class="row">
+      <input type="text" name="nlname" placeholder="שם פרטי" autocomplete="given-name" required>
+      <input type="email" name="nlemail" placeholder="אימייל" autocomplete="email" required>
+      <button type="submit">הרשמה</button>
+    </div>
+    <label class="consent"><input type="checkbox" name="nlconsent" required>
+      <span>אני מסכים/ה לקבל דיוורים פרסומיים מ-"flow-az" בהתאם לחוק הספאם, וקראתי והסכמתי לתנאי השימוש ומדיניות הפרטיות. ניתן להסיר את ההרשמה בכל עת.</span></label>
+    <div class="ok" id="flowNlOk">נרשמתם בהצלחה! 🎉 נתראה במייל.</div>
+  </form>
+</div>
+<script src="/js/leads.js"></script>
+<script>
+(function(){
+  var PAGE='chatgpt-ads';
+  function hit(kind){try{fetch('https://eblogcwzwechjbobarir.supabase.co/functions/v1/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:PAGE,kind:kind}),keepalive:true}).catch(function(){})}catch(e){}}
+  try{if(!sessionStorage.getItem('fg_'+PAGE)){sessionStorage.setItem('fg_'+PAGE,'1');hit('view')}}catch(e){hit('view')}
+  var f=document.getElementById('flowNlForm');
+  if(f)f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var em=f.nlemail.value.trim(),nm=f.nlname.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){f.nlemail.focus();return}
+    if(!f.nlconsent.checked){alert('יש לסמן את תיבת האישור כדי להירשם לניוזלטר.');return}
+    var btn=f.querySelector('button');btn.disabled=true;btn.textContent='שולח…';
+    window.sendFlowLead('ניוזלטר',{'שם':nm,'אימייל':em,'אישור דיוור':'כן'}).then(function(){
+      f.querySelector('.row').style.display='none';f.querySelector('.consent').style.display='none';
+      document.getElementById('flowNlOk').style.display='block';
+    }).catch(function(){btn.disabled=false;btn.textContent='הרשמה';
+      alert('אירעה שגיאה בהרשמה. נסו שוב או כתבו לנו: mor@flow-az.com');});
+  });
+})();
+</script>
+</body></html>

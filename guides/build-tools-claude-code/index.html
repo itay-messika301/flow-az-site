@@ -1,0 +1,262 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>במקום לשלם על כלים — תבנו אותם עם קלוד קוד — מור נסים | Flow</title>
+<meta name="description" content="די לשלם מאות דולרים בחודש על כלים: איך בונים עמוד לינקים, מחשבונים וכלים משלכם עם קלוד קוד — כולל הפרומפטים המלאים.">
+<link rel="canonical" href="https://flow-az.com/guides/build-tools-claude-code/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="במקום לשלם על כלים — תבנו אותם עם קלוד קוד">
+<meta property="og:description" content="די לשלם מאות דולרים בחודש על כלים: איך בונים עמוד לינקים, מחשבונים וכלים משלכם עם קלוד קוד — כולל הפרומפטים המלאים.">
+<meta property="og:url" content="https://flow-az.com/guides/build-tools-claude-code/">
+<meta property="og:image" content="https://flow-az.com/images/flow-logo.png">
+<meta property="og:locale" content="he_IL">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "במקום לשלם על כלים — תבנו אותם עם קלוד קוד", "description": "די לשלם מאות דולרים בחודש על כלים: איך בונים עמוד לינקים, מחשבונים וכלים משלכם עם קלוד קוד — כולל הפרומפטים המלאים.", "inLanguage": "he", "url": "https://flow-az.com/guides/build-tools-claude-code/", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Mor Nissim", "url": "https://flow-az.com/about"}, "publisher": {"@type": "Organization", "name": "Flow", "url": "https://flow-az.com"}}</script>
+</head><body>
+<!-- flow topbar -->
+<style>
+.flow-topbar{position:sticky;top:0;z-index:999;display:flex;align-items:center;justify-content:space-between;gap:12px;direction:rtl;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:rgba(8,12,20,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.12);font-family:'Satoshi',system-ui,-apple-system,sans-serif}
+.flow-topbar a{color:#fff;text-decoration:none;font-size:14.5px;font-weight:600;display:inline-flex;align-items:center;gap:7px}
+.flow-topbar a:hover{text-decoration:underline}
+.flow-topbar .ft-home{opacity:.85;font-weight:500}
+</style>
+<nav class="flow-topbar" aria-label="ניווט מדריכים">
+  <a href="/guides/">→ לכל המדריכים החינמיים</a>
+  <a class="ft-home" href="https://flow-az.com/">flow-az.com</a>
+</nav>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap">
+<style>
+  /* One narrow column read on a phone. Mor's dark guide look: near-black, sky glow, one blue. */
+  :root {
+    --bg:#05070D; --glow:rgba(62,86,128,.55); --panel:#0E1320; --line:rgba(195,202,214,.18);
+    --ink:#F4F6FA; --soft:#C3CAD6; --dim:#8A93A5; --blue:#8DB4F0; --btn:#3B82F6;
+    --text:'Satoshi',system-ui,-apple-system,sans-serif; --hand:'Caveat', cursive;
+    color-scheme: dark;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--text); font-size:17px; line-height:1.6;
+    background-image: radial-gradient(70% 40% at 100% 0%, var(--glow), transparent 70%); background-repeat:no-repeat; }
+  .wrap { max-width:720px; margin:0 auto; padding-block:48px 64px;
+    padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));
+    display:flex; flex-direction:column; gap:28px; }
+  header { display:flex; flex-direction:column; gap:14px; }
+  .eyebrow { color:var(--blue); font-weight:700; font-size:15px; letter-spacing:.4px; }
+  h1 { margin:0; font-weight:900; font-size:clamp(32px, 8vw, 46px); line-height:1.1; text-wrap:balance; }
+  h1 span { color:var(--blue); }
+  .lead { margin:0; color:var(--soft); font-size:18px; max-width:60ch; }
+  .watch { display:flex; flex-direction:column; gap:6px; }
+  .watch a { display:inline-flex; align-items:center; gap:10px; align-self:flex-start; color:#fff; text-decoration:none;
+    font-weight:800; font-size:17px; background:var(--btn); border-radius:999px; padding:12px 22px; }
+  .watch a:hover { filter:brightness(1.1); }
+  .watch a:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+  .watch a i { width:10px; height:10px; border-radius:50%; background:#FF3B30; flex:none; }
+  .watch .note { margin:0; }
+
+  .step { display:flex; flex-direction:column; gap:12px; padding-top:24px; border-top:1px solid var(--line); }
+  .step h2 { margin:0; display:flex; align-items:baseline; gap:10px; font-size:24px; font-weight:800; line-height:1.25; text-wrap:balance; }
+  .step h2 .n { color:var(--blue); font-weight:900; flex:none; }
+  .step p { margin:0; color:var(--soft); font-size:16.5px; }
+  .step p b, .step li b { color:var(--ink); }
+  .step ul { margin:0; padding-right:20px; display:flex; flex-direction:column; gap:8px; color:var(--soft); font-size:16.5px; }
+  .prompt { position:relative; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 18px 64px; white-space:pre-wrap; font-size:16.5px; line-height:1.7; min-width:0; overflow-wrap:anywhere; }
+  .copy { position:absolute; left:12px; bottom:12px; font:inherit; font-size:15px; font-weight:700; color:#fff; background:var(--btn); border:0; border-radius:999px; padding:9px 20px; cursor:pointer; }
+  .copy:hover { filter:brightness(1.1); }
+  .copy:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+  .copy.done { background:#1F8F5F; }
+  .note { margin:0; font-size:14px; color:var(--dim); }
+  .tip { margin:0; color:var(--soft); font-size:16px; padding-right:14px; border-right:3px solid var(--blue); }
+  .ph { color:var(--blue); font-weight:600; }
+  .ideas { display:flex; flex-direction:column; gap:10px; }
+  .idea { display:flex; gap:12px; align-items:baseline; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+  .idea .d { width:9px; height:9px; border-radius:50%; background:var(--blue); flex:none; transform:translateY(-1px); }
+  .idea p { margin:0; color:var(--soft); font-size:16px; }
+  .idea p b { color:var(--ink); }
+
+  .cta { margin-top:4px; background:rgba(141,180,240,.08); border:1px solid rgba(141,180,240,.3); border-radius:18px; padding:26px 20px; display:flex; flex-direction:column; align-items:center; gap:12px; text-align:center; }
+  .cta h2 { margin:0; font-size:23px; font-weight:800; line-height:1.3; text-wrap:balance; }
+  .cta p { margin:0; color:var(--soft); font-size:16px; max-width:48ch; }
+  .cta a { display:inline-flex; color:#fff; text-decoration:none; font-weight:800; font-size:17px; background:var(--btn); border-radius:999px; padding:13px 26px; }
+  .cta a:hover { filter:brightness(1.1); }
+  .cta a:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+
+  footer { padding-top:28px; border-top:1px solid var(--line); display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; }
+  footer p { margin:0; font-size:19px; font-weight:700; text-wrap:balance; }
+  .more { display:flex; flex-direction:column; align-items:center; gap:12px; margin-top:12px; }
+  .more-h { color:var(--blue); font-weight:700; font-size:16px; }
+  .social { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+  .social a { display:inline-flex; align-items:center; gap:9px; color:var(--ink); text-decoration:none; font-weight:700; font-size:16px; padding:11px 20px; border-radius:999px; border:1px solid var(--line); background:rgba(244,246,250,.05); }
+  .social a:hover { border-color:var(--blue); }
+  .social a:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
+  .social a i { width:10px; height:10px; border-radius:50%; flex:none; }
+  .sig { font-family:var(--hand); font-size:40px; color:var(--ink); direction:ltr; line-height:1; }
+  .sig a { color:inherit; text-decoration:none; }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+</style>
+
+<main class="wrap" dir="rtl" lang="he">
+  <header>
+    <div class="eyebrow">המדריך הכתוב 💙</div>
+    <h1>במקום לשלם על כלים — <span>תבנו אותם עם קלוד קוד.</span></h1>
+    <p class="lead">היי, אני מור. רוב הכלים שאתם משלמים עליהם כל חודש, עשרות דולרים אם לא יותר, אפשר לבנות לגמרי לבד. בלי ידע טכני. במדריך הזה אני מראה לכם בדיוק איך, עם הדוגמה שבניתי בלייב בסרטון: דף לינקים מרכז משלי, במקום כלי חיצוני בתשלום.</p>
+    <div class="watch">
+      <a href="https://youtu.be/0WOnzcxTvQk" target="_blank" rel="noopener"><i></i>לצפייה בסרטון המלא ביוטיוב ←</a>
+      <p class="note">המדריך הזה הוא הגרסה הכתובה של סרטון ההדרכה בערוץ שלי.</p>
+    </div>
+  </header>
+
+  <section class="step">
+    <h2><span class="n">1</span>הרעיון: מפסיקים לשלם, מתחילים לבנות</h2>
+    <p>אנחנו חיים בעידן מטורף. יש לכם רעיון למוצר, לאפליקציה או לכלי קטן שיעזור לכם? אתם כבר לא צריכים לחפש מאיפה להוריד אותו ולמי לשלם. אתם יכולים פשוט לבנות אותו בעצמכם, וכל השליטה נשארת אצלכם.</p>
+    <p>אצלי זה התחיל מדף הלינקים שבביו של האינסטגרם. השתמשתי בכלי חינמי, אבל האנליטיקות שלו בתשלום. ולא בא לי לשלם. יום אחד החלטתי שאני רוצה שכל המידע והלינקים האלה יהיו אצלי, בדף שאני יצרתי, שלא תלוי בשום ספק חיצוני. היום לכל אחת ואחד יש את האפשרות לעשות את זה, בלי לשלם למתכנת.</p>
+    <p class="tip">השאלה שתניע אתכם: על אילו כלים אני משלמ/ת ברמה חודשית, ועל מה בא לי פשוט להפסיק לשלם?</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="n">2</span>הדוגמה: דף לינקים מרכז בפרומפט אחד</h2>
+    <p>דף לינקים מרכז הוא כמו כרטיס ביקור: לינק אחד שמוביל לכל הלינקים שלכם — האתר, האינסטגרם, הוואטסאפ, הטלפון והמייל. במקום לפרסם חמישה לינקים בתחתית המייל, מרכזים הכל בדף אחד. פותחים סשן חדש בקלוד קוד ושולחים את הפרומפט הזה:</p>
+    <div class="prompt" id="p1">בנה לי דף לינקים בעברית עם הכותרת <span class="ph">[השם שלכם]</span>, חמישה כפתורים: לאתר, לאינסטגרם, לוואטסאפ, לטלפון ולמייל. בעיצוב נקי, בגווני <span class="ph">[צבעי המותג שלכם]</span>. אל תניח הנחות על מידע שאין ברשותך — תשאל אותי כל מה שאתה צריך כדי לקבל תוצר ברמת גימור של לפחות 95%.<button class="copy" type="button" data-for="p1">העתקה</button></div>
+    <p class="tip">אם יש לכם כבר דף לינקים או עיצוב שאהבתם, צרפו צילום מסך שלו כרפרנס ותכתבו "ככה נראה הדף שיש לי היום". זה לא חובה, אבל זה משדרג מאוד את התוצאה.</p>
+    <p>שימו לב למשפט האחרון בפרומפט. אני חוזרת עליו בכל הסדנאות שלי: כשאומרים לקלוד (או לכל כלי) לא להניח הנחות ולשאול שאלות, הוא לא ימציא דברים. הוא באמת ישאל: לאיזה מייל יוביל כפתור המייל? איזה מספר טלפון? איזו שורת תיאור תופיע מתחת לשם? איזו תמונת פרופיל? תענו בצורה מדויקת — הדיוק שלכם הוא התוצר שלו.</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="n">3</span>טיפ: מתי להשתמש במוד Plan</h2>
+    <p>בכל הסרטונים שלי אני אומרת: כשבונים משהו גדול מאפס, מתחילים ממוד ה-Plan. במוד הזה קלוד קודם מציג תוכנית עבודה — איך הוא חושב שנכון לבנות את התוצר — אתם מאשרים ומדייקים, ורק אז הוא בונה.</p>
+    <p>כאן התוצר נקודתי ופשוט, אז אפשר לשגר ישר את הפרומפט ולתת לו לעבוד. אבל אם אתם מרגישים שאתם רוצים קודם לראות תוכנית ולהחליט — לכו על Plan. שתי הדרכים נכונות.</p>
+    <p class="tip">עוד לא עבדתם עם קלוד קוד בכלל? יש לי בערוץ סרטונים מקיפים על ההתחלה: סביבת עבודה, תיקיות ובחירת מוד. שווה להתחיל משם.</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="n">4</span>תצוגה מקדימה, ואז לאוויר</h2>
+    <p>תוך כמה דקות קלוד מציג לכם גרסה ראשונית בתצוגה מקדימה — לינק מקומי (localhost). חשוב להבין: הלינק הזה עובד רק במחשב שלכם. אם תעשו לו קופי-פייסט ותשלחו לחברים, הם לא יראו כלום. כדי שהדף יעבוד בחוץ, צריך להעלות אותו לאוויר.</p>
+    <ul>
+      <li><b>אין לכם דומיין?</b> אפשר לעלות לאוויר בחינם לגמרי דרך אפיקים כמו Netlify או Vercel, עם לינק חינמי. לא חייבים לרכוש דומיין בתשלום.</li>
+      <li><b>יש לכם דומיין?</b> מחברים את התוצר אליו. אצלי כל תוצר שאני בונה יושב תחת הדומיין של Flow, בעמוד חדש משלו.</li>
+    </ul>
+    <p class="tip">על כל תהליך ההעלאה לאוויר יש לי סרטון מקיף נפרד בערוץ. אם עוד לא עשיתם את זה — תשלימו אותו, זה שלב חובה כדי שאחרים יראו את הדף.</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="n">5</span>תיקונים: ככה מדייקים את התוצר</h2>
+    <p>בדקו שהכל עובד: כפתור הוואטסאפ, הטלפון, המייל. אצלי בגרסה הראשונה קלוד "שכח" כמה לינקים מהדף המקורי — פשוט כי הפרומפט שלי לא לקח אותם בחשבון. אז מדייקים אותו. הכי קל: מצרפים צילום מסך של מה שחסר וכותבים לו ככה:</p>
+    <div class="prompt" id="p2">יש לי תיקונים שאצרף לך בהודעה נפרדת. תוסיף את הלינקים שבצילום המסך גם לדף הלינקים המרכז שלי: <span class="ph">[מה צריך לשנות — למשל: אלו צריכים להופיע כאייקונים למעלה, ואלו במלבנים רחבים יותר]</span><button class="copy" type="button" data-for="p2">העתקה</button></div>
+    <p>תשחקו עם זה איך שאתם רוצים. גם אחרי שהדף באוויר — רוצים לשנות עיצוב, להחליף תמונה, להוסיף מבצע חדש או אנליטיקות? הכל בכמה קליקים, בשיחה עם קלוד.</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="n">6</span>עוד כלים שאפשר לבנות באותה שיטה</h2>
+    <p>דף הלינקים הוא דוגמה אחת מיני רבות. באותה לוגיקה בדיוק — פרומפט מדויק, בלי להניח הנחות, שאלות ותשובות — אפשר לבנות:</p>
+    <div class="ideas">
+      <div class="idea"><span class="d"></span><p><b>מחולל ברקודים (QR).</b> במקום מחוללים שמעבירים אתכם לפרסומות. אני כבר משתמשת בכל המצגות שלי בברקוד שיצרתי בקלוד.</p></div>
+      <div class="idea"><span class="d"></span><p><b>מחשבון מחירים ממותג.</b> הלקוח ממלא פרטים ומקבל טווח מחיר לשירות שלכם.</p></div>
+      <div class="idea"><span class="d"></span><p><b>חתימת מייל מעוצבת עם לוגו.</b> בלי לעבוד קשה מדי.</p></div>
+      <div class="idea"><span class="d"></span><p><b>כלי לעריכת תמונות.</b> שמקטין או עורך תמונות בדיוק לפי מה שאתם צריכים.</p></div>
+      <div class="idea"><span class="d"></span><p><b>כלי לעריכת PDF.</b> במקום לשלם לאדובי.</p></div>
+    </div>
+    <p>ויש עוד מלא אפשרויות: אולי במייל, אולי בעבודה עם קבצים, אולי בצד העיצובי, אולי בוט. מה שהראיתי כאן פחות מדבר אליכם? פשוט תשאלו את עצמכם: על מה אני משלמ/ת כל חודש שאני יכול/ה לבנות לבד? ותתחילו משם.</p>
+    <p class="tip">בסוף, כל מה שעשינו כאן זה פרומפט אחד וכמה תשובות מדויקות. שילמתי את המנוי לקלוד — ושם זה נגמר. השליטה חוזרת אליכם.</p>
+  </section>
+
+  <section class="cta">
+    <h2>רוצים ללמוד קלוד קוד מאפס עם מור?</h2>
+    <p>קורס קלוד קוד למתחילים — צעד אחר צעד, מההתקנה ועד תוצרים באוויר.</p>
+    <a href="/claude-code">לקורס קלוד קוד למתחילים ←</a>
+  </section>
+
+  <footer>
+    <p>מוזמנים לכתוב לי מה הכלי הבא שתרצו לראות איך בונים מקצה לקצה 💙</p>
+    <div class="more">
+      <span class="more-h">רוצים עוד תכנים כאלה?</span>
+      <div class="social">
+        <a href="https://chat.whatsapp.com/Lsso3Pf0vlE8ya2yvNBNpJ" target="_blank" rel="noopener"><i style="background:#25D366"></i>קהילת הוואטסאפ</a>
+        <a href="https://youtube.com/@MorNissim" target="_blank" rel="noopener"><i style="background:#FF3B30"></i>יוטיוב</a>
+        <a href="https://www.instagram.com/mornissim_/" target="_blank" rel="noopener"><i style="background:#E1306C"></i>אינסטגרם</a>
+      </div>
+    </div>
+    <div class="sig"><a href="https://www.instagram.com/mornissim_/">@mornissim_</a></div>
+  </footer>
+</main>
+
+<script>
+  const textOf = box => [...box.childNodes].filter(n => !(n.classList && n.classList.contains('copy'))).map(n => n.textContent).join('').trim();
+  document.querySelectorAll('.copy').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const box = document.getElementById(btn.dataset.for);
+      const text = textOf(box);
+      const done = () => { btn.textContent = 'הועתק ✓'; btn.classList.add('done'); setTimeout(() => { btn.textContent = 'העתקה'; btn.classList.remove('done'); }, 2000); };
+      const fallback = () => { const r = document.createRange(); r.selectNodeContents(box); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'סמנתי, העתיקו ידנית'; };
+      try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+    });
+  });
+</script>
+
+<!-- flow socials -->
+<style>
+.flow-social{direction:rtl;font-family:'Satoshi',system-ui,-apple-system,sans-serif;max-width:680px;margin:40px auto 0;padding:0 16px;text-align:center}
+.flow-social h3{margin:0 0 14px;font-size:19px;font-weight:800;color:inherit}
+.flow-social .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.flow-social a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:15.5px;padding:11px 20px;border-radius:999px;border:1px solid rgba(128,148,180,.45);color:inherit;background:rgba(128,148,180,.08)}
+.flow-social a:hover{border-color:#3B82F6}
+.flow-social a i{width:10px;height:10px;border-radius:50%;flex:none}
+@media print{.flow-social{display:none}}
+</style>
+<div class="flow-social">
+  <h3>בואו נמשיך ביחד 💙</h3>
+  <div class="row">
+    <a href="https://chat.whatsapp.com/Lsso3Pf0vlE8ya2yvNBNpJ" target="_blank" rel="noopener"><i style="background:#25D366"></i>קהילת טכנו-Tips בוואצאפ</a>
+    <a href="https://youtube.com/@MorNissim" target="_blank" rel="noopener"><i style="background:#FF3B30"></i>ערוץ היוטיוב שלי</a>
+    <a href="https://www.instagram.com/mornissim_/" target="_blank" rel="noopener"><i style="background:#E1306C"></i>האינסטגרם שלי</a>
+  </div>
+</div>
+<!-- flow newsletter + tracking -->
+<style>
+.flow-nl{direction:rtl;font-family:'Satoshi',system-ui,-apple-system,sans-serif;max-width:680px;margin:48px auto 56px;padding:26px 22px;border-radius:18px;background:rgba(14,19,32,.92);border:1px solid rgba(141,180,240,.3);color:#F4F6FA;box-shadow:0 18px 50px -25px rgba(0,0,0,.6)}
+.flow-nl h3{margin:0 0 6px;font-size:21px;font-weight:800}
+.flow-nl p{margin:0 0 14px;font-size:15px;color:#C3CAD6;line-height:1.6}
+.flow-nl .row{display:flex;flex-wrap:wrap;gap:10px}
+.flow-nl input[type=text],.flow-nl input[type=email]{flex:1 1 150px;min-width:0;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-size:15px}
+.flow-nl input::placeholder{color:#8A93A5}
+.flow-nl button{flex:0 0 auto;padding:11px 22px;border:0;border-radius:999px;background:#3B82F6;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.flow-nl button:disabled{opacity:.6}
+.flow-nl label.consent{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;color:#8A93A5;line-height:1.5;margin-top:12px}
+.flow-nl label.consent input{margin-top:3px;flex-shrink:0}
+.flow-nl .ok{display:none;font-size:16px;font-weight:700;color:#7ee2b0;margin-top:8px}
+@media print{.flow-nl,.flow-topbar{display:none}}
+</style>
+<div class="flow-nl" id="flowNl">
+  <h3>רוצים עוד מדריכים כאלה? 💙</h3>
+  <p>הצטרפו לניוזלטר שלי וקבלו טיפים, מדריכים וכלים חדשים ישירות למייל.</p>
+  <form id="flowNlForm" novalidate>
+    <div class="row">
+      <input type="text" name="nlname" placeholder="שם פרטי" autocomplete="given-name" required>
+      <input type="email" name="nlemail" placeholder="אימייל" autocomplete="email" required>
+      <button type="submit">הרשמה</button>
+    </div>
+    <label class="consent"><input type="checkbox" name="nlconsent" required>
+      <span>אני מסכים/ה לקבל דיוורים פרסומיים מ-"flow-az" בהתאם לחוק הספאם, וקראתי והסכמתי לתנאי השימוש ומדיניות הפרטיות. ניתן להסיר את ההרשמה בכל עת.</span></label>
+    <div class="ok" id="flowNlOk">נרשמתם בהצלחה! 🎉 נתראה במייל.</div>
+  </form>
+</div>
+<script src="/js/leads.js"></script>
+<script>
+(function(){
+  var PAGE='build-tools-claude-code';
+  function hit(kind){try{fetch('https://eblogcwzwechjbobarir.supabase.co/functions/v1/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:PAGE,kind:kind}),keepalive:true}).catch(function(){})}catch(e){}}
+  try{if(!sessionStorage.getItem('fg_'+PAGE)){sessionStorage.setItem('fg_'+PAGE,'1');hit('view')}}catch(e){hit('view')}
+  var f=document.getElementById('flowNlForm');
+  if(f)f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var em=f.nlemail.value.trim(),nm=f.nlname.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){f.nlemail.focus();return}
+    if(!f.nlconsent.checked){alert('יש לסמן את תיבת האישור כדי להירשם לניוזלטר.');return}
+    var btn=f.querySelector('button');btn.disabled=true;btn.textContent='שולח…';
+    window.sendFlowLead('ניוזלטר',{'שם':nm,'אימייל':em,'אישור דיוור':'כן'}).then(function(){
+      f.querySelector('.row').style.display='none';f.querySelector('.consent').style.display='none';
+      document.getElementById('flowNlOk').style.display='block';
+    }).catch(function(){btn.disabled=false;btn.textContent='הרשמה';
+      alert('אירעה שגיאה בהרשמה. נסו שוב או כתבו לנו: mor@flow-az.com');});
+  });
+})();
+</script>
+</body></html>

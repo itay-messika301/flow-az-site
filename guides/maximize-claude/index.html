@@ -1,0 +1,335 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>איך למקסם את השימוש בקלוד — המדריך המלא — מור נסים | Flow</title>
+<meta name="description" content="מתי עובדים בצ׳אט ומתי בקלוד קוד, איך בונים סביבת עבודה לכל תהליך, שלושת הצעדים לפתיחת תהליך חדש — והטעות שכולם עושים.">
+<link rel="canonical" href="https://flow-az.com/guides/maximize-claude/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="איך למקסם את השימוש בקלוד — המדריך המלא">
+<meta property="og:description" content="מתי עובדים בצ׳אט ומתי בקלוד קוד, איך בונים סביבת עבודה לכל תהליך, שלושת הצעדים לפתיחת תהליך חדש — והטעות שכולם עושים.">
+<meta property="og:url" content="https://flow-az.com/guides/maximize-claude/">
+<meta property="og:image" content="https://flow-az.com/images/flow-logo.png">
+<meta property="og:locale" content="he_IL">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "איך למקסם את השימוש בקלוד — המדריך המלא", "description": "מתי עובדים בצ׳אט ומתי בקלוד קוד, איך בונים סביבת עבודה לכל תהליך, שלושת הצעדים לפתיחת תהליך חדש — והטעות שכולם עושים.", "inLanguage": "he", "url": "https://flow-az.com/guides/maximize-claude/", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Mor Nissim", "url": "https://flow-az.com/about"}, "publisher": {"@type": "Organization", "name": "Flow", "url": "https://flow-az.com"}}</script>
+</head><body>
+<!-- flow topbar -->
+<style>
+.flow-topbar{position:sticky;top:0;z-index:999;display:flex;align-items:center;justify-content:space-between;gap:12px;direction:rtl;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:rgba(8,12,20,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.12);font-family:'Satoshi',system-ui,-apple-system,sans-serif}
+.flow-topbar a{color:#fff;text-decoration:none;font-size:14.5px;font-weight:600;display:inline-flex;align-items:center;gap:7px}
+.flow-topbar a:hover{text-decoration:underline}
+.flow-topbar .ft-home{opacity:.85;font-weight:500}
+</style>
+<nav class="flow-topbar" aria-label="ניווט מדריכים">
+  <a href="/guides/">→ לכל המדריכים החינמיים</a>
+  <a class="ft-home" href="https://flow-az.com/">flow-az.com</a>
+</nav>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap">
+<style>
+  /* Written version of Mor's YouTube guide: dark, sky glow, one blue, copy buttons on prompts. */
+  :root {
+    --bg:#05070D; --glow:rgba(62,86,128,.55); --panel:#0E1320; --line:rgba(195,202,214,.18);
+    --ink:#F4F6FA; --soft:#C3CAD6; --dim:#8A93A5; --blue:#8DB4F0; --btn:#3B82F6;
+    --text:'Satoshi',system-ui,-apple-system,sans-serif; --hand:'Caveat', cursive;
+    color-scheme: dark;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--text); font-size:17px; line-height:1.65;
+    background-image: radial-gradient(70% 40% at 100% 0%, var(--glow), transparent 70%); background-repeat:no-repeat; }
+  .wrap { max-width:720px; margin:0 auto; padding-block:48px 64px;
+    padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));
+    display:flex; flex-direction:column; gap:30px; }
+  header { display:flex; flex-direction:column; gap:12px; }
+  .eyebrow { color:var(--blue); font-weight:700; font-size:15px; letter-spacing:.4px; }
+  h1 { margin:0; font-weight:900; font-size:clamp(32px, 8vw, 46px); line-height:1.12; text-wrap:balance; }
+  h1 span { color:var(--blue); }
+  .lead { margin:0; color:var(--soft); font-size:18px; max-width:62ch; }
+  .yt { display:flex; flex-direction:column; gap:8px; }
+  .yt a { display:inline-flex; align-items:center; gap:10px; align-self:flex-start; color:var(--ink); text-decoration:none; font-weight:800; font-size:17px;
+    padding:13px 22px; border-radius:999px; border:1px solid rgba(141,180,240,.45); background:rgba(141,180,240,.1); }
+  .yt a:hover { border-color:var(--blue); background:rgba(141,180,240,.16); }
+  .yt a:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+  .yt a i { width:10px; height:10px; border-radius:50%; background:#FF3B30; flex:none; }
+  .yt .note { margin:0; }
+
+  .step { display:flex; flex-direction:column; gap:12px; padding-top:26px; border-top:1px solid var(--line); }
+  .step h2 { margin:0; display:flex; align-items:baseline; gap:10px; font-size:24px; font-weight:800; line-height:1.25; text-wrap:balance; }
+  .step h2 .n { color:var(--blue); font-weight:900; flex:none; }
+  .step h3 { margin:10px 0 0; font-size:18px; font-weight:800; color:var(--blue); }
+  .step p { margin:0; color:var(--soft); font-size:16.5px; }
+  .step p b, .step li b { color:var(--ink); }
+  .step ul, .step ol { margin:0; padding-right:22px; color:var(--soft); font-size:16.5px; display:flex; flex-direction:column; gap:8px; }
+  .prompt { position:relative; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 18px 64px; white-space:pre-wrap; font-size:16.5px; line-height:1.7; min-width:0; overflow-wrap:anywhere; color:var(--ink); }
+  .copy { position:absolute; left:12px; bottom:12px; font:inherit; font-size:15px; font-weight:700; color:#fff; background:var(--btn); border:0; border-radius:999px; padding:9px 20px; cursor:pointer; }
+  .copy:hover { filter:brightness(1.1); }
+  .copy:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+  .copy.done { background:#1F8F5F; }
+  .note { margin:0; font-size:14px; color:var(--dim); }
+  .tip { margin:0; color:var(--soft); font-size:16px; padding-right:14px; border-right:3px solid var(--blue); }
+  .ph { color:var(--blue); font-weight:600; }
+  .rule { margin:0; padding:18px 20px; border-radius:14px; background:rgba(141,180,240,.08); border:1px solid rgba(141,180,240,.3); color:var(--ink); font-size:17px; font-weight:600; }
+  .rule b { color:var(--blue); }
+  .vs { display:grid; grid-template-columns:1fr; gap:12px; }
+  @media (min-width:560px) { .vs { grid-template-columns:1fr 1fr; } }
+  .vs > div { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px 18px; display:flex; flex-direction:column; gap:8px; }
+  .vs h3 { margin:0; font-size:17px; }
+  .vs ul { padding-right:18px; font-size:15.5px; gap:6px; }
+  details { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:0; }
+  details summary { cursor:pointer; padding:13px 16px; font-weight:700; color:var(--ink); font-size:16px; list-style-position:inside; }
+  details[open] summary { border-bottom:1px solid var(--line); }
+  details .ans { padding:13px 16px; color:var(--soft); font-size:16px; margin:0; }
+  details .ans b { color:var(--blue); }
+
+  footer { padding-top:28px; border-top:1px solid var(--line); display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; }
+  footer p { margin:0; font-size:19px; font-weight:700; text-wrap:balance; }
+  .more { display:flex; flex-direction:column; align-items:center; gap:12px; margin-top:12px; }
+  .more-h { color:var(--blue); font-weight:700; font-size:16px; }
+  .social { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+  .social a { display:inline-flex; align-items:center; gap:9px; color:var(--ink); text-decoration:none; font-weight:700; font-size:16px; padding:11px 20px; border-radius:999px; border:1px solid var(--line); background:rgba(244,246,250,.05); }
+  .social a:hover { border-color:var(--blue); }
+  .social a:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
+  .social a i { width:10px; height:10px; border-radius:50%; flex:none; }
+  .sig { font-family:var(--hand); font-size:40px; color:var(--ink); direction:ltr; line-height:1; }
+  .sig a { color:inherit; text-decoration:none; }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+</style>
+
+<main class="wrap" dir="rtl" lang="he">
+  <header>
+    <div class="eyebrow">המדריך המלא</div>
+    <h1>איך למקסם את השימוש <span>בקלוד (Claude)</span></h1>
+    <p class="lead">חברים יקרים, איזה כיף שאתם פה. במדריך הזה אנחנו עוברים על הדבר הכי חשוב בעבודה עם Claude: לא רק "נכנסנו, התחלנו לעבוד", אלא איך משתמשים בו במקום הנכון, איך מפסיקים לחזור על עצמכם, ואיך בונים סביבה שתומכת בכם לאורך זמן. והעקרונות? עובדים אותו דבר גם בכלים דומים אחרים.</p>
+    <div class="yt">
+      <a href="https://youtu.be/vanTU1INRlo" target="_blank" rel="noopener"><i></i>לצפייה בסרטון המלא ביוטיוב ←</a>
+      <p class="note">המדריך הכתוב מבוסס על הסרטון הזה. Claude מתעדכן כל הזמן, אז ייתכנו שינויים קטנים במסכים.</p>
+    </div>
+  </header>
+
+  <section class="step">
+    <h2><span class="n">1</span>יש שתי דרכים לעבוד עם Claude, ורוב האנשים מכירים רק אחת</h2>
+    <p>כשפותחים את Claude בדסקטופ יש לנו שתי אפשרויות עבודה:</p>
+    <div class="vs">
+      <div>
+        <h3>Claude בצ'אט</h3>
+        <ul>
+          <li>שיחות רגילות, כמו שהכרתם מאז ומתמיד.</li>
+          <li>בנוי לפעולות <b>מיידיות וחד-פעמיות</b>.</li>
+          <li>אין לו אחיזה אמיתית בעבודה שלכם: מחר תפתחו שיחה חדשה, והוא לא יזכור כלום.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Claude Code</h3>
+        <ul>
+          <li>עבודה בתוך <b>תיקייה אמיתית במחשב</b> שלכם.</li>
+          <li>בנוי <b>למנגנונים</b>: תהליכים, פרויקטים, לקוחות.</li>
+          <li>כל שיחה חדשה חוזרת לאותו "מוח", עם כל הזיכרון והקבצים.</li>
+          <li>זמין במנוי בתשלום, מ-Pro ומעלה.</li>
+        </ul>
+      </div>
+    </div>
+    <p>בהמשך המדריך נבין בדיוק מתי משתמשים בכל אחת מהן, ואיך מכינים את הסביבה נכון.</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="n">2</span>הטעות שכולם עושים: לנהל פרויקט בצ'אט</h2>
+    <p>דוגמה אמיתית: נגיד שהתחלתם לעבוד עם לקוח חדש בשם דוד. מה רוב האנשים עושים? פותחים צ'אט וכותבים: "יש לי פרויקט עם לקוח בשם דוד, אני רוצה לעשות 1, 2, 3...". ומכאן זה מתפתח לאחת משתי טעויות:</p>
+    <ul>
+      <li><b>הכל תחת שיחה אחת.</b> מנהלים את כל חיי הפרויקט בצ'אט אחד ארוך. תזכרו: Claude רץ בכל בקשה על כל הקונטקסט שלכם. אם תעייפו אותו בבקשות מתקופה ארוכה אחורה, בשלב מסוים הוא פשוט יפסיק להסתכל על ההתחלה, יאבד את הקונטקסט ויקרא רק את הסוף. תבדקו אותי: תראו איך הוא לאט לאט מתחיל לפשל בשיחות ארוכות.</li>
+      <li><b>אותה בקשה ב-1,000 שיחות.</b> "תערוך לי סרטון" שחוזר שוב ושוב בשיחות נפרדות. כל פעם מתחילים מאפס, כל פעם מסבירים הכל מחדש.</li>
+    </ul>
+    <p>ומה עם Projects? גם זו לא התשובה. אתם סתם חוטאים למטרה: עדיין חוזרים על עצמכם במקום לבנות את הסביבה פעם אחת כמו שצריך, כך שהיא תתמוך בכם בכל התהליך.</p>
+    <p class="tip">תחשבו על זה כך: לדוד יש אצלכם במחשב תיקייה מסודרת, מקום של כבוד ששומר הכל. בדיוק את אותה אנלוגיה קחו לעבודה עם Claude.</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="n">3</span>כלל הברזל: מתי צ'אט, מתי מנגנון</h2>
+    <p class="rule">אם הבקשה שלכם <b>חוזרת על עצמה</b>, ואתם רוצים ש-Claude <b>ילמד ממנה מפעם לפעם</b> — זו כבר לא שיחה מזדמנת. זה מנגנון, והמקום שלו ב-Claude Code.</p>
+    <p>הצ'אט נשאר לבקשות מזדמנות, דברים שקורים פעם אחת ונגמרים:</p>
+    <ul>
+      <li>מחפשים קוד ספציפי למשהו.</li>
+      <li>פעולת עריכה נקודתית שלא תחזור.</li>
+      <li>דיל ספציפי לחופשה ספציפית שאתם סוגרים פעם אחת.</li>
+    </ul>
+    <p>הבנתם את הפואנטה. אם אתם מוצאים את עצמכם מבקשים מ-Claude את אותו דבר שוב ושוב, עצרו. אין צורך לעשות את זה ברמה הצ'אטית. בונים את זה פעם אחת כמנגנון.</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="n">4</span>סביבת עבודה ב-Claude Code = תיקייה</h2>
+    <p>כשעוברים ל-Claude Code, הדבר הראשון שהוא מבקש זה <b>לבחור סביבה</b>. אל תיבהלו מהמילה: סביבה היא בסך הכל תיקייה במחשב שלכם. אצלי כל המשימות יושבות תחת תיקיית אב אחת, ולכל תהליך יש תת-תיקייה ייעודית. לדוגמה:</p>
+    <ul>
+      <li>תיקייה של איך אני כותבת הצעות מחיר.</li>
+      <li>תיקייה של תהליך עם לקוח, עם כל הנתונים עליו.</li>
+      <li>תיקייה של מוצר עם המון נתונים.</li>
+      <li>מנוע קרוסלות לאינסטגרם שכבר עובד אוטומטית.</li>
+    </ul>
+    <h3>איך פותחים סביבה חדשה</h3>
+    <ol>
+      <li>פותחים סשן חדש ב-Claude Code. שימו לב: הוא יציע לכם באופן אוטומטי את התיקייה האחרונה שעבדתם עליה, או תיקייה קיימת אחרת.</li>
+      <li><b>לא בוחרים סתם תיקייה שכבר הייתה בנויה</b>, ובטח לא עובדים בלי תיקייה בכלל. זו הטעות הכי גרועה: משימות לא קשורות מתערבבות זו בזו.</li>
+      <li>יוצרים תיקייה חדשה לתהליך (אפשר אפילו על שולחן העבודה), עם שם ברור. טיפ: שם עם מקפים, למשל <bdo dir="ltr">project-david</bdo>, עובד הכי נקי.</li>
+      <li>אומרים ל-Claude שזו סביבת העבודה, ומוודאים למטה שהסביבה אכן השתנתה לתיקייה הזו.</li>
+    </ol>
+    <p>מהרגע הזה, כל מה שתיצרו — הנחיות עבודה, תוצרים, שלבים, תשלומים — יישב בתיקייה הזו. וזה ההבדל הגדול מהצ'אט: אתם יכולים לפתוח אינסוף סשנים, ובסוף הוא תמיד חוזר לאותו מוח, שהוא התיקייה. לא כבולים לשיחה ספציפית, ולא מקווים שהטוקנים לא ייגמרו באמצע.</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="n">5</span>שלושת השלבים לפתיחת תהליך חדש</h2>
+    <p>פתחתם סביבה חדשה? ככה מתחילים נכון, בשלושה שלבים:</p>
+    <ol>
+      <li><b>מתארים את התהליך.</b> מה הפרויקט, מי הלקוח, מה אתם רוצים להשיג. נותנים ל-Claude את כל הקונטקסט, כדי שהוא יגיע ויבין על מה הוא מדבר.</li>
+      <li><b>שולחים רפרנס.</b> לינק לאתר החברה, תוצר דומה למה שאתם רוצים, או כל דבר שמראה את הכיוון.</li>
+      <li><b>מבקשים תוכנית עבודה.</b> Claude בונה תוכנית איך לצלוח את התהליך, ושומר הכל בתיקייה.</li>
+    </ol>
+    <p>הנה תבנית שאפשר להעתיק ולמלא:</p>
+    <div class="prompt" id="p1">אני פותח/ת כאן סביבת עבודה לתהליך חדש: <span class="ph">[תיאור הפרויקט / הלקוח / המנגנון]</span>.
+הנה כל הקונטקסט: <span class="ph">[מה המטרה, מי מעורב, מה התוצרים שרוצים לקבל]</span>.
+רפרנס למה שאני רוצה: <span class="ph">[לינק לאתר / תוצר דומה / קובץ מצורף]</span>.
+עכשיו תבנה לי תוכנית עבודה מסודרת לתהליך הזה, ושמור אותה בתיקייה.<button class="copy" type="button" data-for="p1">העתקה</button></div>
+    <p>ועוד טריק שווה: במקום לשלוח רפרנס, אפשר לבקש מ-Claude ללכת לחפש ברשת בעצמו. למשל, אם אתם מתחילים תהליך עם גורם מסוים:</p>
+    <div class="prompt" id="p2">אני הולך/ת לעשות תהליך ביחד עם <span class="ph">[שם האדם או החברה]</span>. תחפש ברשת כל מה שאתה יודע עליהם, כדי שנבנה בסיס לעבודה המשותפת. בסוף תבנה לי תוכנית עבודה איך לצלוח את התהליך הזה.<button class="copy" type="button" data-for="p2">העתקה</button></div>
+    <p class="tip">מה מקבלים מאחורי הקלעים? תיקייה שיש בה הכל. ומעכשיו, כל שיחה חדשה שקשורה לפרויקט פשוט מקשרים לאותה תיקייה, וכל הזיכרון והמידע הרלוונטי כבר שם.</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="n">6</span>מה יש לכם בצד המסך ב-Claude Code (ולמה זה משנה הכל)</h2>
+    <p>כשהסביבה פתוחה ב-Claude Code, יש בצד כמה דברים שחשוב-חשוב-חשוב לשים עליהם דגש. כלום מזה לא קיים בשיחה פשוטה בצ'אט:</p>
+    <ul>
+      <li><b>איפה הסביבה חיה.</b> רואים בדיוק באיזו תיקייה אתם ואיפה כל הדברים נמצאים.</li>
+      <li><b>Remote Control.</b> אפשרות לשלוח פקודות ובקשות שעולות לכם בדרך — ישר מהנייד. לא צריכים להיות מול המחשב, וכל החבר'ה שהסתובבו עם לפטופ פתוח יכולים להירגע.</li>
+      <li><b>קונטקסט וטוקנים.</b> רואים על מה מתבזבזים לכם טוקנים ומה המצב שלכם מתוך המיליון שיש לנצל.</li>
+      <li><b>קבצי זיכרון.</b> כל מה ש-Claude שומר על התהליך הזה ספציפית, בניגוד לצ'אט רנדומלי.</li>
+      <li><b>קונקטורים.</b> כל מה שמחובר לכם. יש לי על זה סרטון ייעודי בערוץ, תציצו.</li>
+      <li><b>טרמינל.</b> רואים את כל הפקודות ש-Claude שולח באופן אוטומטי לעבודה על המחשב שלכם.</li>
+      <li><b>שינויים בפלוס ומינוס.</b> רואים בדיוק מה הוא שינה עבורכם, ואפשר להגיד לו "תחזור" או "תשנה" בלי לכתוב כלום בעצמכם. הרבה יותר אינטואיטיבי.</li>
+      <li><b>תוצרים.</b> כל מה שהוא יוצר, בין אם לוקאלית במחשב ובין אם בלינק להפצה, וכל הקבצים של עולם התוכן הזה בתיקייה פתוחה מולכם.</li>
+      <li><b>סימולטור iOS.</b> בונים אפליקציה? חבר'ה עם אייפון יכולים להריץ סימולטור ולראות אותה חיה.</li>
+    </ul>
+  </section>
+
+  <section class="step">
+    <h2><span class="n">7</span>בוחן קצר: צ'אט או Claude Code?</h2>
+    <p>בדיקה קלה בשבילכם. על כל אחת מהמשימות הבאות, תחליטו לבד לפי העקרונות שלמדנו, ואז פתחו את התשובה:</p>
+    <details>
+      <summary>בקשה לעריכה של תמונה</summary>
+      <p class="ans"><b>צ'אט.</b> פעולה נקודתית, חד-פעמית, שלא תחזור. בדיוק בשביל זה הצ'אט קיים.</p>
+    </details>
+    <details>
+      <summary>מנגנון ליצירת תוכן באינסטגרם</summary>
+      <p class="ans"><b>Claude Code.</b> כבר במילה "מנגנון" יש את התשובה: תהליך שחוזר על עצמו ושאתם רוצים ש-Claude ילמד וישתפר בו מפעם לפעם.</p>
+    </details>
+    <details>
+      <summary>סידור מיילים ומענה עליהם</summary>
+      <p class="ans"><b>Claude Code.</b> משימה שחוזרת כל יום היא לא בקשה מזדמנת. בונים אותה פעם אחת כמנגנון, במקום לבקש מחדש בכל פעם.</p>
+    </details>
+    <p class="tip">מספיק שהבקשה היא לא מזדמנת, זה אומר שהיא צריכה להיכנס ולהיות מנגנון.</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="n">8</span>שורה תחתונה: עבודה חכמה, לא עבודה קשה</h2>
+    <p>Claude הוא כלי מדהים. אבל אם אתם מרגישים שאתם עובדים איתו לא יעיל, כנראה לקחתם עבודה פרויקטלית או חזרתית ובניתם אותה כל פעם מחדש, בצ'אט נפרד או תחת אותו צ'אט. יש דרך לעשות כל דבר:</p>
+    <ul>
+      <li>בקשה מזדמנת וחד-פעמית → <b>צ'אט</b>.</li>
+      <li>פרויקט, לקוח או תהליך שחוזר → <b>תיקייה ייעודית ב-Claude Code</b>.</li>
+      <li>מתחילים תמיד מקונטקסט + רפרנס + תוכנית עבודה.</li>
+      <li>כל שיחה חדשה מתחברת לאותה תיקייה, והזיכרון כבר שם.</li>
+    </ul>
+    <p>העבודה צריכה להיות תמיד עבודה חכמה ולא עבודה טיפשה, כי אחרת לוקחים כלי מאוד עוצמתי ומשתמשים בו בצורה שלא משרתת אתכם. רוצים עוד הדרכות כאלה? כתבו לי בתגובות ביוטיוב על מה תרצו סרטונים, ואני אעלה.</p>
+  </section>
+
+  <footer>
+    <p>שדרגתם את הקלוד שלכם בעוד כמה מונים? עכשיו לכו לבנות מנגנון 💙</p>
+    <div class="more">
+      <span class="more-h">רוצים עוד טיפים כאלה?</span>
+      <div class="social">
+        <a href="https://chat.whatsapp.com/Lsso3Pf0vlE8ya2yvNBNpJ" target="_blank" rel="noopener"><i style="background:#25D366"></i>קהילת הוואטסאפ</a>
+        <a href="https://youtube.com/@MorNissim" target="_blank" rel="noopener"><i style="background:#FF3B30"></i>יוטיוב</a>
+        <a href="https://www.instagram.com/mornissim_/" target="_blank" rel="noopener"><i style="background:#E1306C"></i>אינסטגרם</a>
+      </div>
+    </div>
+    <div class="sig"><a href="https://www.instagram.com/mornissim_/">@mornissim_</a></div>
+  </footer>
+</main>
+
+<script>
+  const textOf = box => [...box.childNodes].filter(n => !(n.classList && n.classList.contains('copy'))).map(n => n.textContent).join('').trim();
+  document.querySelectorAll('.copy').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const box = document.getElementById(btn.dataset.for);
+      const text = textOf(box);
+      const done = () => { btn.textContent = 'הועתק ✓'; btn.classList.add('done'); setTimeout(() => { btn.textContent = 'העתקה'; btn.classList.remove('done'); }, 2000); };
+      const fallback = () => { const r = document.createRange(); r.selectNodeContents(box); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'סמנתי, העתיקו ידנית'; };
+      try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+    });
+  });
+</script>
+
+<!-- flow socials -->
+<style>
+.flow-social{direction:rtl;font-family:'Satoshi',system-ui,-apple-system,sans-serif;max-width:680px;margin:40px auto 0;padding:0 16px;text-align:center}
+.flow-social h3{margin:0 0 14px;font-size:19px;font-weight:800;color:inherit}
+.flow-social .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.flow-social a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:15.5px;padding:11px 20px;border-radius:999px;border:1px solid rgba(128,148,180,.45);color:inherit;background:rgba(128,148,180,.08)}
+.flow-social a:hover{border-color:#3B82F6}
+.flow-social a i{width:10px;height:10px;border-radius:50%;flex:none}
+@media print{.flow-social{display:none}}
+</style>
+<div class="flow-social">
+  <h3>בואו נמשיך ביחד 💙</h3>
+  <div class="row">
+    <a href="https://chat.whatsapp.com/Lsso3Pf0vlE8ya2yvNBNpJ" target="_blank" rel="noopener"><i style="background:#25D366"></i>קהילת טכנו-Tips בוואצאפ</a>
+    <a href="https://youtube.com/@MorNissim" target="_blank" rel="noopener"><i style="background:#FF3B30"></i>ערוץ היוטיוב שלי</a>
+    <a href="https://www.instagram.com/mornissim_/" target="_blank" rel="noopener"><i style="background:#E1306C"></i>האינסטגרם שלי</a>
+  </div>
+</div>
+<!-- flow newsletter + tracking -->
+<style>
+.flow-nl{direction:rtl;font-family:'Satoshi',system-ui,-apple-system,sans-serif;max-width:680px;margin:48px auto 56px;padding:26px 22px;border-radius:18px;background:rgba(14,19,32,.92);border:1px solid rgba(141,180,240,.3);color:#F4F6FA;box-shadow:0 18px 50px -25px rgba(0,0,0,.6)}
+.flow-nl h3{margin:0 0 6px;font-size:21px;font-weight:800}
+.flow-nl p{margin:0 0 14px;font-size:15px;color:#C3CAD6;line-height:1.6}
+.flow-nl .row{display:flex;flex-wrap:wrap;gap:10px}
+.flow-nl input[type=text],.flow-nl input[type=email]{flex:1 1 150px;min-width:0;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-size:15px}
+.flow-nl input::placeholder{color:#8A93A5}
+.flow-nl button{flex:0 0 auto;padding:11px 22px;border:0;border-radius:999px;background:#3B82F6;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.flow-nl button:disabled{opacity:.6}
+.flow-nl label.consent{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;color:#8A93A5;line-height:1.5;margin-top:12px}
+.flow-nl label.consent input{margin-top:3px;flex-shrink:0}
+.flow-nl .ok{display:none;font-size:16px;font-weight:700;color:#7ee2b0;margin-top:8px}
+@media print{.flow-nl,.flow-topbar{display:none}}
+</style>
+<div class="flow-nl" id="flowNl">
+  <h3>רוצים עוד מדריכים כאלה? 💙</h3>
+  <p>הצטרפו לניוזלטר שלי וקבלו טיפים, מדריכים וכלים חדשים ישירות למייל.</p>
+  <form id="flowNlForm" novalidate>
+    <div class="row">
+      <input type="text" name="nlname" placeholder="שם פרטי" autocomplete="given-name" required>
+      <input type="email" name="nlemail" placeholder="אימייל" autocomplete="email" required>
+      <button type="submit">הרשמה</button>
+    </div>
+    <label class="consent"><input type="checkbox" name="nlconsent" required>
+      <span>אני מסכים/ה לקבל דיוורים פרסומיים מ-"flow-az" בהתאם לחוק הספאם, וקראתי והסכמתי לתנאי השימוש ומדיניות הפרטיות. ניתן להסיר את ההרשמה בכל עת.</span></label>
+    <div class="ok" id="flowNlOk">נרשמתם בהצלחה! 🎉 נתראה במייל.</div>
+  </form>
+</div>
+<script src="/js/leads.js"></script>
+<script>
+(function(){
+  var PAGE='maximize-claude';
+  function hit(kind){try{fetch('https://eblogcwzwechjbobarir.supabase.co/functions/v1/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:PAGE,kind:kind}),keepalive:true}).catch(function(){})}catch(e){}}
+  try{if(!sessionStorage.getItem('fg_'+PAGE)){sessionStorage.setItem('fg_'+PAGE,'1');hit('view')}}catch(e){hit('view')}
+  var f=document.getElementById('flowNlForm');
+  if(f)f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var em=f.nlemail.value.trim(),nm=f.nlname.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){f.nlemail.focus();return}
+    if(!f.nlconsent.checked){alert('יש לסמן את תיבת האישור כדי להירשם לניוזלטר.');return}
+    var btn=f.querySelector('button');btn.disabled=true;btn.textContent='שולח…';
+    window.sendFlowLead('ניוזלטר',{'שם':nm,'אימייל':em,'אישור דיוור':'כן'}).then(function(){
+      f.querySelector('.row').style.display='none';f.querySelector('.consent').style.display='none';
+      document.getElementById('flowNlOk').style.display='block';
+    }).catch(function(){btn.disabled=false;btn.textContent='הרשמה';
+      alert('אירעה שגיאה בהרשמה. נסו שוב או כתבו לנו: mor@flow-az.com');});
+  });
+})();
+</script>
+</body></html>

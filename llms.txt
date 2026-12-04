@@ -13,6 +13,10 @@ Flow מציע מדריכים חינמיים ומעשיים בעברית על AI 
 - [5 הפרומפטים לסקילים](https://flow-az.com/guides/claude-skills/): Five ready prompts for building Claude Skills — quotes, writing style, meeting summaries, customer replies, meeting briefs
 - [סדר בתיבה](https://flow-az.com/guides/inbox-order/): Organizing your email inbox once and for all with labels and automatic rules
 - [המדריך השלם לעבודה עם Gemini](https://flow-az.com/guides/gemini/): Working with Google Gemini — prompting principles, advanced techniques, common uses
+- [איך למקסם את השימוש בקלוד](https://flow-az.com/guides/maximize-claude/): Getting the most out of Claude — Chat vs. Claude Code, work environments per process, starting a new process right
+- [במקום לשלם על כלים — תבנו אותם עם קלוד קוד](https://flow-az.com/guides/build-tools-claude-code/): Building your own tools (links page, calculators, editors) with Claude Code instead of monthly subscriptions
+- [יצירת מודעות בקליק עם ChatGPT](https://flow-az.com/guides/chatgpt-ads/): OpenAI Ads Manager step by step — creating and managing ads inside ChatGPT
+- [Nano Banana — כל הסודות](https://flow-az.com/guides/nano-banana/): Google's Nano Banana image model — Hebrew text in images, stickers, infographics and photo editing with exact prompts
 
 ## Learning
 
