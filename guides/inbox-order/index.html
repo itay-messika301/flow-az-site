@@ -1,0 +1,616 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}</style><title>סדר בתיבה — מור נסים | Flow</title>
+<meta name="description" content="מדריך חינמי בעברית: לעשות סדר בתיבת המייל פעם אחת ולתמיד — תוויות, סינון אוטומטי וכללים שעובדים לבד.">
+<link rel="canonical" href="https://flow-az.com/guides/inbox-order/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="סדר בתיבה">
+<meta property="og:description" content="מדריך חינמי בעברית: לעשות סדר בתיבת המייל פעם אחת ולתמיד — תוויות, סינון אוטומטי וכללים שעובדים לבד.">
+<meta property="og:url" content="https://flow-az.com/guides/inbox-order/">
+<meta property="og:image" content="https://flow-az.com/images/flow-logo.png">
+<meta property="og:locale" content="he_IL">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "סדר בתיבה", "description": "מדריך חינמי בעברית: לעשות סדר בתיבת המייל פעם אחת ולתמיד — תוויות, סינון אוטומטי וכללים שעובדים לבד.", "inLanguage": "he", "url": "https://flow-az.com/guides/inbox-order/", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Mor Nissim", "url": "https://flow-az.com/about"}, "publisher": {"@type": "Organization", "name": "Flow", "url": "https://flow-az.com"}}</script>
+</head><body>
+<!-- flow topbar -->
+<style>
+.flow-topbar{position:sticky;top:0;z-index:999;display:flex;align-items:center;justify-content:space-between;gap:12px;direction:rtl;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:rgba(8,12,20,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.12);font-family:'Rubik','Heebo',-apple-system,sans-serif}
+.flow-topbar a{color:#fff;text-decoration:none;font-size:14.5px;font-weight:600;display:inline-flex;align-items:center;gap:7px}
+.flow-topbar a:hover{text-decoration:underline}
+.flow-topbar .ft-home{opacity:.85;font-weight:500}
+</style>
+<nav class="flow-topbar" aria-label="ניווט מדריכים">
+  <a href="/guides/">→ לכל המדריכים החינמיים</a>
+  <a class="ft-home" href="https://flow-az.com/">flow-az.com</a>
+</nav>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Assistant:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+
+<style>
+  /* ---------- palette: drafting paper, blueprint ink, markup pencil ---------- */
+  :root {
+    --paper:      #F1F4F6;
+    --surface:    #FFFFFF;
+    --surface-2:  #E7ECEF;
+    --rule:       #C9D4DA;
+    --rule-soft:  #DEE6EA;
+    --ink:        #10222D;
+    --ink-soft:   #4E6470;
+    --ink-faint:  #7C909B;
+    --blueprint:  #0E5C7F;
+    --pencil:     #A83A2C;
+    --field:      #3B7355;
+    --shadow:     0 1px 2px rgba(16,34,45,.06), 0 8px 24px -16px rgba(16,34,45,.28);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:      #0C171E;
+      --surface:    #12212B;
+      --surface-2:  #1A2C38;
+      --rule:       #2A414F;
+      --rule-soft:  #1E323E;
+      --ink:        #E4EDF2;
+      --ink-soft:   #A2B6C1;
+      --ink-faint:  #748B98;
+      --blueprint:  #62B4DA;
+      --pencil:     #E0836F;
+      --field:      #79B891;
+      --shadow:     0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.7);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:      #0C171E;
+    --surface:    #12212B;
+    --surface-2:  #1A2C38;
+    --rule:       #2A414F;
+    --rule-soft:  #1E323E;
+    --ink:        #E4EDF2;
+    --ink-soft:   #A2B6C1;
+    --ink-faint:  #748B98;
+    --blueprint:  #62B4DA;
+    --pencil:     #E0836F;
+    --field:      #79B891;
+    --shadow:     0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.7);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    direction: rtl;
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Assistant", "Segoe UI", system-ui, sans-serif;
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .sheet {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: clamp(28px, 6vw, 72px) clamp(20px, 5vw, 48px) 96px;
+  }
+
+  /* ---------- masthead ---------- */
+  .masthead {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding-bottom: 30px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .eyebrow {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--blueprint);
+  }
+  h1 {
+    font-family: "Frank Ruhl Libre", Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(38px, 7vw, 58px);
+    line-height: 1.08;
+    letter-spacing: -.015em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .standfirst {
+    font-size: clamp(18px, 2.4vw, 21px);
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 60ch;
+    margin: 0;
+  }
+
+  .statusbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 26px;
+    margin-top: 8px;
+  }
+  .stat { display: flex; flex-direction: column; gap: 2px; }
+  .stat dt {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 10.5px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .stat dd {
+    margin: 0;
+    font-weight: 600;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- sections ---------- */
+  section { margin-top: 56px; }
+  h2 {
+    font-family: "Frank Ruhl Libre", Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(25px, 3.6vw, 31px);
+    line-height: 1.25;
+    margin: 0 0 6px;
+    text-wrap: balance;
+  }
+  .sectionrule {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    border-top: 1px solid var(--rule);
+    padding-top: 14px;
+    margin-bottom: 22px;
+  }
+  .sectionrule .num {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--blueprint);
+    font-variant-numeric: tabular-nums;
+  }
+  p { margin: 0 0 16px; max-width: 65ch; }
+  p:last-child { margin-bottom: 0; }
+  strong { font-weight: 700; }
+
+  /* ---------- the two ledgers ---------- */
+  .ledgers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 20px;
+  }
+  .ledger {
+    background: var(--surface);
+    border: 1px solid var(--rule-soft);
+    border-radius: 3px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .ledger > header {
+    padding: 16px 20px 14px;
+    border-bottom: 1px solid var(--rule-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ledger.remove > header { border-top: 3px solid var(--pencil); }
+  .ledger.keep   > header { border-top: 3px solid var(--field); }
+  .ledger h3 {
+    margin: 0;
+    font-family: "Assistant", sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .ledger.remove h3 { color: var(--pencil); }
+  .ledger.keep   h3 { color: var(--field); }
+  .ledger ul { margin: 0; padding: 14px 20px 20px; list-style: none; }
+  .ledger li {
+    position: relative;
+    padding: 7px 20px 7px 0;
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .ledger li:last-child { border-bottom: 0; }
+  .ledger li::before {
+    content: "";
+    position: absolute;
+    right: 2px;
+    top: 15px;
+    width: 7px;
+    height: 1.5px;
+  }
+  .ledger.remove li::before { background: var(--pencil); }
+  .ledger.keep   li::before { background: var(--field); }
+  .ledger li b { color: var(--ink); font-weight: 600; }
+
+  .callout {
+    margin-top: 20px;
+    padding: 16px 20px;
+    background: var(--surface-2);
+    border-right: 3px solid var(--blueprint);
+    border-radius: 2px;
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
+  .callout p { margin: 0; max-width: none; }
+
+  /* ---------- labels table ---------- */
+  .tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 420px; }
+  th, td {
+    text-align: right;
+    padding: 11px 14px 11px 0;
+    border-bottom: 1px solid var(--rule-soft);
+    vertical-align: top;
+  }
+  th {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 600;
+    border-bottom-color: var(--rule);
+  }
+  td:first-child { width: 40%; white-space: nowrap; }
+  td { font-size: 15.5px; color: var(--ink-soft); }
+  .tag {
+    display: inline-block;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--surface-2);
+    border: 1px solid var(--rule-soft);
+    border-radius: 2px;
+    padding: 2px 8px;
+    direction: rtl;
+  }
+
+  /* ---------- phased rollout ---------- */
+  .phases { display: flex; flex-direction: column; gap: 2px; }
+  .phase {
+    display: grid;
+    grid-template-columns: 84px 1fr;
+    gap: 18px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .phase:first-child { border-top: 1px solid var(--rule-soft); }
+  .phase .marker {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--blueprint);
+    padding-top: 4px;
+  }
+  .phase h3 { margin: 0 0 6px; font-size: 17.5px; font-weight: 700; }
+  .phase p { font-size: 15.5px; color: var(--ink-soft); margin: 0; }
+  .phase.done .marker { color: var(--field); }
+  .phase.done h3::after {
+    content: "בוצע";
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 10.5px;
+    letter-spacing: .08em;
+    color: var(--field);
+    border: 1px solid var(--field);
+    border-radius: 2px;
+    padding: 1px 6px;
+    margin-right: 10px;
+    vertical-align: 3px;
+    font-weight: 600;
+  }
+
+  /* ---------- controls ---------- */
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+  }
+  .control {
+    background: var(--surface);
+    border: 1px solid var(--rule-soft);
+    border-radius: 3px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+  .control .cmd {
+    display: inline-block;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--blueprint);
+    direction: ltr;
+    margin-bottom: 7px;
+  }
+  .control p { font-size: 15px; color: var(--ink-soft); margin: 0; }
+
+  /* ---------- pending work ---------- */
+  .pending { display: flex; flex-direction: column; gap: 0; }
+  .pending .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .pending .row:first-child { border-top: 1px solid var(--rule-soft); }
+  .pending .name { font-weight: 600; font-size: 16px; }
+  .pending .state {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    white-space: nowrap;
+  }
+  .pending .row.live .state { color: var(--field); }
+
+  footer {
+    margin-top: 64px;
+    padding-top: 22px;
+    border-top: 1px solid var(--rule);
+    font-size: 14px;
+    color: var(--ink-faint);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    justify-content: space-between;
+  }
+
+  @media (max-width: 560px) {
+    .phase { grid-template-columns: 1fr; gap: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+
+<div class="sheet">
+
+  <header class="masthead">
+    <div class="eyebrow">מנגנון מיון מייל · הפעלה</div>
+    <h1>סדר בתיבה</h1>
+    <p class="standfirst">
+      מנגנון שעובר על כל מייל שנכנס אליך, מעביר לאשפה את מה שלא דורש ממך כלום,
+      ומתייג את השאר לפי פרויקט וסוג שולח — כדי שמה שנשאר מולך יהיה רק מה שבאמת צריך אותך.
+    </p>
+    <dl class="statusbar">
+      <div class="stat"><dt>נפח יומי</dt><dd>כ‑120 מיילים</dd></div>
+      <div class="stat"><dt>סריקה יומית</dt><dd>18:00</dd></div>
+      <div class="stat"><dt>סיכום יומי</dt><dd>19:00</dd></div>
+      <div class="stat"><dt>שחזור מהאשפה</dt><dd>30 יום</dd></div>
+    </dl>
+  </header>
+
+  <section>
+    <div class="sectionrule"><span class="num">01</span><h2>מה נמחק ומה מוגן</h2></div>
+    <p>
+      זו הטבלה החשובה במסמך. הצד הימני הוא מה שהמנגנון רשאי להעביר לאשפה.
+      הצד השמאלי הוא מה ש<strong>אסור לו לגעת בו בשום מקרה</strong> — לא בטעות, ולא אם השתכנע שכדאי.
+    </p>
+
+    <div class="ledgers">
+      <div class="ledger remove">
+        <header><h3>עובר לאשפה</h3></header>
+        <ul>
+          <li><b>מענה אוטומטי</b> — "מחוץ למשרד", תשובות אוטומטיות</li>
+          <li><b>ביטולי אירועים</b> — הודעה שפגישה בוטלה</li>
+          <li><b>תשובות זימון של אחרים</b> — "פלוני אישר הגעה"</li>
+          <li><b>העלאות קבצים שאינן אדריכלות</b> — נבדק גם בכותרת וגם בגוף המייל. אדריכלות נוף ואדריכלות פנים נחשבות דיסציפלינות אחרות ונמחקות</li>
+          <li><b>העתקי מסמכים ממערכת הסליקה</b> — כל "[העתק] חשבונית / קבלה / הצעת מחיר" שהמערכת מייצרת אוטומטית</li>
+          <li><b>פרסומות וניוזלטרים</b> — דיוור המוני</li>
+          <li><b>פייסבוק ואינסטגרם</b></li>
+          <li><b>קודי אימות</b> — ורק שעה אחרי שהגיעו, כדי שלא ייעלם לך קוד שאתה באמצע להזין</li>
+          <li><b>עותקים כפולים</b> — אותו מייל שהגיע פעמיים</li>
+        </ul>
+      </div>
+
+      <div class="ledger keep">
+        <header><h3>מוגן מפני מחיקה</h3></header>
+        <ul>
+          <li><b>הזמנות ליומן שממתינות לאישור שלך</b> — כל דבר שדורש ממך החלטה עובר אליך, נקודה</li>
+          <li><b>דואר ישראל</b> — כל הודעות המשלוחים</li>
+          <li><b>הודעות שמייל שלך לא נמסר</b> — אלה בדיוק מה שאתה צריך לדעת</li>
+          <li><b>כל מייל שכתבת או ענית בו</b></li>
+          <li><b>מיילים שסימנת בכוכב</b></li>
+          <li><b>מילים שחוסמות מחיקה בנושא</b> — חשבונית, קבלה, חוזה, הסכם, משפטי, עורך דין, תביעה, היתר, ועדה מקומית, טופס 4, מס הכנסה, ביטוח לאומי</li>
+          <li><b>כל מה שהמנגנון לא בטוח לגביו</b> — פחות מ‑85% ביטחון נשאר בתיבה ומופיע בסיכום היומי</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p>
+        <strong>שום דבר לא נמחק לצמיתות.</strong> הכל עובר לאשפה, נשמר שם 30 יום, ומקבל את התווית
+        <span class="tag">AI/נמחק אוטומטית</span> — כך שתוכל לראות בבת אחת בדיוק מה נלקח, ולהחזיר בלחיצה.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sectionrule"><span class="num">02</span><h2>התוויות שיופיעו בתיבה</h2></div>
+    <p>
+      מה שנשאר בתיבה מתויג אוטומטית. אתה יכול ללחוץ על תווית ולראות רק אותה,
+      במקום לגלול את כל הדואר הנכנס.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>תווית</th><th>מה תמצא בה</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="tag">הצעות מחיר לטיפול</span></td><td>כל מי שמבקש ממך הצעת מחיר</td></tr>
+          <tr><td><span class="tag">ג'מבו מייל</span></td><td>כל מייל עם קבצים בג'מבו — גם כשהקישור יושב בתוך מייל רגיל של מישהו אחר</td></tr>
+          <tr><td><span class="tag">פרויקטים / שם הפרויקט</span></td><td>כל המיילים של אותו פרויקט במקום אחד</td></tr>
+          <tr><td><span class="tag">סוג / אדריכל</span></td><td>וכן יועץ, לקוח, ספק, קבלן, רשות</td></tr>
+          <tr><td><span class="tag">סטטוס / דורש אישור</span></td><td>הזמנות יומן שממתינות להחלטה שלך</td></tr>
+          <tr><td><span class="tag">סטטוס / דורש מענה</span></td><td>מיילים ששואלים אותך שאלה ישירה</td></tr>
+          <tr><td><span class="tag">סטטוס / קבצים כבדים</span></td><td>מיילים עם קישור להורדת קבצים</td></tr>
+          <tr><td><span class="tag">AI / לבדיקה</span></td><td>מה שהמנגנון לא היה בטוח לגביו</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sectionrule"><span class="num">03</span><h2>ההפעלה בשלושה שלבים</h2></div>
+    <p>
+      ההפעלה מדורגת בכוונה. אין סיבה שתיתן למנגנון למחוק לפני שראית במו עיניך שהוא צודק.
+    </p>
+
+    <div class="phases">
+      <div class="phase done">
+        <div class="marker">שלב 0</div>
+        <div>
+          <h3>הרצה יבשה</h3>
+          <p>המנגנון עבר על כ‑900 מיילים אמיתיים מהתיבה שלך ורשם מה היה עושה בכל אחד — בלי לגעת בכלום. משם כוילו הכללים.</p>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="marker">שלב 1</div>
+        <div>
+          <h3>שבוע ראשון — מחיקה חלקית</h3>
+          <p>
+            הכללים הוודאיים מוחקים: מענה אוטומטי, ביטולי אירועים, פייסבוק, דיוור המוני.
+            אבל כל החלטת מחיקה של ה‑AI רק מקבלת תווית <span class="tag">AI/היה נמחק</span> ונשארת בתיבה.
+            פעם ביום אתה לוחץ על התווית הזאת ורואה בדיוק מה הוא היה לוקח.
+          </p>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="marker">שלב 2</div>
+        <div>
+          <h3>הפעלה מלאה</h3>
+          <p>אחרי שאישרת שהתיוג מדויק, ה‑AI מקבל גם הרשאת מחיקה. ההגנות מסעיף 01 נשארות בתוקף תמיד.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sectionrule"><span class="num">04</span><h2>השליטה נשארת אצלך</h2></div>
+    <p>
+      שלוש פקודות. אפשר להריץ אותן בעצמך מתוך הפרויקט, או פשוט לבקש ממני.
+      עצירה היא מיידית ולא מוחקת שום נתון.
+    </p>
+    <div class="controls">
+      <div class="control">
+        <span class="cmd">pause()</span>
+        <p>עוצר הכל מיידית. המנגנון מפסיק לגעת במיילים, ושום הגדרה לא הולכת לאיבוד.</p>
+      </div>
+      <div class="control">
+        <span class="cmd">resume()</span>
+        <p>מחזיר לפעולה בדיוק מהמקום שבו נעצר.</p>
+      </div>
+      <div class="control">
+        <span class="cmd">shutdown()</span>
+        <p>כיבוי מלא. המנגנון מפסיק לרוץ עד להפעלה מחדש.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sectionrule"><span class="num">05</span><h2>הסיכום שיחכה לך כל בוקר</h2></div>
+    <p>
+      המנגנון סורק פעם ביום ב‑18:00 את כל מה שנכנס ב‑24 השעות שקדמו לו,
+      וב‑19:00 שולח לך מייל אחד קצר: כמה מיילים נבדקו, מה נמחק ולפי איזו קטגוריה,
+      אילו בקשות להצעת מחיר נכנסו — ורשימה של המיילים שהמנגנון לא היה בטוח לגביהם,
+      עם קישור ישיר לכל אחד.
+    </p>
+    <p>
+      <strong>ואם משהו נשבר, אתה תדע.</strong> אם הסריקה לא רצה, או שרכיב הבינה המלאכותית
+      לא פעל, הסיכום מגיע עם התראה אדומה בראש המייל — ולא בשקט. מנגנון שנופל בלי להודיע
+      גרוע יותר ממנגנון שלא הופעל.
+    </p>
+  </section>
+
+  <section>
+    <div class="sectionrule"><span class="num">06</span><h2>מה כבר עובד ומה עוד בדרך</h2></div>
+    <div class="pending">
+      <div class="row live"><span class="name">מחיקה ומיון אוטומטי</span><span class="state">מוכן</span></div>
+      <div class="row live"><span class="name">קטלוג לפי פרויקט וסוג שולח</span><span class="state">מוכן</span></div>
+      <div class="row live"><span class="name">מבנה תוויות לתיבה</span><span class="state">מוכן</span></div>
+      <div class="row live"><span class="name">תיוק אוטומטי של מיילי ג'מבו מייל</span><span class="state">מוכן</span></div>
+      <div class="row"><span class="name">הורדה אוטומטית של הקבצים לתיקיות הפרויקט</span><span class="state">בפיתוח</span></div>
+      <div class="row"><span class="name">טיוטות מענה אוטומטיות</span><span class="state">ממתין לחומרים</span></div>
+      <div class="row"><span class="name">חתימת מייל מקצועית</span><span class="state">ממתין לחומרים</span></div>
+    </div>
+    <div class="callout">
+      <p>
+        שלושת האחרונים ממתינים לחומרים ממך: מבנה תיקיות הפרויקטים, כמה תשובות שכתבת בעבר
+        להצעות מחיר ולפניות חוזרות, והפרטים לחתימה כולל הכללים שלך לתיאום פגישות.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <span>Flow · מור נסים</span>
+    <span>אוגוסט 2026</span>
+  </footer>
+
+</div>
+
+<!-- flow newsletter + tracking -->
+<style>
+.flow-nl{direction:rtl;font-family:'Rubik','Heebo',-apple-system,sans-serif;max-width:680px;margin:48px auto 56px;padding:26px 22px;border-radius:18px;background:rgba(14,19,32,.92);border:1px solid rgba(141,180,240,.3);color:#F4F6FA;box-shadow:0 18px 50px -25px rgba(0,0,0,.6)}
+.flow-nl h3{margin:0 0 6px;font-size:21px;font-weight:800}
+.flow-nl p{margin:0 0 14px;font-size:15px;color:#C3CAD6;line-height:1.6}
+.flow-nl .row{display:flex;flex-wrap:wrap;gap:10px}
+.flow-nl input[type=text],.flow-nl input[type=email]{flex:1 1 150px;min-width:0;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-size:15px}
+.flow-nl input::placeholder{color:#8A93A5}
+.flow-nl button{flex:0 0 auto;padding:11px 22px;border:0;border-radius:999px;background:#3B82F6;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.flow-nl button:disabled{opacity:.6}
+.flow-nl label.consent{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;color:#8A93A5;line-height:1.5;margin-top:12px}
+.flow-nl label.consent input{margin-top:3px;flex-shrink:0}
+.flow-nl .ok{display:none;font-size:16px;font-weight:700;color:#7ee2b0;margin-top:8px}
+@media print{.flow-nl,.flow-topbar{display:none}}
+</style>
+<div class="flow-nl" id="flowNl">
+  <h3>רוצים עוד מדריכים כאלה? 💙</h3>
+  <p>הצטרפו לניוזלטר שלי וקבלו טיפים, מדריכים וכלים חדשים ישירות למייל.</p>
+  <form id="flowNlForm" novalidate>
+    <div class="row">
+      <input type="text" name="nlname" placeholder="שם פרטי" autocomplete="given-name" required>
+      <input type="email" name="nlemail" placeholder="אימייל" autocomplete="email" required>
+      <button type="submit">הרשמה</button>
+    </div>
+    <label class="consent"><input type="checkbox" name="nlconsent" required>
+      <span>אני מסכים/ה לקבל דיוורים פרסומיים מ-"flow-az" בהתאם לחוק הספאם, וקראתי והסכמתי לתנאי השימוש ומדיניות הפרטיות. ניתן להסיר את ההרשמה בכל עת.</span></label>
+    <div class="ok" id="flowNlOk">נרשמתם בהצלחה! 🎉 נתראה במייל.</div>
+  </form>
+</div>
+<script src="/js/leads.js"></script>
+<script>
+(function(){
+  var PAGE='inbox-order';
+  function hit(kind){try{fetch('https://eblogcwzwechjbobarir.supabase.co/functions/v1/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:PAGE,kind:kind}),keepalive:true}).catch(function(){})}catch(e){}}
+  try{if(!sessionStorage.getItem('fg_'+PAGE)){sessionStorage.setItem('fg_'+PAGE,'1');hit('view')}}catch(e){hit('view')}
+  var f=document.getElementById('flowNlForm');
+  if(f)f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var em=f.nlemail.value.trim(),nm=f.nlname.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){f.nlemail.focus();return}
+    if(!f.nlconsent.checked){alert('יש לסמן את תיבת האישור כדי להירשם לניוזלטר.');return}
+    var btn=f.querySelector('button');btn.disabled=true;btn.textContent='שולח…';
+    window.sendFlowLead('ניוזלטר',{'שם':nm,'אימייל':em,'אישור דיוור':'כן'}).then(function(){
+      f.querySelector('.row').style.display='none';f.querySelector('.consent').style.display='none';
+      document.getElementById('flowNlOk').style.display='block';
+    }).catch(function(){btn.disabled=false;btn.textContent='הרשמה';
+      alert('אירעה שגיאה בהרשמה. נסו שוב או כתבו לנו: mor@flow-az.com');});
+  });
+})();
+</script>
+</body></html>

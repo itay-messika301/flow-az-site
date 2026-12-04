@@ -1,0 +1,720 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>המדריך המלא: ככה המיילים שלכם יגיעו באמת ליעד! — מור נסים | Flow</title>
+<meta name="description" content="מדריך חינמי בעברית: איך לוודא שהמיילים שלכם לא נופלים לספאם — אימות דומיין, SPF, DKIM ו-DMARC בשפה פשוטה, צעד אחר צעד.">
+<link rel="canonical" href="https://flow-az.com/guides/email-deliverability/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="המדריך המלא: ככה המיילים שלכם יגיעו באמת ליעד!">
+<meta property="og:description" content="מדריך חינמי בעברית: איך לוודא שהמיילים שלכם לא נופלים לספאם — אימות דומיין, SPF, DKIM ו-DMARC בשפה פשוטה, צעד אחר צעד.">
+<meta property="og:url" content="https://flow-az.com/guides/email-deliverability/">
+<meta property="og:image" content="https://flow-az.com/images/flow-logo.png">
+<meta property="og:locale" content="he_IL">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "המדריך המלא: ככה המיילים שלכם יגיעו באמת ליעד!", "description": "מדריך חינמי בעברית: איך לוודא שהמיילים שלכם לא נופלים לספאם — אימות דומיין, SPF, DKIM ו-DMARC בשפה פשוטה, צעד אחר צעד.", "inLanguage": "he", "url": "https://flow-az.com/guides/email-deliverability/", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Mor Nissim", "url": "https://flow-az.com/about"}, "publisher": {"@type": "Organization", "name": "Flow", "url": "https://flow-az.com"}}</script>
+</head><body>
+<!-- flow topbar -->
+<style>
+.flow-topbar{position:sticky;top:0;z-index:999;display:flex;align-items:center;justify-content:space-between;gap:12px;direction:rtl;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:rgba(8,12,20,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.12);font-family:'Rubik','Heebo',-apple-system,sans-serif}
+.flow-topbar a{color:#fff;text-decoration:none;font-size:14.5px;font-weight:600;display:inline-flex;align-items:center;gap:7px}
+.flow-topbar a:hover{text-decoration:underline}
+.flow-topbar .ft-home{opacity:.85;font-weight:500}
+</style>
+<nav class="flow-topbar" aria-label="ניווט מדריכים">
+  <a href="/guides/">→ לכל המדריכים החינמיים</a>
+  <a class="ft-home" href="https://flow-az.com/">flow-az.com</a>
+</nav>
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="30 טיפים, איך יוצאים מקידומי מכירות, ואימות דומיין (SPF, DKIM, DMARC) צעד אחר צעד בסמוב ובגודדי. מאת מור נסים.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Layout: one reading column like the Flow toolkit pages, sticky chapter chips, numbered tip cards with a source line under each */
+:root{
+  --bg:#F5F8FC; --card:#FFFFFF; --soft:#EEF4FA; --line:#DCE5EE;
+  --text:#0B1A2A; --muted:#4D6176; --dim:#7E90A3;
+  --accent:#1A72C8; --accent-deep:#0F5AA6; --accent-soft:rgba(26,114,200,.10);
+  --warn:#B4541A; --warn-soft:rgba(214,120,40,.12);
+  --ok:#1F8A50; --ok-soft:rgba(31,138,80,.12);
+  --glow:rgba(79,168,245,.18);
+  --cta1:#1A72C8; --cta2:#0d3a63; --on-accent:#FFFFFF;
+  --font: Heebo, "Segoe UI", Arial, system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1622; --card:#122131; --soft:#17293C; --line:#24394F;
+    --text:#E8EFF7; --muted:#A3B5C8; --dim:#7F93A8;
+    --accent:#5AABF2; --accent-deep:#8CC4F5; --accent-soft:rgba(90,171,242,.14);
+    --warn:#F0A36A; --warn-soft:rgba(240,163,106,.14);
+    --ok:#5CCB8E; --ok-soft:rgba(92,203,142,.14);
+    --glow:rgba(79,168,245,.12);
+    --cta1:#1B5E9E; --cta2:#0B2A47; --on-accent:#06121E;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1622; --card:#122131; --soft:#17293C; --line:#24394F;
+  --text:#E8EFF7; --muted:#A3B5C8; --dim:#7F93A8;
+  --accent:#5AABF2; --accent-deep:#8CC4F5; --accent-soft:rgba(90,171,242,.14);
+  --warn:#F0A36A; --warn-soft:rgba(240,163,106,.14);
+  --ok:#5CCB8E; --ok-soft:rgba(92,203,142,.14);
+  --glow:rgba(79,168,245,.12);
+  --cta1:#1B5E9E; --cta2:#0B2A47; --on-accent:#06121E;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(900px 600px at 100% -10%,var(--glow),transparent 60%);direction:rtl}
+.wrap{max-width:780px;margin:0 auto;padding-block:0 72px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible+label{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+code{font-family:var(--mono);font-size:.88em;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px;direction:ltr;unicode-bidi:isolate}
+h1,h2,h3{text-wrap:balance;margin:0}
+p{margin:0}
+
+header{padding-block:40px 24px;display:flex;gap:18px;align-items:flex-start}
+header .txt{flex:1;min-width:0}
+.me{flex:none;width:96px;height:96px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px var(--card),0 0 0 7px var(--accent),0 12px 30px rgba(11,26,42,.18);margin-top:6px}
+@media (min-width:640px){.me{width:140px;height:140px}}
+.kicker{font-size:14px;font-weight:800;color:var(--accent);letter-spacing:.03em}
+h1{font-size:clamp(30px,7.4vw,48px);font-weight:900;line-height:1.12;margin:10px 0 14px}
+h1 span{color:var(--accent)}
+.intro{font-size:18px;color:var(--muted);max-width:600px}
+.by{margin-top:16px;font-size:15px;color:var(--muted)}
+.by b{color:var(--text)}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.stat{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px}
+.stat b{display:block;font-size:24px;font-weight:900;color:var(--accent);line-height:1.2}
+.stat span{font-size:14px;color:var(--muted)}
+
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding-block:12px 16px;position:sticky;top:env(safe-area-inset-top,0px);background:linear-gradient(var(--bg) 78%,transparent);z-index:5;scrollbar-width:none;margin-top:18px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:none;font-size:14px;font-weight:700;color:var(--text);text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:7px 15px;background:var(--card)}
+nav.toc a:hover{border-color:var(--accent);color:var(--accent)}
+
+section{margin-top:48px;scroll-margin-top:72px}
+.chap{font-size:13.5px;font-weight:800;color:var(--accent);letter-spacing:.04em}
+h2{font-size:clamp(25px,5.6vw,31px);font-weight:900;line-height:1.2;margin-top:4px}
+.sub{color:var(--muted);font-size:16.5px;margin-top:8px;max-width:640px}
+
+.tips{display:grid;gap:12px;margin-top:18px}
+.tip{display:grid;grid-template-columns:40px 1fr;gap:14px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px}
+.tip .n{width:40px;height:40px;border-radius:50%;border:2.5px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;font-variant-numeric:tabular-nums}
+.tip.reel{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.tip.reel .n{background:var(--accent);color:var(--on-accent)}
+.tip .body{min-width:0;display:grid;gap:6px}
+.tip h3{font-size:18.5px;font-weight:900;line-height:1.35}
+.tip p{color:var(--muted);font-size:16px}
+.tip p b{color:var(--text)}
+.src{font-size:13px;color:var(--dim)}
+.src a{color:var(--dim)}
+.badge{display:inline-block;font-size:12.5px;font-weight:800;border-radius:999px;padding:2px 10px;margin-inline-start:6px;vertical-align:2px}
+.badge.r{background:var(--accent-soft);color:var(--accent)}
+.badge.m{background:var(--warn-soft);color:var(--warn)}
+
+.group{font-size:20px;font-weight:900;margin-top:30px;display:flex;align-items:center;gap:10px}
+.group::after{content:"";flex:1;height:1.5px;background:var(--line)}
+
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:20px;margin-top:16px}
+.card h3{font-size:19px;font-weight:900}
+.card > p{margin-top:8px;color:var(--muted)}
+
+.terms{display:grid;gap:10px;margin-top:16px}
+.term{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:baseline;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+.term b{font-size:18px;font-weight:900;color:var(--accent);direction:ltr;text-align:right}
+.term span{color:var(--text)}
+.term small{display:block;color:var(--dim);font-size:13px;margin-top:4px}
+
+.scroll{overflow-x:auto;border-radius:16px;border:1.5px solid var(--line);margin-top:14px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}
+th,td{padding:11px 12px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--accent);background:var(--accent-soft)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:800}
+.yes{color:var(--ok);font-weight:800}
+.no{color:var(--dim)}
+
+.steps{display:grid;gap:12px;margin-top:16px;counter-reset:s}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px}
+.step i{font-style:normal;width:44px;height:44px;border-radius:50%;border:3px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px}
+.step.done i{background:var(--accent);color:var(--on-accent)}
+.step .body{min-width:0}
+.step b{font-size:18.5px;font-weight:900;display:block;line-height:1.35}
+.step p{color:var(--muted);font-size:16px;margin-top:4px}
+.path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.path span{background:var(--soft);border:1.5px solid var(--line);border-radius:10px;padding:3px 10px;font-weight:700;font-size:14.5px}
+.path em{font-style:normal;color:var(--dim);font-weight:900}
+
+.rec{margin-top:12px;border:1.5px dashed var(--line);border-radius:14px;overflow:hidden}
+.rec div{display:grid;grid-template-columns:90px 1fr;gap:10px;padding:9px 12px;border-bottom:1px dashed var(--line);font-size:15px}
+.rec div:last-child{border-bottom:0}
+.rec .k{color:var(--dim);font-weight:700;font-size:13.5px}
+.rec .v{min-width:0;overflow-wrap:anywhere}
+
+.note{margin-top:14px;font-size:15.5px;color:var(--muted);background:var(--accent-soft);border-radius:14px;padding:12px 16px}
+.note b{color:var(--text)}
+.note.warn{background:var(--warn-soft)}
+.note.calm{background:var(--ok-soft);font-size:16.5px;color:var(--text);margin-top:16px}
+.note.calm b{display:block;font-size:18px;color:var(--ok);margin-bottom:2px}
+.legal-top{margin-top:10px;font-size:13.5px;color:var(--dim)}
+.legal-top a{color:var(--dim)}
+section.legal{margin-top:40px;border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;background:var(--soft);display:grid;gap:8px}
+section.legal h3{font-size:17px;font-weight:900}
+section.legal p{font-size:15px;color:var(--muted)}
+
+.quote{position:relative;background:var(--soft);border:1.5px solid var(--line);border-radius:16px;padding:16px 16px 60px;margin-top:14px;white-space:pre-wrap;font-size:16px;line-height:1.7}
+.quote .lbl{display:block;font-size:12.5px;font-weight:800;color:var(--accent);margin-bottom:6px;white-space:normal}
+.copy{position:absolute;bottom:12px;left:12px;font:inherit;font-size:15px;font-weight:800;border:0;border-radius:12px;padding:8px 18px;background:var(--accent);color:var(--on-accent);cursor:pointer}
+.copy.ok{background:var(--ok)}
+
+ul.check{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+ul.check li{display:grid;grid-template-columns:26px 1fr;gap:8px}
+ul.check li::before{content:"";width:20px;height:20px;margin-top:4px;border-radius:6px;border:2px solid var(--accent);background:var(--accent-soft)}
+
+ol.srcs{margin:14px 0 0;padding-inline-start:22px;display:grid;gap:8px;font-size:14.5px;color:var(--muted)}
+ol.srcs a{overflow-wrap:anywhere}
+
+.cta{margin-top:56px;color:#fff;background:linear-gradient(160deg,var(--cta1),var(--cta2));border-radius:24px;padding:28px 22px;text-align:center}
+.cta h2{font-size:26px;color:#fff}
+.cta p{color:rgba(255,255,255,.86);margin:8px 0 18px}
+.btn{display:block;text-decoration:none;font-weight:800;font-size:17px;border-radius:14px;padding:14px;margin-top:10px}
+.btn.wa{background:#fff;color:#0B1A2A}
+.btn.ig,.btn.yt{background:rgba(255,255,255,.14);color:#fff}
+footer{margin-top:32px;text-align:center;color:var(--dim);font-size:13.5px;display:grid;gap:6px}
+footer a{color:var(--muted)}
+
+@media (max-width:520px){
+  header{flex-direction:column-reverse;gap:14px}
+  .me{width:84px;height:84px}
+  .stats{grid-template-columns:1fr 1fr 1fr}
+  .stat b{font-size:20px}
+  .term{grid-template-columns:1fr}
+  .rec div{grid-template-columns:1fr}
+}
+</style>
+
+<div class="wrap">
+
+<header>
+  <div class="txt">
+    <div class="kicker">מדריך חינמי · מור נסים</div>
+    <h1>המדריך המלא: <span>ככה המיילים שלכם יגיעו באמת ליעד!</span></h1>
+    <p class="intro">כתבתם מייל טוב, ושלחתם. ואז הוא נחת בספאם או נקבר בלשונית "קידומי מכירות". כאן ריכזתי את כל מה שצריך לעשות כדי שזה לא יקרה, בשפה פשוטה, עם מקור רשמי לכל מספר.</p>
+    <p class="by">מאת <b>מור נסים</b> · Flow, אוטומציות ו-AI</p>
+  </div>
+  <img class="me" src="data:image/jpeg;base64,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" alt="מור נסים">
+</header>
+
+<div class="stats">
+  <div class="stat"><b>30</b><span>טיפים מעשיים</span></div>
+  <div class="stat"><b>3</b><span>רשומות אימות</span></div>
+  <div class="stat"><b class="ltr">0.3%</b><span>הקו האדום של תלונות</span></div>
+</div>
+
+<p class="note calm"><b>לא צריך לעשות הכל, ובטח לא השבוע.</b> אין חובה ליישם את כל 30 הטיפים. כל טיפ שתיישמו מגדיל את הסיכוי שהמיילים שלכם יאומתו ויגיעו ליעד. התחילו מהארבעה שבפרק 1, והמשיכו בקצב שלכם.</p>
+<p class="legal-top">המדריך הוא מידע כללי ולא ייעוץ משפטי. <a href="#legal">לדיסקליימר המלא</a></p>
+
+<nav class="toc" aria-label="פרקים">
+  <a href="#reel">4 הטיפים מהריל</a>
+  <a href="#tips">עוד 26 טיפים</a>
+  <a href="#promo">לצאת מקידומי מכירות</a>
+  <a href="#auth">אימות צעד אחר צעד</a>
+  <a href="#test">בודקים שזה עובד</a>
+  <a href="#sources">מקורות</a>
+</nav>
+
+<!-- ============ 1: REEL ============ -->
+<section id="reel">
+  <div class="chap">פרק 1</div>
+  <h2>4 הטיפים מהריל</h2>
+  <p class="sub">התחלתי מהארבעה שדיברתי עליהם בריל. אחריהם עוד 26.</p>
+
+  <div class="tips">
+    <article class="tip reel"><div class="n">1</div><div class="body">
+      <h3>כפתור הסרה בולט, לא מוסתר</h3>
+      <p>מי שלא מוצא איך להסיר את עצמו, לוחץ על <b>"דווח כספאם"</b>. וזה הכי מזיק לכם: גוגל אומרת שלאורך זמן דיווחי ספאם מורידים את המוניטין של הדומיין שלכם. הקו האדום של גוגל ושל יאהו הוא <b>0.3%</b> תלונות, כלומר <b>3 תלונות על כל 1,000 מיילים</b>. גוגל ממליצה להישאר מתחת ל-<b>0.1%</b>, כלומר מייל אחד מכל 1,000.</p>
+      <p>שימו את קישור ההסרה במקום שרואים אותו, בטקסט ברור כמו "להסרה מהרשימה". עדיף שאדם יסיר את עצמו בשקט מאשר שיתלונן.</p>
+      <div class="src">מקורות: <a href="https://support.google.com/mail/answer/81126" target="_blank" rel="noopener">Gmail, Email sender guidelines</a> · <a href="https://support.google.com/a/answer/14229414" target="_blank" rel="noopener">Gmail, שאלות נפוצות</a> · <a href="https://senders.yahooinc.com/best-practices/" target="_blank" rel="noopener">Yahoo Sender Hub</a></div>
+    </div></article>
+
+    <article class="tip reel"><div class="n">2</div><div class="body">
+      <h3>ניקוי רשימה: מי שלא פתח חצי שנה, יוצא</h3>
+      <p>לשלוח שוב ושוב למי שלא קורא פוגע בכם. יאהו כותבת במפורש שזה פוגע במוניטין ובנתוני המסירה שלכם. גוגל ממליצה לשקול להסיר נמענים שלא פותחים ולא קוראים את המיילים.</p>
+      <p><b>חצי שנה בלי פתיחה</b> זה כלל האצבע שאני עובדת לפיו. לפני ההסרה אפשר לשלוח להם מייל אחד אחרון, "עדיין רוצים להישאר?" (טיפ 17).</p>
+      <div class="src">מקורות: <a href="https://support.google.com/mail/answer/81126" target="_blank" rel="noopener">Gmail, Email sender guidelines</a> · <a href="https://senders.yahooinc.com/best-practices/" target="_blank" rel="noopener">Yahoo Sender Hub</a></div>
+    </div></article>
+
+    <article class="tip reel"><div class="n">3</div><div class="body">
+      <h3>לסיים כל מייל בשאלה</h3>
+      <p>שאלה קצרה בסוף ("מה הכי מעסיק אתכם החודש? תענו לי למייל") מזמינה תשובות. מהניסיון שלי, תשובה היא הסימן הכי ברור לתיבת הדואר שהמייל רצוי, ושיש מאחוריו אדם אמיתי.</p>
+      <p>כדי שזה יעבוד, ודאו שיש כתובת אמיתית שאפשר לענות אליה, ולא "no-reply". גם מיקרוסופט ממליצה על כתובת שולח או "השב אל" שמקבלת תשובות.</p>
+      <div class="src">מקור לכתובת שמקבלת תשובות: <a href="https://techcommunity.microsoft.com/blog/microsoftdefenderforoffice365blog/strengthening-email-ecosystem-outlook%E2%80%99s-new-requirements-for-high%E2%80%90volume-senders/4399730" target="_blank" rel="noopener">Microsoft, דרישות Outlook לשולחים בכמויות</a></div>
+    </div></article>
+
+    <article class="tip reel"><div class="n">4</div><div class="body">
+      <h3>בדיקה ב-mail-tester.com לפני כל שליחה חשובה</h3>
+      <p>נכנסים ל-<a href="https://www.mail-tester.com/" target="_blank" rel="noopener">mail-tester.com</a>, מעתיקים את הכתובת שהאתר נותן, ושולחים אליה את המייל בדיוק כמו שהוא יוצא לרשימה. לוחצים על הכפתור שבודק את הציון, ומקבלים <b>ציון מתוך 10</b> ורשימה של מה לתקן: אימות, קישורים שבורים, רשימות שחורות ועוד.</p>
+      <p>יש <b>3 בדיקות חינם בכל 24 שעות</b>, והתוצאה נשמרת 7 ימים. המטרה: 10 מתוך 10. פירוט מלא בפרק 5.</p>
+      <div class="src">מקור: <a href="https://www.mail-tester.com/faq" target="_blank" rel="noopener">mail-tester.com, שאלות נפוצות</a></div>
+    </div></article>
+  </div>
+</section>
+
+<!-- ============ 2: TIPS ============ -->
+<section id="tips">
+  <div class="chap">פרק 2</div>
+  <h2>עוד 26 טיפים, לפי נושא</h2>
+  <p class="sub">כל טיפ כאן מבוסס על ההנחיות הרשמיות של גוגל, יאהו, מיקרוסופט או סמוב. המקור מופיע מתחת לכל טיפ.</p>
+
+  <div class="group">זהות ואימות</div>
+  <div class="tips">
+    <article class="tip"><div class="n">5</div><div class="body">
+      <h3>הגדירו SPF, DKIM ו-DMARC</h3>
+      <p>אלה שלוש "תעודות הזהות" של הדומיין שלכם (הסבר פשוט בפרק 4). גוגל דורשת מכל שולח לפחות SPF או DKIM. מי ששולח יותר מ-5,000 מיילים ביום לחשבונות Gmail צריך את שלושתם. אני ממליצה להגדיר את שלושתם בכל מקרה, גם לרשימה קטנה.</p>
+      <div class="src">מקור: <a href="https://support.google.com/mail/answer/81126" target="_blank" rel="noopener">Gmail, Email sender guidelines</a></div>
+    </div></article>
+
+    <article class="tip"><div class="n">6</div><div class="body">
+      <h3>הדומיין ב"מאת" צריך להתאים לדומיין שמאומת</h3>
+      <p>זה נקרא <b>יישור</b>. אם אתם שולחים מ-<span class="ltr">hello@mybiz.co.il</span>, האימות צריך להיות על <span class="ltr">mybiz.co.il</span> ולא על הדומיין של מערכת הדיוור. כשמגדירים את האימות בסמוב לפי פרק 4, זה מה שקורה.</p>
+      <div class="src">מקור: <a href="https://support.google.com/mail/answer/81126" target="_blank" rel="noopener">Gmail, Email sender guidelines</a></div>
+    </div></article>
+
+    <article class="tip"><div class="n">7</div><div class="body">
+      <h3>רק רשומת SPF אחת לכל דומיין</h3>
+      <p>טעות נפוצה: מוסיפים רשומת SPF חדשה לכל כלי שמתחברים אליו. אבל לדומיין מותרת רק רשומת SPF אחת. אם יש כבר רשומה, <b>עורכים אותה</b> ומוסיפים לתוכה, לא יוצרים עוד אחת.</p>
+      <div class="src">מקורות: <a href="https://www.godaddy.com/help/add-an-spf-record-19218" target="_blank" rel="noopener">GoDaddy, Add an SPF record</a> · <a href="https://knowledge.workspace.google.com/admin/security/about-spf-records" target="_blank" rel="noopener">Google, About SPF records</a> · <a href="https://www.rfc-editor.org/rfc/rfc7208" target="_blank" rel="noopener">RFC 7208</a></div>
+    </div></article>
+
+    <article class="tip"><div class="n">8</div><div class="body">
+      <h3>לא יותר מ-10 הפניות ברשומת ה-SPF</h3>
+      <p>כל כלי שמוסיפים ל-SPF (גוגל, מערכת דיוור, CRM) הוא עוד "הפניה". מעל 10, הבדיקה נכשלת. אם צברתם הרבה כלים, זה הזמן לעשות סדר ולהוריד את מה שכבר לא בשימוש.</p>
+      <div class="src">מקורות: <a href="https://knowledge.workspace.google.com/admin/security/about-spf-records" target="_blank" rel="noopener">Google, About SPF records</a> · <a href="https://www.rfc-editor.org/rfc/rfc7208#section-4.6.4" target="_blank" rel="noopener">RFC 7208, סעיף 4.6.4</a></div>
+    </div></article>
+
+    <article class="tip"><div class="n">9</div><div class="body">
+      <h3>DMARC מתחילים במצב "רק לעקוב"</h3>
+      <p>גוגל ממליצה להתחיל עם <code>p=none</code>: המיילים ממשיכים להגיע כרגיל, ואתם מקבלים דוחות על מי ששולח בשם הדומיין שלכם. זה גם המינימום שגוגל ויאהו דורשות משולחים בכמויות. רק כשהכל עובר בהצלחה עוברים ל-<code>quarantine</code> (לספאם) או <code>reject</code> (חסימה).</p>
+      <div class="src">מקורות: <a href="https://knowledge.workspace.google.com/admin/security/set-up-dmarc" target="_blank" rel="noopener">Google, Set up DMARC</a> · <a href="https://knowledge.workspace.google.com/admin/security/recommended-dmarc-rollout" target="_blank" rel="noopener">Google, DMARC rollout</a></div>
+    </div></article>
+
+    <article class="tip"><div class="n">10</div><div class="body">
+      <h3>שלחו מכתובת בדומיין שלכם, לא מ-gmail.com</h3>
+      <p>ניוזלטר שיוצא ממערכת דיוור עם כתובת <span class="ltr">@gmail.com</span> בשדה "מאת" נראה לגוגל כמו התחזות, וגוגל אוסרת על זה במפורש. כתובת כמו <span class="ltr">hello@העסק-שלכם</span> היא הבסיס לכל השאר.</p>
+      <div class="src">מקור: <a href="https://support.google.com/mail/answer/81126" target="_blank" rel="noopener">Gmail, Email sender guidelines</a></div>
+    </div></article>
+
+    <article class="tip"><div class="n">11</div><div class="body">
+      <h3>דומיין חדש? מחממים אותו בהדרגה</h3>
+      <p>סמוב ממליצה להתחיל ב-<b>100 אנשי קשר שהיו פעילים לאחרונה</b>, ואחרי שבוע תקין לעלות ל-500. משם מוסיפים כמה מאות כל כמה ימים. כל התהליך יכול לקחת שבועות עד חודשים. לא שולחים לכל הרשימה ביום הראשון.</p>
+      <div class="src">מקור: <a href="https://skb.smoove.io/%d7%97%d7%99%d7%9e%d7%95%d7%9d-%d7%93%d7%95%d7%9e%d7%99%d7%99%d7%9f-%d7%91%d7%a0%d7%99%d7%99%d7%aa-%d7%9e%d7%95%d7%a0%d7%99%d7%98%d7%99%d7%9f-%d7%94%d7%93%d7%a8%d7%92%d7%aa%d7%99%d7%aa/" target="_blank" rel="noopener">סמוב, חימום דומיין</a></div>
+    </div></article>
+
+    <article class="tip"><div class="n">12</div><div class="body">
+      <h3>כתובת "מאת" קבועה לכל סוג מייל</h3>
+      <p>גוגל מבקשת שמיילים מאותו סוג יצאו תמיד מאותה כתובת. למשל ניוזלטר תמיד מ-<span class="ltr">news@</span>, וקבלות תמיד מ-<span class="ltr">billing@</span>. לא מחליפים כתובת כל חודש.</p>
+      <div class="src">מקור: <a href="https://support.google.com/mail/answer/81126" target="_blank" rel="noopener">Gmail, Email sender guidelines</a></div>
+    </div></article>
+  </div>
+
+  <div class="group">הרשימה שלכם</div>
+  <div class="tips">
+    <article class="tip"><div class="n">13</div><div class="body">
+      <h3>שולחים רק למי שביקש</h3>
+      <p>גוגל ויאהו דורשות לשלוח רק למי שבחר לקבל מכם מיילים. רשימה שנקנתה, כרטיסי ביקור מכנס או "כל אנשי הקשר מהטלפון" הם מתכון בטוח לתלונות.</p>
+      <div class="src">מקורות: <a href="https://support.google.com/mail/answer/81126" target="_blank" rel="noopener">Gmail, Email sender guidelines</a> · <a href="https://senders.yahooinc.com/best-practices/" target="_blank" rel="noopener">Yahoo Sender Hub</a></div>
+    </div></article>
+
+    <article class="tip"><div class="n">14</div><div class="body">
+      <h3>אישור הרשמה במייל (אישור כפול)</h3>
+      <p>אחרי שמישהו נרשם, שולחים לו מייל עם כפתור "אני מאשר/ת". גוגל ממליצה לאמת כל כתובת לפני שמצרפים אותה, ו-M3AAWG, ארגון התעשייה של ספקי הדואר, מגדיר את זה כרמה הגבוהה ביותר של הסכמה. כך אין כתובות עם שגיאת כתיב ואין "נרשמתי בטעות".</p>
+      <div class="src">מקורות: <a href="https://support.google.com/mail/answer/81126" target="_blank" rel="noopener">Gmail, Email sender guidelines</a> · <a href="https://www.m3aawg.org/senderbcp" target="_blank" rel="noopener">M3AAWG Sender Best Common Practices</a></div>
+    </div></article>
+
+    <article class="tip"><div class="n">15</div><div class="body">
+      <h3>בלי תיבת "אני מסכים" מסומנת מראש</h3>
+      <p>בטופס ההרשמה, האדם צריך לסמן בעצמו שהוא רוצה לקבל מכם מיילים. יאהו מבקשת במפורש לא לסמן את התיבה מראש.</p>
+      <div class="src">מקור: <a href="https://senders.yahooinc.com/best-practices/" target="_blank" rel="noopener">Yahoo Sender Hub</a></div>
+    </div></article>
+
+    <article class="tip"><div class="n">16</div><div class="body">
+      <h3>מסירים כתובות שחוזרות</h3>
+      <p>כתובת שהמייל אליה חוזר שוב ושוב (bounce) היא כנראה כתובת שכבר לא קיימת. גוגל ממליצה להסיר אוטומטית נמענים שהמיילים אליהם חזרו כמה פעמים. M3AAWG נותנת כלל מדויק: להסיר כתובת שחזרה לפחות פעמיים ברצף, בטווח של שבועיים או יותר.</p>
+      <div class="src">מקורות: <a href="https://support.google.com/mail/answer/81126" target="_blank" rel="noopener">Gmail, Email sender guidelines</a> · <a href="https://www.m3aawg.org/senderbcp" target="_blank" rel="noopener">M3AAWG</a></div>
+    </div></article>
+
+    <article class="tip"><div class="n">17</div><div class="body">
+      <h3>מייל "עדיין רוצים להישאר?" לפני שמסירים</h3>
+      <p>יאהו ממליצה לשלוח מדי פעם מייל אישור מחדש לנמענים שלא פעילים. מי שלוחץ "כן" נשאר, ומי שלא מגיב יוצא מהרשימה. סמוב ממליצה לבדוק אנשי קשר לא פעילים פעם בחודש-חודשיים, ולהסיר אותם במרוכז פעם ברבעון.</p>
+      <div class="src">מקורות: <a href="https://senders.yahooinc.com/best-practices/" target="_blank" rel="noopener">Yahoo Sender Hub</a> · <a href="https://www.smoove.io/he/blog/%d7%a9%d7%99%d7%a4%d7%95%d7%a8-%d7%90%d7%97%d7%95%d7%96%d7%99-%d7%94%d7%a4%d7%aa%d7%99%d7%97%d7%94-%d7%a9%d7%9c-%d7%94%d7%9e%d7%99%d7%99%d7%9c-%d7%91-2025-%d7%94%d7%9e%d7%93%d7%a8%d7%99%d7%9a-%d7%94/" target="_blank" rel="noopener">סמוב, שיפור אחוזי הפתיחה</a></div>
+    </div></article>
+
+    <article class="tip"><div class="n">18</div><div class="body">
+      <h3>רשימה ישנה או מיובאת? לא שולחים לכולה בבת אחת</h3>
+      <p>סמוב ממליצה לעצור שליחות לרשימות ישנות או לרשימות שיובאו לאחרונה, ולחזור אליהן בקבוצות קטנות. מי שלא מגיב, יוצא.</p>
+      <div class="src">מקור: <a href="https://skb.smoove.io/%d7%90%d7%91%d7%97%d7%95%d7%9f-%d7%99%d7%a8%d7%99%d7%93%d7%94-%d7%91%d7%90%d7%97%d7%95%d7%96%d7%99-%d7%94%d7%a4%d7%aa%d7%99%d7%97%d7%94-%d7%9e%d7%93%d7%a8%d7%99%d7%9a-%d7%98%d7%9b%d7%a0%d7%99/" target="_blank" rel="noopener">סמוב, אבחון ירידה באחוזי הפתיחה</a></div>
+    </div></article>
+  </div>
+
+  <div class="group">הסרה ותלונות</div>
+  <div class="tips">
+    <article class="tip"><div class="n">19</div><div class="body">
+      <h3>הסרה בלחיצה אחת, בלי להתחבר לשום דבר</h3>
+      <p>גוגל דורשת ממי ששולח בכמויות הסרה בלחיצה אחת. יאהו מבקשת תהליך הסרה שלא דורש מהאדם להתחבר. בסמוב הקישור הזה כבר מובנה, וסמוב כותבת שהיא מטפלת בדרישות הטכניות של הסרה בלחיצה אחת. רק אל תמחקו אותו מהתבנית.</p>
+      <div class="src">מקורות: <a href="https://support.google.com/mail/answer/81126" target="_blank" rel="noopener">Gmail</a> · <a href="https://senders.yahooinc.com/best-practices/" target="_blank" rel="noopener">Yahoo</a> · <a href="https://skb.smoove.io/%d7%90%d7%91%d7%97%d7%95%d7%9f-%d7%99%d7%a8%d7%99%d7%93%d7%94-%d7%91%d7%90%d7%97%d7%95%d7%96%d7%99-%d7%94%d7%a4%d7%aa%d7%99%d7%97%d7%94-%d7%9e%d7%93%d7%a8%d7%99%d7%9a-%d7%98%d7%9b%d7%a0%d7%99/" target="_blank" rel="noopener">סמוב</a></div>
+    </div></article>
+
+    <article class="tip"><div class="n">20</div><div class="body">
+      <h3>מכבדים בקשת הסרה תוך יומיים</h3>
+      <p>יאהו דורשת לכבד בקשת הסרה תוך יומיים, וגוגל ממליצה לעשות את זה תוך 48 שעות. מי שביקש לצאת וקיבל עוד מייל, כמעט בטוח ילחץ על "ספאם".</p>
+      <div class="src">מקורות: <a href="https://senders.yahooinc.com/best-practices/" target="_blank" rel="noopener">Yahoo Sender Hub</a> · <a href="https://support.google.com/a/answer/14229414" target="_blank" rel="noopener">Gmail, שאלות נפוצות</a></div>
+    </div></article>
+
+    <article class="tip"><div class="n">21</div><div class="body">
+      <h3>היעד: פחות מתלונה אחת לכל 1,000 מיילים</h3>
+      <p>0.3% זה הקו האדום (טיפ 1). היעד שגוגל ממליצה עליו הוא מתחת ל-0.1%. שולח בכמויות שעבר את 0.3% לא יקבל עזרה מגוגל עד שהוא יורד מתחת לסף במשך 7 ימים ברציפות.</p>
+      <div class="src">מקור: <a href="https://support.google.com/a/answer/14229414" target="_blank" rel="noopener">Gmail, שאלות נפוצות לשולחים</a></div>
+    </div></article>
+
+    <article class="tip"><div class="n">22</div><div class="body">
+      <h3>עוקבים אחרי אחוז הספאם ב-Google Postmaster Tools</h3>
+      <p>כלי חינמי של גוגל: <a href="https://postmaster.google.com" target="_blank" rel="noopener">postmaster.google.com</a>. מאמתים בו את הדומיין, ורואים כמה אחוז מהמיילים שלכם סומנו כספאם ב-Gmail, וכמה עברו את בדיקות ה-SPF, ה-DKIM וה-DMARC. בימים שבהם שולחים מעט, ייתכן שלא יופיעו נתונים.</p>
+      <div class="src">מקור: <a href="https://support.google.com/a/answer/14668346" target="_blank" rel="noopener">Google, Postmaster Tools dashboards</a></div>
+    </div></article>
+  </div>
+
+  <div class="group">התוכן של המייל</div>
+  <div class="tips">
+    <article class="tip"><div class="n">23</div><div class="body">
+      <h3>לא מערבבים: קבלה זה קבלה, מבצע זה מבצע</h3>
+      <p>גוגל מבקשת לא לערבב סוגי תוכן באותו מייל. הדוגמה שלה: לא לדחוף מבצע לתוך קבלה על רכישה.</p>
+      <div class="src">מקור: <a href="https://support.google.com/mail/answer/81126" target="_blank" rel="noopener">Gmail, Email sender guidelines</a></div>
+    </div></article>
+
+    <article class="tip"><div class="n">24</div><div class="body">
+      <h3>לא מסתירים טקסט</h3>
+      <p>טקסט לבן על רקע לבן או טקסט בגודל זעיר: גוגל כותבת שתוכן מוסתר עלול לגרום לסימון המייל כספאם.</p>
+      <div class="src">מקור: <a href="https://support.google.com/mail/answer/81126" target="_blank" rel="noopener">Gmail, Email sender guidelines</a></div>
+    </div></article>
+
+    <article class="tip"><div class="n">25</div><div class="body">
+      <h3>בלי "Re:" או "Fwd:" מזויפים בנושא</h3>
+      <p>זה טריק ותיק לשיפור אחוזי הפתיחה, וגוגל אוסרת עליו: "Re:" ו-"Fwd:" רק כשהמייל באמת תשובה או העברה.</p>
+      <div class="src">מקור: <a href="https://support.google.com/mail/answer/81126" target="_blank" rel="noopener">Gmail, Email sender guidelines</a></div>
+    </div></article>
+
+    <article class="tip"><div class="n">26</div><div class="body">
+      <h3>טקסט אמיתי, לא רק תמונה אחת גדולה</h3>
+      <p>mail-tester בודק את היחס בין הטקסט לקוד ה-HTML במייל, וגם אם לתמונות יש טקסט חלופי (alt). מייל שכולו פוסטר אחד לא עובר את הבדיקה הזו. כתבו את המסר העיקרי כטקסט, ותנו לכל תמונה תיאור קצר.</p>
+      <div class="src">מקור: <a href="https://www.mail-tester.com/manager/api-documentation.html" target="_blank" rel="noopener">mail-tester.com, מה נבדק</a></div>
+    </div></article>
+
+    <article class="tip"><div class="n">27</div><div class="body">
+      <h3>בודקים שכל הקישורים עובדים</h3>
+      <p>mail-tester מראה גם קישורים שבורים. לחצו על כל קישור במייל הבדיקה לפני שאתם שולחים לרשימה.</p>
+      <div class="src">מקור: <a href="https://www.mail-tester.com/manager/api-documentation.html" target="_blank" rel="noopener">mail-tester.com, מה נבדק</a></div>
+    </div></article>
+
+    <article class="tip"><div class="n">28</div><div class="body">
+      <h3>נושא כן, שמתאר את מה שיש בפנים</h3>
+      <p>מיקרוסופט ממליצה על שורות נושא שלא מטעות. נושא שמבטיח משהו שלא מופיע במייל מוביל לאכזבה, ואכזבה מובילה לכפתור הספאם.</p>
+      <div class="src">מקור: <a href="https://techcommunity.microsoft.com/blog/microsoftdefenderforoffice365blog/strengthening-email-ecosystem-outlook%E2%80%99s-new-requirements-for-high%E2%80%90volume-senders/4399730" target="_blank" rel="noopener">Microsoft, דרישות Outlook</a></div>
+    </div></article>
+
+    <article class="tip"><div class="n">29</div><div class="body">
+      <h3>מבקשים מהקוראים להוסיף אתכם לאנשי הקשר</h3>
+      <p>לפי גוגל, מיילים מכתובת שנמצאת באנשי הקשר של הנמען נוטים פחות להיות מסומנים כספאם. במייל הפתיחה לנרשמים חדשים, בקשו מהם לשמור את הכתובת שלכם. נוסח מוכן להעתקה מופיע בפרק 3.</p>
+      <div class="src">מקורות: <a href="https://support.google.com/mail/answer/81126" target="_blank" rel="noopener">Gmail, Email sender guidelines</a> · <a href="https://support.google.com/mail/answer/16457426" target="_blank" rel="noopener">Gmail Help, Spam</a></div>
+    </div></article>
+
+    <article class="tip"><div class="n">30</div><div class="body">
+      <h3>בודקים שהדומיין לא ברשימה שחורה</h3>
+      <p>שני כלים חינמיים: <a href="https://check.spamhaus.org" target="_blank" rel="noopener">Spamhaus</a> בודק אם הדומיין או כתובת ה-IP ברשימות החסימה שלו, ו-<a href="https://mxtoolbox.com/blacklists.aspx" target="_blank" rel="noopener">MXToolbox</a> בודק מול יותר מ-100 רשימות שחורות.</p>
+      <div class="src">מקורות: <a href="https://www.spamhaus.org/resource-hub/ip-and-domain-reputation-checker/spamhaus-reputation-checker-troubleshoot-your-listing/" target="_blank" rel="noopener">Spamhaus</a> · <a href="https://mxtoolbox.com/blacklists.aspx" target="_blank" rel="noopener">MXToolbox</a></div>
+    </div></article>
+  </div>
+</section>
+
+<!-- ============ 3: PROMOTIONS ============ -->
+<section id="promo">
+  <div class="chap">פרק 3</div>
+  <h2>איך יוצאים מלשונית "קידומי מכירות"</h2>
+  <p class="sub">קודם כל, חדשות טובות: מייל בקידומי מכירות <b>לא</b> נמצא בספאם. הוא הגיע לתיבה, רק ללשונית אחרת.</p>
+
+  <div class="card">
+    <h3>מה צריך לדעת</h3>
+    <p>Gmail ממיין לבד. לפי ההגדרה של גוגל, בלשונית "ראשי" מופיעים מיילים מאנשים שאתם מכירים, וב"קידומי מכירות" מופיעים מבצעים והצעות. גוגל לא מפרסמת לשולחים דרך להיכנס ל"ראשי". הכי טוב שאפשר לעשות זה <b>לבקש מהקוראים להעביר את המייל בעצמם</b>, כי ככה Gmail לומד מה הם מעדיפים.</p>
+    <div class="src" style="margin-top:8px">מקור: <a href="https://support.google.com/mail/answer/3094499" target="_blank" rel="noopener">Gmail Help, Inbox categories</a></div>
+  </div>
+
+  <div class="group">מה הקוראים שלכם עושים</div>
+  <div class="steps">
+    <div class="step"><i>1</i><div class="body">
+      <b>במחשב: גוררים את המייל ללשונית "ראשי"</b>
+      <p>תופסים את המייל ברשימה וגוררים אותו אל הלשונית "ראשי" שלמעלה. מופיעה הודעת אישור עם אפשרות לבטל. לפי גוגל, הגרירה עוזרת ל-Gmail ללמוד את ההעדפות שלכם.</p>
+    </div></div>
+    <div class="step"><i>2</i><div class="body">
+      <b>בנייד: מעבירים מתוך המייל</b>
+      <div class="path"><span>פותחים את המייל</span><em>←</em><span>עוד (שלוש נקודות)</span><em>←</em><span>העברה אל</span><em>←</em><span>ראשי</span></div>
+    </div></div>
+    <div class="step done"><i>3</i><div class="body">
+      <b>מוסיפים את השולח לאנשי הקשר</b>
+      <p>לפי גוגל, מיילים משולח שנמצא באנשי הקשר לא יגיעו לספאם. הוספה ב-<a href="https://contacts.google.com" target="_blank" rel="noopener">contacts.google.com</a>: "יצירת איש קשר", מקלידים את הכתובת ושומרים.</p>
+    </div></div>
+  </div>
+  <div class="src" style="margin-top:10px">מקורות: <a href="https://support.google.com/mail/answer/3094499" target="_blank" rel="noopener">Gmail Help, Inbox categories</a> · <a href="https://support.google.com/mail/answer/16457426" target="_blank" rel="noopener">Gmail Help, Spam</a> · <a href="https://support.google.com/contacts/answer/1069522" target="_blank" rel="noopener">Google Contacts Help</a></div>
+
+  <div class="group">מה אתם עושים</div>
+  <ul class="check">
+    <li><span><b>מבקשים את זה במייל הפתיחה.</b> המייל הראשון שנרשם חדש מקבל הוא הרגע הכי טוב, כי הוא עוד מחכה לו.</span></li>
+    <li><span><b>כותבים כמו אדם לאדם.</b> מייל שנראה כמו עלון מבצעים ימוין לשם. גוגל מבקשת גם לא לערבב סוגי תוכן באותו מייל (טיפ 23).</span></li>
+    <li><span><b>מסיימים בשאלה (טיפ 3).</b> מי שעונה לכם בונה איתכם שיחה.</span></li>
+  </ul>
+
+  <div class="quote"><span class="lbl">נוסח מוכן למייל הפתיחה</span>רגע לפני שמתחילים 🙏
+כדי שהמיילים ממני לא ילכו לאיבוד:
+• ב-Gmail במחשב: גררו את המייל הזה ללשונית "ראשי".
+• בטלפון: פתחו את המייל, לחצו על שלוש הנקודות ← "העברה אל" ← "ראשי".
+• והכי טוב: שמרו את הכתובת שלי באנשי הקשר.
+
+ועכשיו שאלה אחת קטנה: מה הביא אתכם להירשם? תענו לי למייל הזה, אני קוראת הכל.<button class="copy" type="button">העתקה</button></div>
+</section>
+
+<!-- ============ 4: AUTH ============ -->
+<section id="auth">
+  <div class="chap">פרק 4</div>
+  <h2>אימות דומיין, צעד אחר צעד</h2>
+  <p class="sub">נשמע טכני, אבל בפועל מעתיקים 3 שורות ממקום אחד (סמוב) למקום אחר (גודדי). זה לוקח בערך רבע שעה, ואז שעה של המתנה.</p>
+
+  <div class="group">ארבע מילים, משפט אחד לכל מילה</div>
+  <div class="terms">
+    <div class="term"><b>SPF</b><span>רשימת השרתים שמותר להם לשלוח מיילים בשם הדומיין שלכם.</span></div>
+    <div class="term"><b>DKIM</b><span>חתימה דיגיטלית שמתווספת לכל מייל ומוכיחה שהוא באמת יצא מכם ולא שונה בדרך.</span></div>
+    <div class="term"><b>DMARC</b><span>ההוראה שאתם נותנים לתיבות הדואר: מה לעשות עם מייל שנכשל בבדיקות, ולאן לשלוח לכם דוחות.</span></div>
+    <div class="term"><b>יישור</b><span>הדומיין שמופיע ב"מאת" הוא אותו דומיין שעבר את הבדיקות.</span></div>
+  </div>
+  <div class="src" style="margin-top:8px">מקורות: <a href="https://knowledge.workspace.google.com/admin/security/set-up-spf" target="_blank" rel="noopener">Google, SPF</a> · <a href="https://knowledge.workspace.google.com/admin/security/set-up-dmarc" target="_blank" rel="noopener">Google, DMARC</a> · <a href="https://support.google.com/mail/answer/81126" target="_blank" rel="noopener">Gmail, יישור</a></div>
+
+  <div class="group">מי מחויב, ומאיזה תאריך</div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>ספק</th><th>כל שולח</th><th>שולח בכמויות (מעל 5,000 ביום)</th><th>מאז</th></tr></thead>
+      <tbody>
+        <tr><td>Gmail</td><td>SPF או DKIM, תלונות מתחת ל-0.3%</td><td>SPF וגם DKIM, DMARC (לפחות <span class="ltr">p=none</span>), יישור, הסרה בלחיצה אחת</td><td>1 בפברואר 2024. מנובמבר 2025 מיילים שלא עומדים בדרישות נדחים בהדרגה</td></tr>
+        <tr><td>Yahoo</td><td>לפחות SPF או DKIM, תלונות מתחת ל-0.3%</td><td>SPF וגם DKIM, DMARC (לפחות <span class="ltr">p=none</span>), יישור, הסרה בלחיצה אחת, הסרה תוך יומיים</td><td>פברואר 2024, בהדרגה</td></tr>
+        <tr><td>Outlook / Hotmail</td><td class="no">ההודעה של מיקרוסופט עוסקת רק בשולחים בכמויות</td><td>SPF, DKIM, ו-DMARC (לפחות <span class="ltr">p=none</span>) מיושר</td><td>5 במאי 2025. מי שלא עומד בדרישות נשלח לזבל</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><b>חשוב:</b> לפי גוגל, מי שעבר פעם אחת את רף 5,000 המיילים ביום נחשב לשולח בכמויות <b>לתמיד</b>. ולכן ההמלצה שלי פשוטה: מגדירים את שלושת האימותים עכשיו, לא משנה כמה גדולה הרשימה.</p>
+  <div class="src" style="margin-top:8px">מקורות: <a href="https://support.google.com/mail/answer/81126" target="_blank" rel="noopener">Gmail guidelines</a> · <a href="https://support.google.com/a/answer/14229414" target="_blank" rel="noopener">Gmail FAQ</a> · <a href="https://senders.yahooinc.com/best-practices/" target="_blank" rel="noopener">Yahoo</a> · <a href="https://techcommunity.microsoft.com/blog/microsoftdefenderforoffice365blog/strengthening-email-ecosystem-outlook%E2%80%99s-new-requirements-for-high%E2%80%90volume-senders/4399730" target="_blank" rel="noopener">Microsoft</a></div>
+
+  <div class="group">שלב א׳: בסמוב</div>
+  <div class="steps">
+    <div class="step"><i>1</i><div class="body">
+      <b>מאמתים את כתובת השולח</b>
+      <div class="path"><span>הגדרות</span><em>←</em><span>הגדרות כלליות</span><em>←</em><span>מייל השולח</span><em>←</em><span>שמירה</span></div>
+      <p>סמוב שולחת מייל לכתובת הזו. פותחים אותו ולוחצים על קישור האישור.</p>
+    </div></div>
+    <div class="step"><i>2</i><div class="body">
+      <b>מוסיפים את הדומיין</b>
+      <div class="path"><span>הגדרות</span><em>←</em><span>דומיינים</span><em>←</em><span>להוספת דומיין</span></div>
+      <p>כותבים רק את שם הדומיין, למשל <span class="ltr">mybiz.co.il</span>, בלי <span class="ltr">hello@</span> לפניו. שומרים.</p>
+    </div></div>
+    <div class="step"><i>3</i><div class="body">
+      <b>סמוב מציגה לכם את הרשומות להעתקה</b>
+      <p>מופיעות שלוש רשומות: <b>DMARC</b>, <b>DKIM</b> ו-<b>CNAME</b>. לכל אחת יש סוג (TXT או CNAME), שם וערך. משאירים את החלון פתוח, ועוברים ללשונית חדשה.</p>
+    </div></div>
+  </div>
+  <div class="src" style="margin-top:10px">מקור: <a href="https://skb.smoove.io/%d7%90%d7%99%d7%9e%d7%95%d7%aa-%d7%9b%d7%aa%d7%95%d7%91%d7%aa-dns/" target="_blank" rel="noopener">סמוב, אימות כתובת DNS</a></div>
+
+  <div class="group">שלב ב׳: בגודדי (או אצל ספק הדומיין שלכם)</div>
+  <div class="steps">
+    <div class="step"><i>4</i><div class="body">
+      <b>נכנסים להגדרות ה-DNS של הדומיין</b>
+      <div class="path"><span>Domain Portfolio</span><em>←</em><span>בוחרים את הדומיין</span><em>←</em><span>DNS</span></div>
+    </div></div>
+    <div class="step"><i>5</i><div class="body">
+      <b>לוחצים Add New Record ומעתיקים רשומה אחת</b>
+      <p>בוחרים את הסוג (Type) שסמוב הראתה, ומעתיקים את השם ואת הערך. ככה זה נראה ברשומת DMARC, למשל:</p>
+      <div class="rec">
+        <div><span class="k">Type</span><span class="v ltr">TXT</span></div>
+        <div><span class="k">Name</span><span class="v ltr">_dmarc</span></div>
+        <div><span class="k">Value</span><span class="v">מעתיקים מסמוב כמו שהוא, בלי לשנות אף תו</span></div>
+      </div>
+      <p><b>הטעות הכי נפוצה:</b> בשדה Name כותבים רק את ההתחלה (למשל <code>_dmarc</code>), בלי שם הדומיין בסוף. גודדי מוסיפה אותו לבד.</p>
+    </div></div>
+    <div class="step"><i>6</i><div class="body">
+      <b>שומרים, וחוזרים על זה לכל אחת משלוש הרשומות</b>
+      <p>ייתכן שגודדי תבקש אימות נוסף, למשל קוד ב-SMS. זה תקין, זו הגנה על הדומיין שלכם.</p>
+    </div></div>
+  </div>
+  <div class="src" style="margin-top:10px">מקורות: <a href="https://www.godaddy.com/help/add-a-txt-record-19232" target="_blank" rel="noopener">GoDaddy, Add a TXT record</a> · <a href="https://www.godaddy.com/help/add-a-cname-record-19236" target="_blank" rel="noopener">GoDaddy, Add a CNAME record</a> · <a href="https://skb.smoove.io/%d7%90%d7%99%d7%9e%d7%95%d7%aa-%d7%9b%d7%aa%d7%95%d7%91%d7%aa-dns/" target="_blank" rel="noopener">סמוב, אימות כתובת DNS</a></div>
+  <p class="note">הדומיין רשום אצל ספק אחר? העיקרון זהה: מחפשים "DNS" או "ניהול רשומות", מוסיפים רשומה חדשה, ומעתיקים סוג, שם וערך. במדריך של סמוב יש הוראות גם ל-Cloudflare.</p>
+
+  <div class="group">שלב ג׳: חוזרים לסמוב</div>
+  <div class="steps">
+    <div class="step"><i>7</i><div class="body">
+      <b>מחכים בערך שעה, ולוחצים "אימות"</b>
+      <p>לפי גודדי, רוב השינויים נכנסים לתוקף תוך שעה, אבל זה יכול לקחת עד 48 שעות. אם האימות לא עבר, מחכים עוד קצת ומנסים שוב.</p>
+    </div></div>
+    <div class="step done"><i>✓</i><div class="body">
+      <b>שלושה סמלים ירוקים = הדומיין מאומת</b>
+      <p>מכאן ממשיכים לחימום הדומיין (טיפ 11), ובודקים ב-mail-tester (פרק 5).</p>
+    </div></div>
+  </div>
+  <div class="src" style="margin-top:10px">מקורות: <a href="https://skb.smoove.io/%d7%90%d7%99%d7%9e%d7%95%d7%aa-%d7%9b%d7%aa%d7%95%d7%91%d7%aa-dns/" target="_blank" rel="noopener">סמוב</a> · <a href="https://www.godaddy.com/help/add-a-txt-record-19232" target="_blank" rel="noopener">GoDaddy</a></div>
+
+  <div class="card">
+    <h3>שולחים גם מ-Gmail של העבודה (Google Workspace)?</h3>
+    <p>אז כנראה כבר יש לכם רשומת SPF שמתחילה ב-<code>v=spf1</code>. אם תצטרכו להוסיף אליה כלי, <b>עורכים את הרשומה הקיימת</b> ולא יוצרים עוד אחת (טיפ 7). כך נראית רשומה של גוגל לדוגמה:</p>
+    <p style="margin-top:10px"><code>v=spf1 include:_spf.google.com ~all</code></p>
+    <div class="src" style="margin-top:8px">מקור: <a href="https://knowledge.workspace.google.com/admin/security/set-up-spf" target="_blank" rel="noopener">Google, Set up SPF</a></div>
+  </div>
+</section>
+
+<!-- ============ 5: TEST ============ -->
+<section id="test">
+  <div class="chap">פרק 5</div>
+  <h2>בודקים שזה עובד</h2>
+  <p class="sub">שלוש בדיקות, מהקלה לכבדה.</p>
+
+  <div class="steps">
+    <div class="step"><i>1</i><div class="body">
+      <b>mail-tester.com: ציון מתוך 10</b>
+      <p>נכנסים לאתר ומעתיקים את הכתובת שמופיעה. בסמוב שולחים אליה את המייל, כמו שליחת בדיקה רגילה. חוזרים לאתר ולוחצים על הכפתור שבודק את הציון. בתוצאה רואים מה נבדק: האימות (SPF ו-DKIM), התוכן, הרשימות השחורות והקישורים השבורים. כל שורה אדומה היא משהו לתקן.</p>
+      <p><b>3 בדיקות חינם בכל 24 שעות.</b> התוצאה זמינה 7 ימים.</p>
+      <div class="src">מקור: <a href="https://www.mail-tester.com/faq" target="_blank" rel="noopener">mail-tester FAQ</a> · <a href="https://www.mail-tester.com/manager/api-documentation.html" target="_blank" rel="noopener">מה נבדק</a></div>
+    </div></div>
+    <div class="step"><i>2</i><div class="body">
+      <b>רשימות שחורות: Spamhaus ו-MXToolbox</b>
+      <p>מקלידים את הדומיין ורואים אם הוא חסום איפשהו (טיפ 30).</p>
+    </div></div>
+    <div class="step"><i>3</i><div class="body">
+      <b>Google Postmaster Tools: המעקב לאורך זמן</b>
+      <p>אחוז תלונות ואחוז מעבר אימות, ישירות מגוגל (טיפ 22).</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============ SOURCES ============ -->
+<section id="sources">
+  <div class="chap">מקורות</div>
+  <h2>מאיפה כל המספרים</h2>
+  <p class="sub">כל מספר והנחיה במדריך נבדקו מול הדף הרשמי בנובמבר 2026. ההנחיות של הספקים מתעדכנות, אז כדאי לבדוק מדי פעם.</p>
+  <ol class="srcs">
+    <li><a href="https://support.google.com/mail/answer/81126" target="_blank" rel="noopener">Gmail Help, Email sender guidelines</a></li>
+    <li><a href="https://support.google.com/a/answer/14229414" target="_blank" rel="noopener">Google, Email sender guidelines FAQ</a></li>
+    <li><a href="https://support.google.com/a/answer/14668346" target="_blank" rel="noopener">Google, Postmaster Tools dashboards</a></li>
+    <li><a href="https://knowledge.workspace.google.com/admin/security/set-up-spf" target="_blank" rel="noopener">Google Workspace, Set up SPF</a> · <a href="https://knowledge.workspace.google.com/admin/security/about-spf-records" target="_blank" rel="noopener">About SPF records</a></li>
+    <li><a href="https://knowledge.workspace.google.com/admin/security/set-up-dmarc" target="_blank" rel="noopener">Google Workspace, Set up DMARC</a> · <a href="https://knowledge.workspace.google.com/admin/security/recommended-dmarc-rollout" target="_blank" rel="noopener">DMARC rollout</a></li>
+    <li><a href="https://support.google.com/mail/answer/3094499" target="_blank" rel="noopener">Gmail Help, Inbox categories</a> · <a href="https://support.google.com/mail/answer/16457426" target="_blank" rel="noopener">Spam</a> · <a href="https://support.google.com/contacts/answer/1069522" target="_blank" rel="noopener">Google Contacts</a></li>
+    <li><a href="https://senders.yahooinc.com/best-practices/" target="_blank" rel="noopener">Yahoo Sender Hub, Best practices</a></li>
+    <li><a href="https://techcommunity.microsoft.com/blog/microsoftdefenderforoffice365blog/strengthening-email-ecosystem-outlook%E2%80%99s-new-requirements-for-high%E2%80%90volume-senders/4399730" target="_blank" rel="noopener">Microsoft, Outlook requirements for high-volume senders</a></li>
+    <li><a href="https://skb.smoove.io/%d7%90%d7%99%d7%9e%d7%95%d7%aa-%d7%9b%d7%aa%d7%95%d7%91%d7%aa-dns/" target="_blank" rel="noopener">סמוב, אימות כתובת DNS</a> · <a href="https://skb.smoove.io/%d7%97%d7%99%d7%9e%d7%95%d7%9d-%d7%93%d7%95%d7%9e%d7%99%d7%99%d7%9f-%d7%91%d7%a0%d7%99%d7%99%d7%aa-%d7%9e%d7%95%d7%a0%d7%99%d7%98%d7%99%d7%9f-%d7%94%d7%93%d7%a8%d7%92%d7%aa%d7%99%d7%aa/" target="_blank" rel="noopener">חימום דומיין</a> · <a href="https://skb.smoove.io/%d7%90%d7%91%d7%97%d7%95%d7%9f-%d7%99%d7%a8%d7%99%d7%93%d7%94-%d7%91%d7%90%d7%97%d7%95%d7%96%d7%99-%d7%94%d7%a4%d7%aa%d7%99%d7%97%d7%94-%d7%9e%d7%93%d7%a8%d7%99%d7%9a-%d7%98%d7%9b%d7%a0%d7%99/" target="_blank" rel="noopener">אבחון ירידה באחוזי הפתיחה</a> · <a href="https://www.smoove.io/he/blog/%d7%a9%d7%99%d7%a4%d7%95%d7%a8-%d7%90%d7%97%d7%95%d7%96%d7%99-%d7%94%d7%a4%d7%aa%d7%99%d7%97%d7%94-%d7%a9%d7%9c-%d7%94%d7%9e%d7%99%d7%99%d7%9c-%d7%91-2025-%d7%94%d7%9e%d7%93%d7%a8%d7%99%d7%9a-%d7%94/" target="_blank" rel="noopener">שיפור אחוזי הפתיחה</a></li>
+    <li><a href="https://www.godaddy.com/help/add-a-txt-record-19232" target="_blank" rel="noopener">GoDaddy, TXT</a> · <a href="https://www.godaddy.com/help/add-a-cname-record-19236" target="_blank" rel="noopener">CNAME</a> · <a href="https://www.godaddy.com/help/add-an-spf-record-19218" target="_blank" rel="noopener">SPF</a></li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc7208" target="_blank" rel="noopener">RFC 7208, התקן של SPF</a></li>
+    <li><a href="https://www.m3aawg.org/senderbcp" target="_blank" rel="noopener">M3AAWG, Sender Best Common Practices</a></li>
+    <li><a href="https://www.mail-tester.com/faq" target="_blank" rel="noopener">mail-tester.com FAQ</a> · <a href="https://check.spamhaus.org" target="_blank" rel="noopener">Spamhaus Checker</a> · <a href="https://mxtoolbox.com/blacklists.aspx" target="_blank" rel="noopener">MXToolbox Blacklists</a></li>
+  </ol>
+</section>
+
+<section id="legal" class="legal">
+  <h3>דיסקליימר משפטי</h3>
+  <p>המידע במדריך הוא מידע כללי בלבד, ואינו ייעוץ משפטי ואינו תחליף לו. ניהול רשימת תפוצה ושליחת דיוור כוללים איסוף ושימוש במידע אישי, וזה מידע רגיש. לפני שאתם פועלים לפי המדריך, היוועצו בעורך דין לגבי כל מה שאתם עושים עם המידע, ובמיוחד לאחר תיקון 13 לחוק הגנת הפרטיות.</p>
+  <p>ההנחיות של ספקי הדואר מתעדכנות מעת לעת. האחריות על השימוש במידע ועל השליחה היא שלכם בלבד.</p>
+</section>
+
+<div class="cta">
+  <h2>רוצים עוד מדריכים כאלה?</h2>
+  <p>בקהילה שלי אני משתפת כלים, אוטומציות ותהליכים שחוסכים זמן לעסקים.</p>
+  <a class="btn wa" href="https://chat.whatsapp.com/Lsso3Pf0vlE8ya2yvNBNpJ" target="_blank" rel="noopener">הצטרפות לקהילה בוואטסאפ</a>
+  <a class="btn yt" href="https://youtube.com/@mornissim" target="_blank" rel="noopener">הערוץ שלי ביוטיוב</a>
+  <a class="btn ig" href="https://www.instagram.com/mornissim_" target="_blank" rel="noopener">האינסטגרם שלי</a>
+</div>
+
+<footer>
+  <span>מור נסים · <a href="https://flow-az.com" target="_blank" rel="noopener">Flow</a> · אוטומציות ו-AI</span>
+  <span>© כל הזכויות שמורות למור נסים ולחברת פלואו מ.נ. בע״מ</span>
+</footer>
+</div>
+
+<script>
+document.querySelectorAll('.quote').forEach(function(box){
+  var btn = box.querySelector('.copy');
+  btn.addEventListener('click', function(){
+    var clone = box.cloneNode(true);
+    clone.querySelectorAll('.copy,.lbl').forEach(function(n){ n.remove(); });
+    var text = clone.textContent.trim();
+    function done(){ btn.textContent = 'הועתק ✓'; btn.classList.add('ok'); setTimeout(function(){ btn.textContent = 'העתקה'; btn.classList.remove('ok'); }, 1800); }
+    function fallback(){
+      var r = document.createRange(); r.selectNodeContents(box);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      try { document.execCommand('copy'); } catch(e) {}
+      done();
+    }
+    try {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } catch(e) { fallback(); }
+  });
+});
+</script>
+
+<!-- flow newsletter + tracking -->
+<style>
+.flow-nl{direction:rtl;font-family:'Rubik','Heebo',-apple-system,sans-serif;max-width:680px;margin:48px auto 56px;padding:26px 22px;border-radius:18px;background:rgba(14,19,32,.92);border:1px solid rgba(141,180,240,.3);color:#F4F6FA;box-shadow:0 18px 50px -25px rgba(0,0,0,.6)}
+.flow-nl h3{margin:0 0 6px;font-size:21px;font-weight:800}
+.flow-nl p{margin:0 0 14px;font-size:15px;color:#C3CAD6;line-height:1.6}
+.flow-nl .row{display:flex;flex-wrap:wrap;gap:10px}
+.flow-nl input[type=text],.flow-nl input[type=email]{flex:1 1 150px;min-width:0;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-size:15px}
+.flow-nl input::placeholder{color:#8A93A5}
+.flow-nl button{flex:0 0 auto;padding:11px 22px;border:0;border-radius:999px;background:#3B82F6;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.flow-nl button:disabled{opacity:.6}
+.flow-nl label.consent{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;color:#8A93A5;line-height:1.5;margin-top:12px}
+.flow-nl label.consent input{margin-top:3px;flex-shrink:0}
+.flow-nl .ok{display:none;font-size:16px;font-weight:700;color:#7ee2b0;margin-top:8px}
+@media print{.flow-nl,.flow-topbar{display:none}}
+</style>
+<div class="flow-nl" id="flowNl">
+  <h3>רוצים עוד מדריכים כאלה? 💙</h3>
+  <p>הצטרפו לניוזלטר שלי וקבלו טיפים, מדריכים וכלים חדשים ישירות למייל.</p>
+  <form id="flowNlForm" novalidate>
+    <div class="row">
+      <input type="text" name="nlname" placeholder="שם פרטי" autocomplete="given-name" required>
+      <input type="email" name="nlemail" placeholder="אימייל" autocomplete="email" required>
+      <button type="submit">הרשמה</button>
+    </div>
+    <label class="consent"><input type="checkbox" name="nlconsent" required>
+      <span>אני מסכים/ה לקבל דיוורים פרסומיים מ-"flow-az" בהתאם לחוק הספאם, וקראתי והסכמתי לתנאי השימוש ומדיניות הפרטיות. ניתן להסיר את ההרשמה בכל עת.</span></label>
+    <div class="ok" id="flowNlOk">נרשמתם בהצלחה! 🎉 נתראה במייל.</div>
+  </form>
+</div>
+<script src="/js/leads.js"></script>
+<script>
+(function(){
+  var PAGE='email-deliverability';
+  function hit(kind){try{fetch('https://eblogcwzwechjbobarir.supabase.co/functions/v1/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:PAGE,kind:kind}),keepalive:true}).catch(function(){})}catch(e){}}
+  try{if(!sessionStorage.getItem('fg_'+PAGE)){sessionStorage.setItem('fg_'+PAGE,'1');hit('view')}}catch(e){hit('view')}
+  var f=document.getElementById('flowNlForm');
+  if(f)f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var em=f.nlemail.value.trim(),nm=f.nlname.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){f.nlemail.focus();return}
+    if(!f.nlconsent.checked){alert('יש לסמן את תיבת האישור כדי להירשם לניוזלטר.');return}
+    var btn=f.querySelector('button');btn.disabled=true;btn.textContent='שולח…';
+    window.sendFlowLead('ניוזלטר',{'שם':nm,'אימייל':em,'אישור דיוור':'כן'}).then(function(){
+      f.querySelector('.row').style.display='none';f.querySelector('.consent').style.display='none';
+      document.getElementById('flowNlOk').style.display='block';
+    }).catch(function(){btn.disabled=false;btn.textContent='הרשמה';
+      alert('אירעה שגיאה בהרשמה. נסו שוב או כתבו לנו: mor@flow-az.com');});
+  });
+})();
+</script>
+</body></html>

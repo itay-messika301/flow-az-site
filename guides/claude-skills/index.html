@@ -1,0 +1,193 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>5 הפרומפטים לסקילים — מור נסים | Flow</title>
+<meta name="description" content="מדריך חינמי בעברית: 5 פרומפטים מוכנים לבניית Skills בקלוד — הצעות מחיר, כתיבה בסגנון שלכם, סיכומי פגישות, מענה ללקוחות ובריף לפני פגישה.">
+<link rel="canonical" href="https://flow-az.com/guides/claude-skills/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="5 הפרומפטים לסקילים">
+<meta property="og:description" content="מדריך חינמי בעברית: 5 פרומפטים מוכנים לבניית Skills בקלוד — הצעות מחיר, כתיבה בסגנון שלכם, סיכומי פגישות, מענה ללקוחות ובריף לפני פגישה.">
+<meta property="og:url" content="https://flow-az.com/guides/claude-skills/">
+<meta property="og:image" content="https://flow-az.com/images/flow-logo.png">
+<meta property="og:locale" content="he_IL">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "5 הפרומפטים לסקילים", "description": "מדריך חינמי בעברית: 5 פרומפטים מוכנים לבניית Skills בקלוד — הצעות מחיר, כתיבה בסגנון שלכם, סיכומי פגישות, מענה ללקוחות ובריף לפני פגישה.", "inLanguage": "he", "url": "https://flow-az.com/guides/claude-skills/", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Mor Nissim", "url": "https://flow-az.com/about"}, "publisher": {"@type": "Organization", "name": "Flow", "url": "https://flow-az.com"}}</script>
+</head><body>
+<!-- flow topbar -->
+<style>
+.flow-topbar{position:sticky;top:0;z-index:999;display:flex;align-items:center;justify-content:space-between;gap:12px;direction:rtl;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:rgba(8,12,20,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.12);font-family:'Rubik','Heebo',-apple-system,sans-serif}
+.flow-topbar a{color:#fff;text-decoration:none;font-size:14.5px;font-weight:600;display:inline-flex;align-items:center;gap:7px}
+.flow-topbar a:hover{text-decoration:underline}
+.flow-topbar .ft-home{opacity:.85;font-weight:500}
+</style>
+<nav class="flow-topbar" aria-label="ניווט מדריכים">
+  <a href="/guides/">→ לכל המדריכים החינמיים</a>
+  <a class="ft-home" href="https://flow-az.com/">flow-az.com</a>
+</nav>
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Caveat:wght@700&display=swap">
+<style>
+  /* Layout: the carousel's world as a page. Near-black with a soft sky glow, one column of prompts,
+     each set like the carousel quote with a copy button, plus what to attach. One deliberate dark look. */
+  :root {
+    --bg:#05070D; --glow:rgba(62,86,128,.55); --ink:#F4F6FA; --soft:#C3CAD6; --dim:#8A93A5; --blue:#8DB4F0;
+    --card:#0E1320; --line:rgba(244,246,250,.14);
+    --text:'Rubik', system-ui, sans-serif; --hand:'Caveat', 'Rubik', cursive;
+    color-scheme: dark;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background: radial-gradient(70% 40% at 100% 0%, var(--glow), transparent 70%), var(--bg); background-color:var(--bg);
+         color:var(--ink); font-family:var(--text); direction:rtl;
+         padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block:48px 64px; }
+  main { max-width:720px; margin:0 auto; display:flex; flex-direction:column; gap:28px; }
+  header { display:flex; flex-direction:column; gap:12px; }
+  .eyebrow { color:var(--blue); font-weight:700; font-size:15px; letter-spacing:.3px; }
+  h1 { margin:0; font-weight:800; font-size:clamp(30px, 7vw, 44px); line-height:1.15; text-wrap:balance; }
+  h1 span { color:var(--blue); }
+  .lead { margin:0; color:var(--soft); font-size:17px; line-height:1.6; max-width:60ch; }
+
+  .how { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px 22px; color:var(--soft); font-size:15.5px; line-height:1.6; }
+  .how b { color:var(--ink); }
+
+  .item { border-top:1px solid var(--line); padding-top:24px; display:flex; flex-direction:column; gap:12px; }
+  .item h2 { margin:0; font-size:22px; font-weight:800; }
+  .item h2 small { display:block; color:var(--blue); font-size:14px; font-weight:700; margin-bottom:4px; letter-spacing:.3px; }
+  .item .what { margin:0; color:var(--soft); font-size:16px; line-height:1.55; }
+  .prompt { position:relative; background:var(--card); border:1px solid var(--line); border-right:4px solid var(--blue); border-radius:14px; padding:18px 20px 18px 20px; }
+  .prompt p { margin:0; font-style:italic; font-size:17px; line-height:1.7; min-width:0; }
+  .row { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-top:12px; }
+  .attach { color:var(--dim); font-size:14.5px; }
+  .attach b { color:var(--soft); font-weight:500; }
+  button.copy { font:inherit; font-size:14.5px; font-weight:700; color:var(--bg); background:var(--blue); border:0; border-radius:999px; padding:9px 18px; cursor:pointer; }
+  button.copy:focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
+  button.copy.done { background:var(--ink); }
+
+  .trick { background:linear-gradient(160deg, rgba(62,86,128,.45), rgba(14,19,32,.9)); border:1px solid var(--line); border-radius:18px; padding:24px 22px; display:flex; flex-direction:column; gap:10px; }
+  .trick .eyebrow { font-size:14px; }
+  .trick p.big { margin:0; font-size:22px; font-weight:700; line-height:1.5; }
+  .trick p.small { margin:0; color:var(--soft); font-size:15.5px; line-height:1.6; }
+
+  footer { text-align:center; display:flex; flex-direction:column; gap:6px; align-items:center; margin-top:8px; }
+  footer .ig { font-family:var(--hand); font-size:34px; direction:ltr; }
+  footer .note { color:var(--dim); font-size:14px; }
+  @media (prefers-reduced-motion: no-preference) { button.copy { transition: background .15s; } }
+</style>
+
+<main>
+  <header>
+    <div class="eyebrow">מהקרוסלה של מור נסים</div>
+    <h1>תפסיקו להסביר לקלוד כל פעם מחדש. <span>5 פרומפטים לסקילים</span> שכדאי לבנות השבוע</h1>
+    <p class="lead">סקיל הוא קובץ הוראות שקלוד שומר אצלו. מסבירים לו פעם אחת איך אתם עובדים, ומשם הוא פשוט יודע.</p>
+  </header>
+
+  <div class="how"><b>איך משתמשים:</b> פותחים שיחה חדשה בקלוד, מעתיקים את הפרומפט, מצרפים את הקבצים שכתובים מתחתיו, ושולחים. קלוד ישאל כמה שאלות ויבנה את הסקיל. מכאן מספיק לבקש בשורה אחת.</div>
+
+  <section class="item">
+    <h2><small>סקיל 1</small>הצעות מחיר</h2>
+    <p class="what">הצעה מוכנה לשליחה תוך דקה, במבנה, בטון ובמחירים שלכם.</p>
+    <div class="prompt"><p id="p1">בוא נבנה סקיל שכותב בשבילי הצעות מחיר. אני מצרפת 3 הצעות ששלחתי בעבר ואת המחירון. תלמד מהן את המבנה, הטון והתנאים, ותשאל אותי מה חסר לפני שאתה כותב את הסקיל.</p>
+      <div class="row"><span class="attach">מצרפים: <b>3 הצעות קודמות + המחירון</b></span><button class="copy" data-for="p1">העתקה</button></div></div>
+  </section>
+
+  <section class="item">
+    <h2><small>סקיל 2</small>כותב כמוכם</h2>
+    <p class="what">פוסטים, מיילים והודעות שנשמעים כמוכם, ולא כמו AI.</p>
+    <div class="prompt"><p id="p2">אני מצרפת 10 פוסטים שכתבתי. תנתח את סגנון הכתיבה שלי: אורך, טון, פתיחות, סגירות ומילים שאני חוזרת עליהן, ובנה מזה סקיל שכותב בדיוק כמוני.</p>
+      <div class="row"><span class="attach">מצרפים: <b>10 פוסטים או מיילים שכתבתם</b></span><button class="copy" data-for="p2">העתקה</button></div></div>
+  </section>
+
+  <section class="item">
+    <h2><small>סקיל 3</small>סיכום פגישה</h2>
+    <p class="what">מדביקים תמלול, ומקבלים החלטות, משימות ומייל סיכום ללקוח.</p>
+    <div class="prompt"><p id="p3">בנה סקיל שמקבל תמלול של פגישה ומחזיר: החלטות, משימות עם אחראי ותאריך, ונוסח מייל סיכום ללקוח. תשאל אותי באיזה פורמט נוח לי לפני שאתה כותב.</p>
+      <div class="row"><span class="attach">מצרפים: <b>תמלול של פגישה אחת לדוגמה</b></span><button class="copy" data-for="p3">העתקה</button></div></div>
+  </section>
+
+  <section class="item">
+    <h2><small>סקיל 4</small>מענה ללקוחות</h2>
+    <p class="what">תשובות מדויקות לשאלות שחוזרות, בלי להמציא.</p>
+    <div class="prompt"><p id="p4">בנה סקיל שעונה לפניות של לקוחות בשמי. אני מצרפת את השאלות הנפוצות והתשובות שלי ואת מדיניות הביטולים. כשאין לו תשובה בטוחה, שיסמן לי במקום לנחש.</p>
+      <div class="row"><span class="attach">מצרפים: <b>שאלות נפוצות + מדיניות ביטול</b></span><button class="copy" data-for="p4">העתקה</button></div></div>
+  </section>
+
+  <section class="item">
+    <h2><small>סקיל 5</small>בריף לפני פגישה</h2>
+    <p class="what">עמוד אחד על הלקוח, לפני שאתם נכנסים לשיחה.</p>
+    <div class="prompt"><p id="p5">בנה סקיל שלפני כל פגישת מכירה מחפש מידע על החברה ועל האדם שאני פוגשת, ומכין לי עמוד אחד: מי הם, מה כנראה כואב להם, ו-3 שאלות לפתיחת השיחה.</p>
+      <div class="row"><span class="attach">מצרפים: <b>תיאור קצר של מה שאתם מוכרים</b></span><button class="copy" data-for="p5">העתקה</button></div></div>
+  </section>
+
+  <section class="trick">
+    <div class="eyebrow">הטריק שעושה את ההבדל</div>
+    <p class="big" id="p6">״לפני שאתה כותב את הסקיל, תשאל אותי את כל השאלות שאתה צריך.״</p>
+    <p class="small">תוסיפו את השורה הזו בסוף כל פרומפט. בלי השורה קלוד מנחש ומקבלים תבנית כללית. איתה הוא שואל, ומקבלים סקיל של העסק שלכם.</p>
+    <div><button class="copy" data-for="p6">העתקה</button></div>
+  </section>
+
+  <footer>
+    <div class="ig">@mornissim_</div>
+    <div class="note">עוד טיפים כאלה באינסטגרם. בנו משהו? תייגו אותי, אשמח לראות.</div>
+  </footer>
+</main>
+
+<script>
+  document.querySelectorAll('button.copy').forEach(b => b.addEventListener('click', () => {
+    const el = document.getElementById(b.dataset.for);
+    const text = el.textContent.replace(/^״|״$/g, '').trim();
+    const done = () => { b.textContent = 'הועתק ✓'; b.classList.add('done'); setTimeout(() => { b.textContent = 'העתקה'; b.classList.remove('done'); }, 1800); };
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'סומן, העתיקו ידנית'; };
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+  }));
+</script>
+
+<!-- flow newsletter + tracking -->
+<style>
+.flow-nl{direction:rtl;font-family:'Rubik','Heebo',-apple-system,sans-serif;max-width:680px;margin:48px auto 56px;padding:26px 22px;border-radius:18px;background:rgba(14,19,32,.92);border:1px solid rgba(141,180,240,.3);color:#F4F6FA;box-shadow:0 18px 50px -25px rgba(0,0,0,.6)}
+.flow-nl h3{margin:0 0 6px;font-size:21px;font-weight:800}
+.flow-nl p{margin:0 0 14px;font-size:15px;color:#C3CAD6;line-height:1.6}
+.flow-nl .row{display:flex;flex-wrap:wrap;gap:10px}
+.flow-nl input[type=text],.flow-nl input[type=email]{flex:1 1 150px;min-width:0;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-size:15px}
+.flow-nl input::placeholder{color:#8A93A5}
+.flow-nl button{flex:0 0 auto;padding:11px 22px;border:0;border-radius:999px;background:#3B82F6;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.flow-nl button:disabled{opacity:.6}
+.flow-nl label.consent{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;color:#8A93A5;line-height:1.5;margin-top:12px}
+.flow-nl label.consent input{margin-top:3px;flex-shrink:0}
+.flow-nl .ok{display:none;font-size:16px;font-weight:700;color:#7ee2b0;margin-top:8px}
+@media print{.flow-nl,.flow-topbar{display:none}}
+</style>
+<div class="flow-nl" id="flowNl">
+  <h3>רוצים עוד מדריכים כאלה? 💙</h3>
+  <p>הצטרפו לניוזלטר שלי וקבלו טיפים, מדריכים וכלים חדשים ישירות למייל.</p>
+  <form id="flowNlForm" novalidate>
+    <div class="row">
+      <input type="text" name="nlname" placeholder="שם פרטי" autocomplete="given-name" required>
+      <input type="email" name="nlemail" placeholder="אימייל" autocomplete="email" required>
+      <button type="submit">הרשמה</button>
+    </div>
+    <label class="consent"><input type="checkbox" name="nlconsent" required>
+      <span>אני מסכים/ה לקבל דיוורים פרסומיים מ-"flow-az" בהתאם לחוק הספאם, וקראתי והסכמתי לתנאי השימוש ומדיניות הפרטיות. ניתן להסיר את ההרשמה בכל עת.</span></label>
+    <div class="ok" id="flowNlOk">נרשמתם בהצלחה! 🎉 נתראה במייל.</div>
+  </form>
+</div>
+<script src="/js/leads.js"></script>
+<script>
+(function(){
+  var PAGE='claude-skills';
+  function hit(kind){try{fetch('https://eblogcwzwechjbobarir.supabase.co/functions/v1/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:PAGE,kind:kind}),keepalive:true}).catch(function(){})}catch(e){}}
+  try{if(!sessionStorage.getItem('fg_'+PAGE)){sessionStorage.setItem('fg_'+PAGE,'1');hit('view')}}catch(e){hit('view')}
+  var f=document.getElementById('flowNlForm');
+  if(f)f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var em=f.nlemail.value.trim(),nm=f.nlname.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){f.nlemail.focus();return}
+    if(!f.nlconsent.checked){alert('יש לסמן את תיבת האישור כדי להירשם לניוזלטר.');return}
+    var btn=f.querySelector('button');btn.disabled=true;btn.textContent='שולח…';
+    window.sendFlowLead('ניוזלטר',{'שם':nm,'אימייל':em,'אישור דיוור':'כן'}).then(function(){
+      f.querySelector('.row').style.display='none';f.querySelector('.consent').style.display='none';
+      document.getElementById('flowNlOk').style.display='block';
+    }).catch(function(){btn.disabled=false;btn.textContent='הרשמה';
+      alert('אירעה שגיאה בהרשמה. נסו שוב או כתבו לנו: mor@flow-az.com');});
+  });
+})();
+</script>
+</body></html>

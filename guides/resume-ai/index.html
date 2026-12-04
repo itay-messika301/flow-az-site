@@ -1,0 +1,224 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>הסוד לקורות חיים — מור נסים | Flow</title>
+<meta name="description" content="מדריך חינמי בעברית: 5 פרומפטים שבונים קורות חיים אמיתיים ומותאמים למשרה עם AI — ראיון לבניית בנק עובדות, התאמה למשרה ומבחן המגייס.">
+<link rel="canonical" href="https://flow-az.com/guides/resume-ai/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="הסוד לקורות חיים">
+<meta property="og:description" content="מדריך חינמי בעברית: 5 פרומפטים שבונים קורות חיים אמיתיים ומותאמים למשרה עם AI — ראיון לבניית בנק עובדות, התאמה למשרה ומבחן המגייס.">
+<meta property="og:url" content="https://flow-az.com/guides/resume-ai/">
+<meta property="og:image" content="https://flow-az.com/images/flow-logo.png">
+<meta property="og:locale" content="he_IL">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "הסוד לקורות חיים", "description": "מדריך חינמי בעברית: 5 פרומפטים שבונים קורות חיים אמיתיים ומותאמים למשרה עם AI — ראיון לבניית בנק עובדות, התאמה למשרה ומבחן המגייס.", "inLanguage": "he", "url": "https://flow-az.com/guides/resume-ai/", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Mor Nissim", "url": "https://flow-az.com/about"}, "publisher": {"@type": "Organization", "name": "Flow", "url": "https://flow-az.com"}}</script>
+</head><body>
+<!-- flow topbar -->
+<style>
+.flow-topbar{position:sticky;top:0;z-index:999;display:flex;align-items:center;justify-content:space-between;gap:12px;direction:rtl;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:rgba(8,12,20,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.12);font-family:'Rubik','Heebo',-apple-system,sans-serif}
+.flow-topbar a{color:#fff;text-decoration:none;font-size:14.5px;font-weight:600;display:inline-flex;align-items:center;gap:7px}
+.flow-topbar a:hover{text-decoration:underline}
+.flow-topbar .ft-home{opacity:.85;font-weight:500}
+</style>
+<nav class="flow-topbar" aria-label="ניווט מדריכים">
+  <a href="/guides/">→ לכל המדריכים החינמיים</a>
+  <a class="ft-home" href="https://flow-az.com/">flow-az.com</a>
+</nav>
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&family=Caveat:wght@700&display=swap">
+<style>
+  /* Layout: one narrow column read on a phone straight from an Instagram DM; each prompt is a block with its own copy button. Mor's carousel world: near-black, sky glow, one blue. */
+  :root {
+    --bg:#05070D; --glow:rgba(62,86,128,.55); --panel:#0E1320; --line:rgba(195,202,214,.18);
+    --ink:#F4F6FA; --soft:#C3CAD6; --dim:#8A93A5; --blue:#8DB4F0; --btn:#3B82F6;
+    --text:'Rubik', 'Arial Hebrew', Arial, sans-serif; --hand:'Caveat', cursive;
+    color-scheme: dark;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--text); font-size:17px; line-height:1.6;
+    background-image: radial-gradient(70% 40% at 100% 0%, var(--glow), transparent 70%); background-repeat:no-repeat; }
+  .wrap { max-width:680px; margin:0 auto; padding-block:48px 64px;
+    padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));
+    display:flex; flex-direction:column; gap:28px; }
+  header { display:flex; flex-direction:column; gap:12px; }
+  .eyebrow { color:var(--blue); font-weight:700; font-size:15px; letter-spacing:.4px; }
+  h1 { margin:0; font-weight:900; font-size:clamp(32px, 8vw, 46px); line-height:1.1; text-wrap:balance; }
+  h1 span { color:var(--blue); }
+  .lead { margin:0; color:var(--soft); font-size:18px; max-width:60ch; }
+  .how { margin:0; padding:16px 18px; border-radius:14px; background:rgba(141,180,240,.08); border:1px solid rgba(141,180,240,.25); color:var(--soft); font-size:16px; }
+  .how b { color:var(--ink); }
+
+  .step { display:flex; flex-direction:column; gap:12px; padding-top:24px; border-top:1px solid var(--line); }
+  .step h2 { margin:0; display:flex; align-items:baseline; gap:10px; font-size:24px; font-weight:800; line-height:1.25; text-wrap:balance; }
+  .step h2 .n { color:var(--blue); font-weight:900; flex:none; }
+  .step .ctx { margin:0; color:var(--soft); font-size:16px; }
+  .prompt { position:relative; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 18px 64px; white-space:pre-wrap; font-size:16.5px; line-height:1.7; min-width:0; overflow-wrap:anywhere; }
+  .copy { position:absolute; left:12px; bottom:12px; font:inherit; font-size:15px; font-weight:700; color:#fff; background:var(--btn); border:0; border-radius:999px; padding:9px 20px; cursor:pointer; }
+  .copy:hover { filter:brightness(1.1); }
+  .copy:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+  .copy.done { background:#1F8F5F; }
+  .open { display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:15px; color:var(--dim); }
+  .open a { display:inline-flex; align-items:center; gap:8px; color:var(--ink); text-decoration:none; font-weight:600; padding:7px 14px; border-radius:999px; border:1px solid var(--line); background:rgba(244,246,250,.04); }
+  .open a:hover { border-color:var(--blue); }
+  .open a:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
+  .open a i { width:9px; height:9px; border-radius:50%; flex:none; }
+  .note { margin:0; font-size:14px; color:var(--dim); }
+  .tip { margin:0; color:var(--soft); font-size:16px; padding-right:14px; border-right:3px solid var(--blue); }
+  .ph { color:var(--blue); font-weight:600; }
+
+  footer { padding-top:28px; border-top:1px solid var(--line); display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; }
+  footer p { margin:0; font-size:19px; font-weight:700; text-wrap:balance; }
+  .more { display:flex; flex-direction:column; align-items:center; gap:12px; margin-top:12px; }
+  .more-h { color:var(--blue); font-weight:700; font-size:16px; }
+  .social { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+  .social a { display:inline-flex; align-items:center; gap:9px; color:var(--ink); text-decoration:none; font-weight:700; font-size:16px; padding:11px 20px; border-radius:999px; border:1px solid var(--line); background:rgba(244,246,250,.05); }
+  .social a:hover { border-color:var(--blue); }
+  .social a:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
+  .social a i { width:10px; height:10px; border-radius:50%; flex:none; }
+  .sig { font-family:var(--hand); font-size:40px; color:var(--ink); direction:ltr; line-height:1; }
+  .sig a { color:inherit; text-decoration:none; }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+</style>
+
+<main class="wrap" dir="rtl" lang="he">
+  <header>
+    <div class="eyebrow">הסוד 🤫</div>
+    <h1>קורות חיים עם AI, <span>בדרך הנכונה.</span></h1>
+    <p class="lead">3 פרומפטים שבונים לכם קורות חיים מהעבודה האמיתית שלכם, ועוד 2 בונוסים. כל פרומפט מוכן להעתקה.</p>
+    <p class="how"><b>איך עובדים:</b> עובדים עם Claude, ChatGPT או Gemini, מה שנוח לכם. פותחים שיחה חדשה, מעלים את קורות החיים הנוכחיים (גם אם הם לא מושלמים), ומריצים את הפרומפטים לפי הסדר באותה שיחה. מתחת לכל פרומפט יש כפתורים שפותחים אותו ישר בכלי שבחרתם.</p>
+  </header>
+
+  <section class="step">
+    <h2><span class="n">1</span>הראיון: בונים "בנק עובדות"</h2>
+    <div class="prompt" id="p1">תראיין אותי כאילו אתה כותב ביוגרפיה קצרה של הקריירה שלי. המטרה שלך היא לבנות "בנק עובדות". שאל שאלה אחת בכל פעם. תעבור על כל תפקיד ועל כל פרויקט צד, ובכל אחד תברר: מה הייתה הבעיה, מה אני עשיתי בעצמי, עם מי חלקתי את העבודה ומה השתנה בזכותי. חפש מספרים אמיתיים ושאל איפה אפשר לבדוק אותם. אם אני לא מצליח/ה להסביר תוצאה או מה גרם לה, סמן אותה "לא מאומת" ותמשיך הלאה אחרי 2 שאלות המשך. כשסיימת את כל התפקידים, תן לי רק 2 רשימות קצרות: עובדות שסיפרתי ואיך אפשר לאמת אותן, וטענות שעדיין צריכות הוכחה. תתחיל בשאלה אחת.<button class="copy" type="button" data-for="p1">העתקה</button></div>
+    <p class="tip">עונים עד שאין לכם מה להוסיף. למשל, "טיפלתי בפניות לקוחות" הופך ל"עניתי על 80 פניות ביום".</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="n">2</span>התאמה למשרה, עם הוכחות אמיתיות</h2>
+    <p class="ctx">מוצאים משרה אחת שאתם רוצים, ומדביקים את כל המודעה באותה שיחה.</p>
+    <div class="prompt" id="p2">תשתמש בבנק העובדות שלי ובמודעת הדרושים שלמטה, ותן לי 3 דברים:
+1. דרג את 5 הדרישות הכי חשובות במשרה, סמן כל אחת "חובה" או "יתרון", והראה את ההוכחה שלי או "אין הוכחה עדיין".
+2. כתוב קורות חיים קצרים בטקסט פשוט למשרה הזו. השורה הראשונה חייבת להוכיח את הדרישה הכי חשובה שיש לי הוכחה עליה. בשורה השנייה שים את המספר או התוצאה הכי חזקים שלי. תן יותר מקום לעבודה עדכנית ורלוונטית, ומקסימום 2 שורות לתפקיד ישן ופחות רלוונטי. כל שורה מראה פעולה ותוצאה, עדיף עם מספרים. שמור על התפקידים, התאריכים ורמת האחריות שלי. כותרות פשוטות, בלי טבלאות.
+3. תגיד לי בכנות אם אני באמת מתאים/ה למשרה.
+
+הנה המודעה המלאה: <span class="ph">[להדביק כאן]</span><button class="copy" type="button" data-for="p2">העתקה</button></div>
+    <p class="tip">בודקים קודם את 2 השורות הראשונות. הן צריכות להציג את ההוכחה הכי טובה שלכם למשרה הזו. ועוברים על הכל כדי לוודא שהכל נכון.</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="n">3</span>מבחן המגייס</h2>
+    <p class="ctx">באותה שיחה. אם ערכתם את הטיוטה, הדביקו קודם את הגרסה שלכם.</p>
+    <div class="prompt" id="p3">תבדוק את קורות החיים שכתבת מול המודעה ומול בנק העובדות שלי. היית מזמין אותי לראיון? תן עד 3 סיבות בעד ו-3 ספקות, ותצביע על השורות או הפערים המדויקים. בדוק אם השורה הראשונה מוכיחה את הדרישה הכי חשובה, אם השורה השנייה מציגה את התוצאה הכי חזקה שלי, ואם תפקיד ישן תופס יותר מדי מקום. תקן רק מה שבנק העובדות שלי תומך בו, ומחק מספרים שאין להם בסיס. תחזיר גרסה סופית בטקסט פשוט שאפשר להדביק במסמך. ובסוף, שאל אותי 3 שאלות קשות לראיון שקשורות למשרה.<button class="copy" type="button" data-for="p3">העתקה</button></div>
+    <p class="tip">אם אתם לא מצליחים לענות על 3 השאלות עם דוגמאות אמיתיות, תקנו את קורות החיים לפני שאתם שולחים.</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="n">בונוס</span>כישורי ה-AI שלכם</h2>
+    <p class="ctx">ב-Claude, כשהזיכרון וחיפוש השיחות פעילים.</p>
+    <div class="prompt" id="p4">תעבור על כל השיחות שלנו מ-60 הימים האחרונים, ותמצא את כישורי ה-AI שלי שכדאי להכניס לקורות החיים.<button class="copy" type="button" data-for="p4">העתקה</button></div>
+    <p class="tip">כל מעסיק מחפש היום עובדים שיודעים לעבוד עם AI. הכניסו מילות מפתח כמו AI, Claude, ChatGPT ואוטומציה, אבל רק אם אתם באמת משתמשים בהם.</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="n">בונוס 2</span>הגשה ישירה לחברה</h2>
+    <p class="ctx">עם סוכן שעובד בדפדפן, כמו Claude in Chrome.</p>
+    <div class="prompt" id="p5">תמצא את עמוד הקריירה של החברה, תמלא את טופס המועמדות מקורות החיים שאישרתי, ותעצור לפני השליחה. אני בודק/ת ושולח/ת.<button class="copy" type="button" data-for="p5">העתקה</button></div>
+    <p class="tip">את המשרה מוצאים בלינקדאין, אבל מגישים דרך האתר של החברה. ככה קורות החיים נכנסים ישר למערכת הגיוס שלהם, ויש יותר סיכוי שיחזרו אליכם. ולפני ששולחים, בודקים תאריכים, מיקום ושמות.</p>
+  </section>
+
+  <footer>
+    <p>מועמדות אחת שמראה התאמה אמיתית שווה יותר מ-100 טפסים גנריים. בהצלחה! 💙</p>
+    <div class="more">
+      <span class="more-h">רוצים עוד טיפים כאלה?</span>
+      <div class="social">
+        <a href="https://chat.whatsapp.com/Lsso3Pf0vlE8ya2yvNBNpJ" target="_blank" rel="noopener"><i style="background:#25D366"></i>קהילת הוואטסאפ</a>
+        <a href="https://youtube.com/@mornissim" target="_blank" rel="noopener"><i style="background:#FF3B30"></i>יוטיוב</a>
+        <a href="https://www.instagram.com/mornissim_/" target="_blank" rel="noopener"><i style="background:#E1306C"></i>אינסטגרם</a>
+      </div>
+    </div>
+    <div class="sig"><a href="https://www.instagram.com/mornissim_/">@mornissim_</a></div>
+  </footer>
+</main>
+
+<script>
+  const textOf = box => [...box.childNodes].filter(n => !(n.classList && n.classList.contains('copy'))).map(n => n.textContent).join('').trim();
+  // Under each prompt: open it in Claude / ChatGPT (prompt prefilled), or Gemini (no prefill there, so it is copied first).
+  const TOOLS = [
+    { name: 'Claude', dot: '#D97757', url: t => 'https://claude.ai/new?q=' + encodeURIComponent(t) },
+    { name: 'ChatGPT', dot: '#10A37F', url: t => 'https://chatgpt.com/?q=' + encodeURIComponent(t) },
+    { name: 'Gemini', dot: '#4C8DF6', url: () => 'https://gemini.google.com/app', copyFirst: true },
+  ];
+  document.querySelectorAll('.prompt').forEach(box => {
+    const t = textOf(box), row = document.createElement('div'); row.className = 'open'; row.append('פתיחה ב:');
+    TOOLS.forEach(tool => {
+      const a = document.createElement('a'); a.href = tool.url(t); a.target = '_blank'; a.rel = 'noopener';
+      a.innerHTML = `<i style="background:${tool.dot}"></i>${tool.name}`;
+      if (tool.copyFirst) a.addEventListener('click', () => { try { navigator.clipboard.writeText(t).catch(() => {}); } catch (e) {} });
+      row.append(a);
+    });
+    box.after(row);
+    if (box.id === 'p1') { const n = document.createElement('p'); n.className = 'note'; n.textContent = 'ב-Gemini הפרומפט מועתק אוטומטית, ונשאר רק להדביק אותו בשיחה.'; row.after(n); }
+  });
+  document.querySelectorAll('.copy').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const box = document.getElementById(btn.dataset.for);
+      const text = textOf(box);
+      const done = () => { btn.textContent = 'הועתק ✓'; btn.classList.add('done'); setTimeout(() => { btn.textContent = 'העתקה'; btn.classList.remove('done'); }, 2000); };
+      const fallback = () => { const r = document.createRange(); r.selectNodeContents(box); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'סמנתי, העתיקו ידנית'; };
+      try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+    });
+  });
+</script>
+
+<!-- flow newsletter + tracking -->
+<style>
+.flow-nl{direction:rtl;font-family:'Rubik','Heebo',-apple-system,sans-serif;max-width:680px;margin:48px auto 56px;padding:26px 22px;border-radius:18px;background:rgba(14,19,32,.92);border:1px solid rgba(141,180,240,.3);color:#F4F6FA;box-shadow:0 18px 50px -25px rgba(0,0,0,.6)}
+.flow-nl h3{margin:0 0 6px;font-size:21px;font-weight:800}
+.flow-nl p{margin:0 0 14px;font-size:15px;color:#C3CAD6;line-height:1.6}
+.flow-nl .row{display:flex;flex-wrap:wrap;gap:10px}
+.flow-nl input[type=text],.flow-nl input[type=email]{flex:1 1 150px;min-width:0;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-size:15px}
+.flow-nl input::placeholder{color:#8A93A5}
+.flow-nl button{flex:0 0 auto;padding:11px 22px;border:0;border-radius:999px;background:#3B82F6;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.flow-nl button:disabled{opacity:.6}
+.flow-nl label.consent{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;color:#8A93A5;line-height:1.5;margin-top:12px}
+.flow-nl label.consent input{margin-top:3px;flex-shrink:0}
+.flow-nl .ok{display:none;font-size:16px;font-weight:700;color:#7ee2b0;margin-top:8px}
+@media print{.flow-nl,.flow-topbar{display:none}}
+</style>
+<div class="flow-nl" id="flowNl">
+  <h3>רוצים עוד מדריכים כאלה? 💙</h3>
+  <p>הצטרפו לניוזלטר שלי וקבלו טיפים, מדריכים וכלים חדשים ישירות למייל.</p>
+  <form id="flowNlForm" novalidate>
+    <div class="row">
+      <input type="text" name="nlname" placeholder="שם פרטי" autocomplete="given-name" required>
+      <input type="email" name="nlemail" placeholder="אימייל" autocomplete="email" required>
+      <button type="submit">הרשמה</button>
+    </div>
+    <label class="consent"><input type="checkbox" name="nlconsent" required>
+      <span>אני מסכים/ה לקבל דיוורים פרסומיים מ-"flow-az" בהתאם לחוק הספאם, וקראתי והסכמתי לתנאי השימוש ומדיניות הפרטיות. ניתן להסיר את ההרשמה בכל עת.</span></label>
+    <div class="ok" id="flowNlOk">נרשמתם בהצלחה! 🎉 נתראה במייל.</div>
+  </form>
+</div>
+<script src="/js/leads.js"></script>
+<script>
+(function(){
+  var PAGE='resume-ai';
+  function hit(kind){try{fetch('https://eblogcwzwechjbobarir.supabase.co/functions/v1/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:PAGE,kind:kind}),keepalive:true}).catch(function(){})}catch(e){}}
+  try{if(!sessionStorage.getItem('fg_'+PAGE)){sessionStorage.setItem('fg_'+PAGE,'1');hit('view')}}catch(e){hit('view')}
+  var f=document.getElementById('flowNlForm');
+  if(f)f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var em=f.nlemail.value.trim(),nm=f.nlname.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){f.nlemail.focus();return}
+    if(!f.nlconsent.checked){alert('יש לסמן את תיבת האישור כדי להירשם לניוזלטר.');return}
+    var btn=f.querySelector('button');btn.disabled=true;btn.textContent='שולח…';
+    window.sendFlowLead('ניוזלטר',{'שם':nm,'אימייל':em,'אישור דיוור':'כן'}).then(function(){
+      f.querySelector('.row').style.display='none';f.querySelector('.consent').style.display='none';
+      document.getElementById('flowNlOk').style.display='block';
+    }).catch(function(){btn.disabled=false;btn.textContent='הרשמה';
+      alert('אירעה שגיאה בהרשמה. נסו שוב או כתבו לנו: mor@flow-az.com');});
+  });
+})();
+</script>
+</body></html>
