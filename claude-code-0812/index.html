@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>חוברת העבודה · Claude Code למתחילים · מור נסים</title>
+<meta name="description" content="חוברת העבודה של קורס Claude Code למתחילים: צ'קליסטים, פרומפטים להעתקה ושיעורי הבית של כל מפגש">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="חוברת העבודה · Claude Code למתחילים">
+<meta property="og:description" content="צ'קליסטים, פרומפטים להעתקה ושיעורי הבית של כל מפגש">
+<meta property="og:image" content="https://flow-az.com/claude-code-0812/mor.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<style>
+@font-face{font-family:Heebo;font-weight:400;src:url(fonts/heebo-hebrew-400.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-weight:700;src:url(fonts/heebo-hebrew-700.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-weight:900;src:url(fonts/heebo-hebrew-900.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-weight:400;src:url(fonts/heebo-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2199}
+@font-face{font-family:Heebo;font-weight:700;src:url(fonts/heebo-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2199}
+@font-face{font-family:Heebo;font-weight:900;src:url(fonts/heebo-latin-900.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2199}
+
+:root{--navy:#0C2F57;--blue:#1A72C8;--sky:#4FA8F5;--tint:#E4F0FC;--bg:#F6FAFE;--mark:#B9DCFA;--muted:#4A6788;--line:#CFE3F8;--ok:#1A72C8}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{font-family:Heebo,Arial,sans-serif;background:var(--bg);color:var(--navy);font-size:18px;line-height:1.6;-webkit-text-size-adjust:100%}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 120px}
+a{color:var(--blue)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#fff 0,var(--tint) 100%);border:2px solid var(--line);border-radius:28px;margin-top:20px;padding:30px 26px}
+.hero .in{display:grid;grid-template-columns:1fr 150px;gap:22px;align-items:center;position:relative;z-index:1}
+.hero img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:0 10px 26px rgba(12,47,87,.18)}
+.kicker{font-size:15px;font-weight:700;color:var(--blue);margin-bottom:6px}
+h1{font-size:40px;line-height:1.12;font-weight:900;letter-spacing:-.5px}
+h1 span{background:linear-gradient(transparent 58%,var(--mark) 58%)}
+.intro{margin-top:12px;font-size:18px;color:var(--muted)}
+.blob{position:absolute;border-radius:50%;background:var(--mark);opacity:.45}
+.b1{width:260px;height:260px;left:-90px;bottom:-120px}.b2{width:120px;height:120px;left:120px;top:-50px;opacity:.3}
+
+/* sessions bar */
+.sess{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 0}
+.sess div{border-radius:16px;padding:10px 8px;text-align:center;font-weight:700;font-size:15px;background:#fff;border:2px solid var(--line);color:var(--muted);line-height:1.3}
+.sess div small{display:block;font-weight:400;font-size:13px}
+.sess .on{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* sticky toc + progress */
+.bar{position:sticky;top:0;z-index:20;background:rgba(246,250,254,.96);backdrop-filter:blur(8px);margin:14px -16px 0;padding:10px 16px 8px;border-bottom:2px solid var(--line)}
+.prog{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--blue);margin-bottom:8px}
+.prog i{flex:1;height:8px;border-radius:99px;background:var(--tint);overflow:hidden;display:block}
+.prog i b{display:block;height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .4s}
+.toc{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:2px}
+.toc a{flex:none;text-decoration:none;font-size:14px;font-weight:700;color:var(--navy);background:#fff;border:2px solid var(--line);border-radius:99px;padding:4px 12px;white-space:nowrap}
+.toc a:hover{border-color:var(--blue);color:var(--blue)}
+
+/* sections */
+section{margin-top:44px}
+h2{font-size:30px;line-height:1.2;font-weight:900;margin-bottom:6px}
+h2 .g{background:linear-gradient(transparent 58%,var(--mark) 58%)}
+h2+.sub{color:var(--muted);margin-bottom:16px}
+.step{display:inline-block;font-size:14px;font-weight:900;color:#fff;background:var(--blue);border-radius:99px;padding:3px 14px;margin-bottom:8px}
+.step.pr{background:var(--navy)}
+.card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:20px 22px;margin-top:14px}
+.card.tint{background:var(--tint);border-color:var(--tint)}
+.card.navy{background:var(--navy);border-color:var(--navy);color:#fff}
+.card.navy h3{color:var(--sky)}
+h3{font-size:20px;font-weight:900;margin-bottom:8px;line-height:1.3}
+p+p{margin-top:8px}
+.note{font-size:15px;color:var(--muted);margin-top:10px}
+
+/* checklist */
+.chk{list-style:none;padding:0}
+.chk li{border-top:1.5px dashed var(--line)}
+.chk li:first-child{border-top:0}
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;cursor:pointer}
+.chk input{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;border:2.5px solid var(--sky);border-radius:8px;margin-top:2px;background:#fff;cursor:pointer;display:grid;place-items:center}
+.chk input:checked{background:var(--blue);border-color:var(--blue)}
+.chk input:checked::after{content:"✓";color:#fff;font-weight:900;font-size:17px;line-height:1}
+.chk input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--mark)}
+.chk span small{display:block;font-size:15px;color:var(--muted);text-decoration:none}
+
+/* prompt */
+.prompt{position:relative;background:#fff;border:2.5px solid var(--blue);border-radius:20px;padding:16px 18px 58px;margin-top:14px;box-shadow:0 8px 22px rgba(26,114,200,.10)}
+.prompt .lbl{display:block;font-size:14px;font-weight:900;color:var(--blue);margin-bottom:4px}
+.prompt .body{font-size:19px;line-height:1.55;font-weight:500;white-space:pre-line}
+.prompt .body em{font-style:normal;background:var(--tint);border-radius:6px;padding:0 5px;color:var(--blue);font-weight:700}
+.copy{position:absolute;bottom:12px;left:14px;font:inherit;font-size:15px;font-weight:900;color:#fff;background:var(--blue);border:0;border-radius:99px;padding:7px 20px;cursor:pointer}
+.copy.ok{background:var(--navy)}
+
+/* forms */
+.f{display:block;font-weight:700;font-size:16px;margin-top:14px}
+.f input,.f textarea{display:block;width:100%;margin-top:5px;font:inherit;font-size:17px;font-weight:400;color:var(--navy);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+.f textarea{min-height:110px;resize:vertical}
+.f input:focus,.f textarea:focus{outline:0;border-color:var(--blue);background:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+
+/* table-like */
+.rows{display:grid;gap:8px;margin-top:12px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:14px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 16px;align-items:start}
+.row b{font-weight:900;color:var(--blue)}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.four .card{margin:0}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:900;font-size:17px;margin-left:8px;flex:none}
+.say{background:var(--tint);border-radius:12px;padding:9px 12px;margin-top:8px;font-weight:500;font-size:17px;position:relative;padding-left:76px}
+.say .copy{bottom:auto;top:7px;left:8px;padding:4px 12px;font-size:13px}
+.say.prompt{border:0;box-shadow:none}
+details{background:#fff;border:2px solid var(--line);border-radius:16px;padding:0 16px;margin-top:10px}
+summary{cursor:pointer;font-weight:900;padding:12px 0;list-style:none}
+summary::before{content:"＋";color:var(--blue);margin-left:8px}
+details[open] summary::before{content:"−"}
+details p{padding-bottom:14px;color:var(--muted)}
+.locked{opacity:.75;border-style:dashed}
+footer{margin-top:60px;text-align:center;color:var(--muted);font-size:15px}
+
+@media(max-width:640px){
+  .bar{position:static}
+  html{scroll-padding-top:16px}
+  body{font-size:17px}
+  h1{font-size:30px}h2{font-size:25px}
+  .hero{padding:22px 18px}.hero .in{grid-template-columns:1fr 84px;gap:14px}.hero img{width:84px;height:84px;border-width:3px}
+  .grid2,.four{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr;gap:2px}
+  .sess div{font-size:13px;padding:8px 4px}.sess div small{font-size:11px}
+  .prompt .body{font-size:17px}
+}
+@media print{.bar,.copy{display:none}.card,.prompt,.row{break-inside:avoid}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero"><i class="blob b1"></i><i class="blob b2"></i>
+  <div class="in">
+    <div>
+      <div class="kicker">קורס <span class="ltr">Claude Code</span> למתחילים · קבוצה 1</div>
+      <h1>חוברת העבודה <span>שלכם</span></h1>
+      <p class="intro">כל מה שעושים במפגש, בדף אחד. עוצרים, מעתיקים פרומפט, מסמנים ✓ וממשיכים. מה שתסמנו ותכתבו כאן נשמר בדפדפן שלכם, וגם ישמש אתכם לתרגול אחרי המפגש.</p>
+    </div>
+    <img src="mor.jpg" alt="מור נסים">
+  </div>
+</div>
+
+<div class="sess" aria-label="מפגשי הקורס">
+  <div class="on">מפגש 1<small>8.12 · כל הבסיס</small></div>
+  <div>מפגש 2<small>15.12 · ייפתח בהמשך</small></div>
+  <div>מפגש 3<small>22.12 · ייפתח בהמשך</small></div>
+  <div>מפגש 4<small>29.12 · ייפתח בהמשך</small></div>
+</div>
+
+<div class="bar">
+  <div class="prog"><span id="progTxt">0 מתוך 0</span><i><b id="progBar"></b></i></div>
+  <nav class="toc" aria-label="תוכן העניינים">
+    <a href="#ready">מוכנים?</a><a href="#mine">שיכיר אותי</a><a href="#app">האפליקציה</a><a href="#p1">תרגול 1</a><a href="#method">השיטה</a><a href="#p2">תרגול 2</a><a href="#p3">תרגול 3</a><a href="#words">מילון</a><a href="#rules">כללי עבודה</a><a href="#check">עשיתי נכון?</a><a href="#home">שיעורי בית</a>
+  </nav>
+</div>
+
+<!-- 1 -->
+<section id="ready">
+  <span class="step">לפני המפגש</span>
+  <h2>בודקים ש<span class="g">הכול מוכן</span></h2>
+  <p class="sub">אלה ההכנות שנשלחו במייל. חמש דקות, ומתחילים חלק.</p>
+  <div class="card">
+    <ul class="chk">
+      <li><label><input type="checkbox" data-k="r1"><span>יש לי מנוי <span class="ltr">Claude Pro</span><small>הלשונית <span class="ltr">Code</span> דורשת מנוי בתשלום.</small></span></label></li>
+      <li><label><input type="checkbox" data-k="r2"><span>האפליקציה <span class="ltr">Claude Desktop</span> מותקנת, ואני מחובר/ת בה לחשבון<small>להורדה: <a href="https://claude.ai/claude-code/desktop-download?platform=mac" target="_blank" rel="noopener">למק</a> · <a href="https://claude.ai/claude-code/desktop-download?platform=win-x64" target="_blank" rel="noopener">לווינדוס</a></small></span></label></li>
+      <li><label><input type="checkbox" data-k="r3"><span>רק בווינדוס: התקנתי <span class="ltr">Git for Windows</span> והפעלתי את האפליקציה מחדש<small>במק מדלגים על השלב הזה.</small></span></label></li>
+      <li><label><input type="checkbox" data-k="r4"><span>פתחתי תיקייה ריקה בשם "קורס-קלוד"<small>עם מקף ולא עם רווח. למשל במסמכים או על שולחן העבודה.</small></span></label></li>
+      <li><label><input type="checkbox" data-k="r5"><span>אני רואה את הלשונית <span class="ltr">Code</span> באפליקציה</span></label></li>
+      <li><label><input type="checkbox" data-k="r6"><span>בחרתי תהליך אחד שילווה אותי בקורס<small>מהעסק, מהעבודה או מהיומיום. כותבים אותו בסעיף הבא.</small></span></label></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="mine">
+  <span class="step">הבסיס של כל הקורס</span>
+  <h2>גורמים ל-<span class="ltr">Claude</span> <span class="g">להכיר אותי</span></h2>
+  <p class="sub">כאן מספרים על עצמכם: מי אתם, מה אתם עושים, ועל איזה תהליך תעבדו בקורס. ככל שהוא יודע עליכם יותר, מה שהוא בונה מדויק יותר. ממלאים פעם אחת, והפרומפט של תרגול 2 מתמלא לבד.</p>
+  <div class="card">
+    <label class="f">מי אני ומה אני עושה, במשפט<input data-g="what" placeholder="למשל: רואת חשבון, מלווה עסקים קטנים"></label>
+    <label class="f">התהליך שאעבוד עליו בקורס<input data-g="proc" placeholder="למשל: איסוף מסמכים מלקוחות לדוח השנתי"></label>
+    <div class="grid2">
+      <label class="f">התוצר הראשון שאבנה<input data-g="prod" placeholder="למשל: מכתב דרישת מסמכים ללקוח"></label>
+      <label class="f">מי יקבל אותו<input data-g="who" placeholder="למשל: לקוח חדש של המשרד"></label>
+    </div>
+    <p class="note">מה שאתם כותבים נשאר רק בדפדפן שלכם.</p>
+  </div>
+  <details><summary>צריכים רעיון? דוגמאות לפי תחום</summary>
+    <div class="rows" style="padding-bottom:14px">
+      <div class="row"><b>ראיית חשבון</b><span>התהליך: איסוף מסמכים מלקוחות לדוח השנתי. התוצר הראשון: מכתב דרישת מסמכים ללקוח.</span></div>
+      <div class="row"><b>עריכת דין</b><span>התהליך: קליטת לקוח חדש. התוצר הראשון: דף "מה להכין לפגישה הראשונה".</span></div>
+      <div class="row"><b>עיצוב פנים</b><span>התהליך: ליווי פרויקט מול לקוח. התוצר הראשון: דף פרויקט ללקוח.</span></div>
+      <div class="row"><b>עיצוב גרפי</b><span>התהליך: מבריף להצעת מחיר. התוצר הראשון: הצעת מחיר למיתוג.</span></div>
+      <div class="row"><b>יומיום</b><span>התהליך: תקציב הבית. התוצר הראשון: טבלת הוצאות חודשית.</span></div>
+    </div>
+  </details>
+</section>
+
+<!-- 3 -->
+<section id="app">
+  <span class="step">מתמצאים</span>
+  <h2>חמישה מקומות <span class="g">באפליקציה</span></h2>
+  <p class="sub">מצאו כל אחד מהם אצלכם, וסמנו.</p>
+  <div class="card">
+    <ul class="chk">
+      <li><label><input type="checkbox" data-k="a1"><span>הלשונית <span class="ltr">Code</span><small><span class="ltr">Chat</span> לחשיבה, תכנון ומסמכים. <span class="ltr">Code</span> לבנייה אמיתית.</small></span></label></li>
+      <li><label><input type="checkbox" data-k="a2"><span>בחירת התיקייה שבה עובדים<small>כאן בוחרים את "קורס-קלוד".</small></span></label></li>
+      <li><label><input type="checkbox" data-k="a3"><span>תיבת ההודעה, ומתחתיה המודל ומצב ההרשאה</span></label></li>
+      <li><label><input type="checkbox" data-k="a4"><span>חלונית התצוגה<small>שם רואים את מה שנבנה.</small></span></label></li>
+      <li><label><input type="checkbox" data-k="a5"><span>רשימת השיחות הקודמות</span></label></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="p1">
+  <span class="step pr">תרגול 1</span>
+  <h2>מחברים תיקייה, ובודקים <span class="g">שהוא רואה אותה</span></h2>
+  <p class="sub">פותחים שיחה חדשה בלשונית <span class="ltr">Code</span>, בוחרים את התיקייה "קורס-קלוד", ושולחים את שני הפרומפטים אחד אחרי השני.</p>
+  <div class="prompt"><span class="lbl">פרומפט 1</span><span class="body">תסתכל על התיקייה הזאת ותגיד לי מה אתה רואה בה.</span><button class="copy" type="button">העתקה</button></div>
+  <div class="prompt"><span class="lbl">פרומפט 2</span><span class="body">תיצור כאן קובץ בשם "מי-אני" ותכתוב בו, בשלוש שורות, מה אני עושה. תשאל אותי קודם מה שחסר לך.</span><button class="copy" type="button">העתקה</button></div>
+  <div class="card">
+    <h3>מה אמור לקרות</h3>
+    <ul class="chk">
+      <li><label><input type="checkbox" data-k="p1a"><span>הוא תיאר את התיקייה נכון<small>גם אם היא ריקה.</small></span></label></li>
+      <li><label><input type="checkbox" data-k="p1b"><span>הוא שאל אותי שאלה או שתיים</span></label></li>
+      <li><label><input type="checkbox" data-k="p1c"><span>הוא ביקש אישור לפני שיצר את הקובץ</span></label></li>
+      <li><label><input type="checkbox" data-k="p1d"><span>פתחתי את התיקייה במחשב, והקובץ שם</span></label></li>
+    </ul>
+  </div>
+  <details><summary>הוא מתאר תיקייה אחרת, או לא רואה כלום</summary><p>בדקו איזו תיקייה מופיעה ליד תיבת ההודעה. אם זו לא "קורס-קלוד", פתחו שיחה חדשה ובחרו אותה לפני ששולחים את הפרומפט.</p></details>
+  <details><summary>הוא שאל אותי אם מותר לו, ואני לא בטוח/ה מה לענות</summary><p>קוראים מה הוא מבקש לעשות. אם זה מה שביקשתם (ליצור את הקובץ בתיקייה), מאשרים. אם לא ברור, שואלים אותו: "תסביר לי מה אתה עומד לעשות".</p></details>
+  <details><summary>נתקעתי במקום אחר</summary><p>במפגש: כותבים בצ'אט של הזום איפה עצרתם. אחרי המפגש: שואלים בקבוצת הוואטסאפ, עם צילום מסך.</p></details>
+</section>
+
+<!-- 5 -->
+<section id="method">
+  <span class="step">השיטה</span>
+  <h2>ארבעה צעדים, <span class="g">בכל דבר שתבנו</span></h2>
+  <p class="sub">מתכננים ← בונים ← בודקים ← מתקנים. אותם צעדים ואותם משפטים, מהתוצר הראשון ועד סוף הקורס.</p>
+  <div class="four">
+    <div class="card"><h3><span class="num">1</span>מתכננים</h3><p>עוברים למצב <span class="ltr">Plan</span>, ומבקשים שישאל לפני שהוא בונה.</p>
+      <div class="say prompt"><span class="body">לפני שאתה בונה, תשאל אותי כל מה שאתה צריך, ואז תציג לי תכנית.</span><button class="copy" type="button">העתקה</button></div></div>
+    <div class="card"><h3><span class="num">2</span>בונים</h3><p>קוראים את התכנית, מתקנים אותה, ורק אז מאשרים.</p>
+      <div class="say prompt"><span class="body">התכנית מאושרת, תבנה.</span><button class="copy" type="button">העתקה</button></div></div>
+    <div class="card"><h3><span class="num">3</span>בודקים</h3><p>קודם הוא בודק את עצמו, ואחר כך אתם בודקים בעיניים.</p>
+      <div class="say prompt"><span class="body">תבדוק את מה שבנית מול התכנית, ותגיד לי מה חסר.</span><button class="copy" type="button">העתקה</button></div></div>
+    <div class="card"><h3><span class="num">4</span>מתקנים</h3><p>תיקון אחד בכל הודעה. מחליפים את X במה שרוצים לתקן.</p>
+      <div class="say prompt"><span class="body">תתקן רק את X. אל תיגע בשאר.</span><button class="copy" type="button">העתקה</button></div></div>
+  </div>
+  <div class="card tint"><p><b>למה קודם תכנית?</b> אי-הבנה מתגלה בתכנית, ולא אחרי שהכול כבר נבנה בכיוון הלא נכון. כמו קבלן שמראה שרטוט לפני שהוא שובר קיר.</p></div>
+</section>
+
+<!-- 6 -->
+<section id="p2">
+  <span class="step pr">תרגול 2 · במצב תכנון</span>
+  <h2>התוצר הראשון של <span class="g">התהליך שלכם</span></h2>
+  <p class="sub">מחליפים את מצב ההרשאה ל-<span class="ltr">Plan</span> (מתחת לתיבת ההודעה), ושולחים את הפרומפט. הוא מתמלא ממה שכתבתם ב"להכיר אותי".</p>
+  <div class="prompt" id="gPrompt"><span class="lbl">הפרומפט שלכם</span><span class="body"></span><button class="copy" type="button">העתקה</button></div>
+  <div class="card">
+    <h3>עוברים את ארבעת הצעדים</h3>
+    <ul class="chk">
+      <li><label><input type="checkbox" data-k="p2a"><span>עברתי למצב <span class="ltr">Plan</span> לפני ששלחתי</span></label></li>
+      <li><label><input type="checkbox" data-k="p2b"><span>הוא שאל אותי שאלות, ועניתי</span></label></li>
+      <li><label><input type="checkbox" data-k="p2c"><span>הוא הציג תכנית, וקראתי אותה עד הסוף</span></label></li>
+      <li><label><input type="checkbox" data-k="p2d"><span>תיקנתי בה לפחות דבר אחד<small>חסר משהו? יש משהו מיותר? עכשיו הזמן לומר.</small></span></label></li>
+      <li><label><input type="checkbox" data-k="p2e"><span>אישרתי: "התכנית מאושרת, תבנה"</span></label></li>
+      <li><label><input type="checkbox" data-k="p2f"><span>ביקשתי ממנו לבדוק מול התכנית, ואז בדקתי בעצמי</span></label></li>
+      <li><label><input type="checkbox" data-k="p2g"><span>התוצר נמצא בתיקייה שלי</span></label></li>
+    </ul>
+  </div>
+  <div class="card navy"><h3>עובדים על לקוח מומצא</h3><p>בתרגולים לא משתמשים בתיק אמיתי או בפרטים של לקוח אמיתי. ממציאים שם, סכומים ופרטים.</p></div>
+</section>
+
+<!-- 7 -->
+<section id="p3">
+  <span class="step pr">תרגול 3</span>
+  <h2>שני תיקונים, <span class="g">וחזרה אחת אחורה</span></h2>
+  <p class="sub">זה הצעד הרביעי בשיטה. מעט בכל פעם, ותמיד אפשר לחזור.</p>
+  <div class="prompt"><span class="lbl">תיקון</span><span class="body">תתקן רק את הכותרת. אל תיגע בשאר.</span><button class="copy" type="button">העתקה</button></div>
+  <div class="prompt"><span class="lbl">חזרה אחורה</span><span class="body">תבטל את השינוי האחרון ותחזיר את הגרסה הקודמת.</span><button class="copy" type="button">העתקה</button></div>
+  <div class="card">
+    <h3>מה אמור לקרות</h3>
+    <ul class="chk">
+      <li><label><input type="checkbox" data-k="p3a"><span>רק החלק שביקשתי השתנה</span></label></li>
+      <li><label><input type="checkbox" data-k="p3b"><span>עשיתי תיקון שני, בהודעה נפרדת</span></label></li>
+      <li><label><input type="checkbox" data-k="p3c"><span>אחרי הביטול, התוצר חזר למצב הקודם</span></label></li>
+    </ul>
+  </div>
+  <div class="card tint"><p><b>מה לא חוזר אחורה:</b> פעולות מחוץ למחשב, כמו מייל שנשלח או שינוי במערכת חיצונית. לכן לפני פעולות כאלה הוא תמיד שואל.</p></div>
+</section>
+
+<!-- 8 -->
+<section id="words">
+  <span class="step">לחזור אליו</span>
+  <h2>המילון <span class="g">של מפגש 1</span></h2>
+  <p class="sub">כל מושג ששמעתם היום, בשורה אחת.</p>
+  <div class="rows">
+    <div class="row"><b>תיקיית העבודה</b><span>תיקייה רגילה במחשב שלכם. הוא רואה רק אותה ואת מה שבתוכה. מחוץ לה, רק אם תאשרו.</span></div>
+    <div class="row"><b>הרשאות</b><span>הוא שואל לפני שהוא נוגע. <span class="ltr">Manual</span>: שואל על כל דבר. <span class="ltr">Accept edits</span>: עורך קבצים בלי לשאול. <span class="ltr">Plan</span>: רק מתכנן, לא נוגע בכלום.</span></div>
+    <div class="row"><b>מצב תכנון</b><span><span class="ltr">Plan</span>. הוא בודק מה יש, מציג תכנית, ובונה רק אחרי שאישרתם.</span></div>
+    <div class="row"><b>עץ הידע</b><span>ההנחיות, ההוראות והמידע עליכם נשמרים בתיקייה, והוא קורא אותם בתחילת כל שיחה. בצ'אט צריך להזכיר לו כל פעם מחדש.</span></div>
+    <div class="row"><b><span class="ltr">CLAUDE.md</span></b><span>קובץ ההוראות הקבועות. לא כותבים אותו לבד: אומרים "תזכור ש..." או "תוסיף להוראות הקבועות ש...", והוא מעדכן.</span></div>
+    <div class="row"><b>נקודת שמירה</b><span>לפני כל שינוי הוא שומר את המצב הקודם. משהו השתבש? <span class="ltr">Esc Esc</span>, או "תבטל את השינוי האחרון".</span></div>
+    <div class="row"><b><span class="ltr">Git</span></b><span>מכונת זמן לתיקייה: כל שינוי נשמר ואפשר לחזור אליו. הוא מפעיל אותה בשבילכם.</span></div>
+    <div class="row"><b>סשן</b><span>שיחה אחת. היא נשמרת, ואפשר להמשיך אותה מחר. שיחה חדשה לא זוכרת שיחות קודמות, אבל ההוראות הקבועות והזיכרון כן עוברים.</span></div>
+    <div class="row"><b>חלון הקונטקסט</b><span>השולחן שעליו הוא עובד. הוא מתמלא במה שנאמר ובקבצים שנקראו, ואז פרטים מתחילת השיחה עלולים ללכת לאיבוד.</span></div>
+    <div class="row"><b>המודלים</b><span>מהמהיר והקל (<span class="ltr">Haiku</span>) ועד החשיבה העמוקה (<span class="ltr">Opus</span>, <span class="ltr">Fable</span>). מחליפים בתפריט שמתחת לתיבת ההודעה.</span></div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section id="rules">
+  <span class="step">הרגלים טובים</span>
+  <h2>ארבעה כללים <span class="g">לעבודה שוטפת</span></h2>
+  <div class="four">
+    <div class="card"><h3>נושא חדש, שיחה חדשה</h3><p>לא מערבבים הכול בשיחה אחת. למשל: שיחה אחת לכל לקוח.</p></div>
+    <div class="card"><h3>מה שחשוב תמיד, נכנס להוראות הקבועות</h3><p>אומרים לו "תוסיף להוראות הקבועות ש...", וזה נשמר לכל השיחות הבאות.</p></div>
+    <div class="card"><h3>לא מדביקים סיסמאות</h3><p>ועם מידע של לקוחות עובדים בזהירות. בתרגולים, רק לקוח מומצא.</p></div>
+    <div class="card"><h3>בודקים כמה נשאר</h3><p>הפקודה <span class="ltr">/usage</span> מראה את השיחה הנוכחית, את מגבלת 5 השעות ואת המגבלה השבועית.</p></div>
+  </div>
+  <div class="card">
+    <h3>נגמר המקום באמצע? מבקשים חפיפה</h3>
+    <div class="say prompt"><span class="body">תסכם איפה אנחנו עומדים, ותשמור את הסיכום בקובץ בתיקייה.</span><button class="copy" type="button">העתקה</button></div>
+    <p class="note">ואז, בשיחה חדשה:</p>
+    <div class="say prompt"><span class="body">תקרא את הסיכום ותמשיך משם.</span><button class="copy" type="button">העתקה</button></div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section id="check">
+  <span class="step">לפני שנפרדים</span>
+  <h2>איך יודעים <span class="g">שעשיתם נכון?</span></h2>
+  <p class="sub">שלוש בדיקות. אם שלושתן מסומנות, אתם מוכנים למפגש 2.</p>
+  <div class="card">
+    <ul class="chk">
+      <li><label><input type="checkbox" data-k="c1"><span><span class="ltr">Claude</span> מתאר נכון מה יש בתיקייה שלי</span></label></li>
+      <li><label><input type="checkbox" data-k="c2"><span>כשאני שואל/ת "מה אתה יודע עליי?" הוא עונה נכון</span></label></li>
+      <li><label><input type="checkbox" data-k="c3"><span>יש לי תוצר אחד שנבנה מתכנית שאישרתי</span></label></li>
+    </ul>
+  </div>
+  <div class="prompt"><span class="lbl">לבדיקה השנייה</span><span class="body">מה אתה יודע עליי ועל העבודה שלי?</span><button class="copy" type="button">העתקה</button></div>
+</section>
+
+<!-- 11 -->
+<section id="home">
+  <span class="step pr">עד המפגש הבא · 15.12</span>
+  <h2>שיעורי <span class="g">הבית</span></h2>
+  <p class="sub">שתי משימות, על אותו תהליך. במפגש 2 נבנה מהתוצרים האלה את הדשבורד שלכם.</p>
+  <div class="card">
+    <h3>1 · עוד שני תוצרים של אותו תהליך</h3>
+    <p>כל אחד מהם בארבעת הצעדים: מתכננים, בונים, בודקים, מתקנים.</p>
+    <ul class="chk" style="margin-top:8px">
+      <li><label><input type="checkbox" data-k="h1"><span>תוצר שני<small>נבנה מתכנית שאישרתי, ונמצא בתיקייה.</small></span></label></li>
+      <li><label><input type="checkbox" data-k="h2"><span>תוצר שלישי<small>נבנה מתכנית שאישרתי, ונמצא בתיקייה.</small></span></label></li>
+    </ul>
+    <label class="f">אילו תוצרים בניתי<input data-g="hw1" placeholder="למשל: מכתב תזכורת, ורשימת מסמכים לפי סוג לקוח"></label>
+  </div>
+  <div class="card">
+    <h3>2 · מה הדשבורד שלי צריך להראות</h3>
+    <p>רשימה קצרה: מה הייתם רוצים לראות במבט אחד על התהליך שלכם?</p>
+    <label class="f">הרשימה שלי<textarea data-g="hw2" placeholder="למשל:&#10;מי שלח את כל המסמכים ומי לא&#10;מה חסר לכל לקוח&#10;כמה ימים עברו מהבקשה"></textarea></label>
+    <ul class="chk" style="margin-top:8px">
+      <li><label><input type="checkbox" data-k="h3"><span>כתבתי את הרשימה</span></label></li>
+      <li><label><input type="checkbox" data-k="h4"><span>שיתפתי את התוצרים ואת הרשימה בקבוצת הוואטסאפ</span></label></li>
+    </ul>
+  </div>
+  <div class="card locked"><h3>מפגש 2 · 15.12</h3><p>בונים את הדשבורד של התהליך שלכם. הפרק הזה ייפתח כאן אחרי המפגש.</p></div>
+</section>
+
+<footer>קורס <span class="ltr">Claude Code</span> למתחילים · מור נסים · <span class="ltr">Flow</span></footer>
+</div>
+
+<script>
+(function(){
+  var KEY='cc-course-workbook-1', st={};
+  try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+
+  /* copy buttons */
+  document.querySelectorAll('.prompt').forEach(function(box){
+    var btn=box.querySelector('.copy');
+    btn.addEventListener('click',async function(){
+      var text=box.querySelector('.body').innerText.trim();
+      try{await navigator.clipboard.writeText(text)}
+      catch(e){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(_){}ta.remove()}
+      btn.textContent='הועתק ✓';btn.classList.add('ok');
+      setTimeout(function(){btn.textContent='העתקה';btn.classList.remove('ok')},1800);
+    });
+  });
+
+  /* checkboxes + progress */
+  var boxes=[].slice.call(document.querySelectorAll('input[data-k]'));
+  function prog(){var d=boxes.filter(function(b){return b.checked}).length;
+    document.getElementById('progTxt').textContent=d+' מתוך '+boxes.length+' סומנו';
+    document.getElementById('progBar').style.width=(boxes.length?d/boxes.length*100:0)+'%'}
+  boxes.forEach(function(b){if(st['k_'+b.dataset.k])b.checked=true;
+    b.addEventListener('change',function(){st['k_'+b.dataset.k]=b.checked;save();prog()})});
+  prog();
+
+  /* fields + generated prompt */
+  var fields=[].slice.call(document.querySelectorAll('[data-g]'));
+  var out=document.querySelector('#gPrompt .body');
+  function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+  function v(k,ph){var x=(st['g_'+k]||'').trim();return x?esc(x):'<em>['+ph+']</em>'}
+  function render(){
+    out.innerHTML='אני '+v('what','מה אתם עושים')+'. אני רוצה לבנות '+v('prod','התוצר')+', בשביל '+v('who','מי יקבל אותו')+'.\nלפני שאתה בונה, תשאל אותי כל מה שאתה צריך כדי להבין, ואז תציג לי תכנית.';
+  }
+  fields.forEach(function(f){if(st['g_'+f.dataset.g]!=null)f.value=st['g_'+f.dataset.g];
+    f.addEventListener('input',function(){st['g_'+f.dataset.g]=f.value;save();render()})});
+  render();
+})();
+</script>
+</body>
+</html>
