@@ -10,6 +10,7 @@ Flow מציע מדריכים חינמיים ומעשיים בעברית על AI 
 - [איך בניתי לעצמי CRM עם Claude Code](https://flow-az.com/crm-guide): Building your own CRM with Claude Code instead of paying for a platform
 - [ככה המיילים שלכם יגיעו באמת ליעד](https://flow-az.com/guides/email-deliverability/): Email deliverability in plain Hebrew — domain authentication, SPF, DKIM, DMARC, avoiding spam folders
 - [הסוד לקורות חיים](https://flow-az.com/guides/resume-ai/): Five prompts that build an honest, job-matched resume with AI (Claude / ChatGPT / Gemini)
+- [10 פרומפטים לתמונות של העסק](https://flow-az.com/guides/nano-banana-3-prompts/): Ten ready Nano Banana 3 prompts for business images — product shots, background swaps, transparent logos, posters, brand colors, resizing
 - [5 הפרומפטים לסקילים](https://flow-az.com/guides/claude-skills/): Five ready prompts for building Claude Skills — quotes, writing style, meeting summaries, customer replies, meeting briefs
 - [סדר בתיבה](https://flow-az.com/guides/inbox-order/): Organizing your email inbox once and for all with labels and automatic rules
 - [המדריך השלם לעבודה עם Gemini](https://flow-az.com/guides/gemini/): Working with Google Gemini — prompting principles, advanced techniques, common uses
