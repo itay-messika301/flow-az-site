@@ -45,6 +45,12 @@ h1 span{background:linear-gradient(transparent 58%,var(--mark) 58%)}
 .sess div small{display:block;font-weight:400;font-size:13px}
 .sess .on{background:var(--navy);border-color:var(--navy);color:#fff}
 
+.sess button{font-family:inherit;cursor:pointer;border-radius:16px;padding:10px 8px;text-align:center;font-weight:700;font-size:15px;background:#fff;border:2px solid var(--line);color:var(--navy);line-height:1.3}
+.sess button small{display:block;font-weight:400;font-size:13px}
+.sess button:hover{border-color:var(--blue)}
+.sess button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.toc[hidden],.sx[hidden]{display:none}
+@media(max-width:640px){.sess button{font-size:13px;padding:8px 4px}.sess button small{font-size:11px}}
 /* sticky toc + progress */
 .bar{position:sticky;top:0;z-index:20;background:rgba(246,250,254,.96);backdrop-filter:blur(8px);margin:14px -16px 0;padding:10px 16px 8px;border-bottom:2px solid var(--line)}
 .prog{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--blue);margin-bottom:8px}
@@ -142,19 +148,23 @@ footer{margin-top:60px;text-align:center;color:var(--muted);font-size:15px}
 </div>
 
 <div class="sess" aria-label="מפגשי הקורס">
-  <div class="on">מפגש 1<small>8.12 · כל הבסיס</small></div>
-  <div>מפגש 2<small>15.12 · ייפתח בהמשך</small></div>
+  <button type="button" data-s="1">מפגש 1<small>8.12 · כל הבסיס</small></button>
+  <button type="button" data-s="2" id="s2btn">מפגש 2<small>15.12 · סקיל, גישה ודשבורד</small></button>
   <div>מפגש 3<small>22.12 · ייפתח בהמשך</small></div>
   <div>מפגש 4<small>29.12 · ייפתח בהמשך</small></div>
 </div>
 
 <div class="bar">
   <div class="prog"><span id="progTxt">0 מתוך 0</span><i><b id="progBar"></b></i></div>
-  <nav class="toc" aria-label="תוכן העניינים">
+  <nav class="toc" data-s="1" aria-label="תוכן העניינים, מפגש 1">
     <a href="#ready">מוכנים?</a><a href="#mine">שיכיר אותי</a><a href="#app">האפליקציה</a><a href="#p1">תרגול 1</a><a href="#method">השיטה</a><a href="#p2">תרגול 2</a><a href="#p3">תרגול 3</a><a href="#words">מילון</a><a href="#rules">כללי עבודה</a><a href="#check">עשיתי נכון?</a><a href="#home">שיעורי בית</a>
+  </nav>
+  <nav class="toc" data-s="2" aria-label="תוכן העניינים, מפגש 2" hidden>
+    <a href="#b-ready">מה מביאים</a><a href="#b-why">למה סקיל</a><a href="#b-p1">תרגול 1</a><a href="#b-access">גישה</a><a href="#b-safe">לפני שמחברים</a><a href="#b-p2">תרגול 2</a><a href="#b-p3">תרגול 3</a><a href="#b-words">מילון</a><a href="#b-mistakes">טעויות נפוצות</a><a href="#b-check">עשיתי נכון?</a><a href="#b-home">שיעורי בית</a>
   </nav>
 </div>
 
+<div class="sx" id="s1">
 <!-- 1 -->
 <section id="ready">
   <span class="step">לפני המפגש</span>
@@ -375,8 +385,297 @@ footer{margin-top:60px;text-align:center;color:var(--muted);font-size:15px}
       <li><label><input type="checkbox" data-k="h4"><span>שלחתי בקבוצת הוואטסאפ את מה שבניתי ואת הרשימה<small>ומקבלים ממור פידבק.</small></span></label></li>
     </ul>
   </div>
-  <div class="card locked"><h3>מפגש 2 · 15.12</h3><p>בונים את הדשבורד שלכם, לפי הרשימה שהכנתם. הפרק הזה ייפתח כאן אחרי המפגש.</p></div>
 </section>
+</div>
+
+<div class="sx" id="s2" hidden>
+
+<section id="b-ready">
+  <span class="step">לפני המפגש</span>
+  <h2>מה מביאים <span class="g">למפגש 2</span></h2>
+  <p class="sub">שלושה דברים שנשתמש בהם היום. מה שכתבתם בשיעורי הבית כבר מופיע כאן.</p>
+  <div class="card">
+    <label class="f">מה בניתי בבית<input data-g="hw1" placeholder="למשל: תבנית לסיכום פגישה שנשלח ללקוח"></label>
+    <label class="f">מה אני רוצה לראות בדשבורד<textarea data-g="hw2" placeholder="למשל:&#10;כמה פניות נכנסו השבוע&#10;הוצאות מול תקציב החודש&#10;לקוחות שמחכים לתשובה ממני"></textarea></label>
+    <label class="f">עם אילו מערכות אני עובד/ת<textarea data-g="sys" style="min-height:80px" placeholder="למשל: ג'ימייל, יומן גוגל, אקסל, מאנדיי, חשבונית ירוקה"></textarea></label>
+    <p class="note">מה שאתם כותבים נשאר רק בדפדפן שלכם, והפרומפטים בהמשך מתמלאים ממנו לבד.</p>
+    <ul class="chk" style="margin-top:8px">
+      <li><label><input type="checkbox" data-k="b_r1"><span>התיקייה "קורס-קלוד" פתוחה בלשונית <span class="ltr">Code</span><small>עם מה שבניתם במפגש 1 ובבית.</small></span></label></li>
+    </ul>
+  </div>
+</section>
+
+<section id="b-why">
+  <span class="step">חלק 1 · סקיל</span>
+  <h2>איפה שומרים <span class="g">את ה"איך"?</span></h2>
+  <p class="sub">התוצאה שקיבלתם בבית יצאה טובה בגלל התיקונים שנתתם בדרך. התיקייה זוכרת מה יצא. היא לא זוכרת איך הגעתם לשם.</p>
+  <div class="rows">
+    <div class="row"><b>התיקייה</b><span><b>מה יש.</b> הקבצים, החומרים והתוצרים שלכם.</span></div>
+    <div class="row"><b>ההוראות הקבועות</b><span><b>מי אתם.</b> נכון לכל משימה, ונטען בכל שיחה. לכן שומרים אותו קצר.</span></div>
+    <div class="row"><b>סקיל</b><span><b>איך עושים דבר אחד מסוים,</b> מההתחלה עד הסוף. נטען רק כשצריך אותו.</span></div>
+  </div>
+  <div class="card">
+    <h3>"אבל זה שמור בתיקייה". אז למה צריך סקיל?</h3>
+    <div class="rows">
+      <div class="row"><b>קובץ בתיקייה</b><span>דוגמה אחת גמורה. <span class="ltr">Claude</span> צריך לנחש מה בה כלל ומה מקרי, ואתם צריכים לזכור להפנות אותו אליה בכל פעם.</span></div>
+      <div class="row"><b>סקיל</b><span>הכללים עצמם, כולל התיקונים שלכם ומתי להשתמש בהם. הוא שולף אותו לבד, בלי שתזכירו.</span></div>
+    </div>
+  </div>
+  <div class="card tint"><p><b>סקיל הוא מתכון ש-<span class="ltr">Claude</span> שולף רק כשצריך.</b> פיזית זו תיקייה עם קובץ הוראות אחד. בהתחלה הוא רואה רק את התיאור, ואת המתכון המלא הוא טוען כשהמשימה מתאימה. מפעילים בבקשה רגילה, או מקלידים <span class="ltr">/</span> ואת שם הסקיל.</p></div>
+  <div class="card">
+    <h3>איך יודעים שצריך סקיל? ארבעה סימנים</h3>
+    <p class="note" style="margin-top:0">חשבו על תהליך אחד אצלכם, וסמנו מה נכון לגביו. סימן אחד מספיק.</p>
+    <ul class="chk">
+      <li><label><input type="checkbox" data-k="b_w1"><span>הסברתי את זה כבר פעמיים<small>אותו הסבר, בשיחות שונות.</small></span></label></li>
+      <li><label><input type="checkbox" data-k="b_w2"><span>אני מתקן/ת את אותן טעויות<small>"לא, אנחנו לא כותבים ככה".</small></span></label></li>
+      <li><label><input type="checkbox" data-k="b_w3"><span>יש לי "איך שאנחנו עושים את זה"<small>מבנה, טון, מחירון, נוהל.</small></span></label></li>
+      <li><label><input type="checkbox" data-k="b_w4"><span>זה חוזר כל שבוע<small>משהו שעושים פעם אחת הוא לא סקיל.</small></span></label></li>
+    </ul>
+  </div>
+</section>
+
+<section id="b-p1">
+  <span class="step pr">תרגול 1</span>
+  <h2>הסקיל <span class="g">הראשון שלכם</span></h2>
+  <p class="sub">פותחים את התיקייה עם מה שבניתם בבית, ושולחים את הפרומפט. לא בניתם בבית? בוחרים משהו שחוזר כל שבוע: הצעת מחיר, סיכום פגישה, מייל ללקוח.</p>
+  <div class="prompt"><span class="lbl">הפרומפט שלכם</span><span class="body" data-gen="skill"></span><button class="copy" type="button">העתקה</button></div>
+  <div class="card">
+    <h3>מה אמור לקרות</h3>
+    <ul class="chk">
+      <li><label><input type="checkbox" data-k="b_p1a"><span>הוא שאל אותי שאלות, ועניתי<small>קצר. הניסיון שלכם הוא העיקר.</small></span></label></li>
+      <li><label><input type="checkbox" data-k="b_p1b"><span>הוא יצר סקיל, עם תיאור של מתי להשתמש בו</span></label></li>
+      <li><label><input type="checkbox" data-k="b_p1c"><span>פתחתי שיחה חדשה, וביקשתי את אותו דבר במשפט אחד</span></label></li>
+      <li><label><input type="checkbox" data-k="b_p1d"><span>התוצאה יצאה בדרך שלי, בלי שהסברתי שוב</span></label></li>
+    </ul>
+  </div>
+  <div class="card navy"><h3>לא יצא טוב? מתקנים את הסקיל, ולא את התשובה</h3><p>תיקון בשיחה נעלם בשיחה הבאה. תיקון בסקיל נשאר.</p>
+    <div class="say prompt" style="color:var(--navy)"><span class="body">תעדכן את הסקיל כך שבפעם הבאה X.</span><button class="copy" type="button">העתקה</button></div></div>
+  <details><summary>לא יודעים על מה לבנות סקיל?</summary>
+    <p>שואלים את <span class="ltr">Claude</span>, כמו בשיעורי הבית של מפגש 1.</p>
+    <div class="say prompt" style="margin-bottom:14px"><span class="body">בהתבסס על מה שאתה יודע עליי ועל השיחות שלנו, אילו תהליכים חוזרים אצלי ששווה להפוך לסקיל?</span><button class="copy" type="button">העתקה</button></div>
+  </details>
+  <details><summary>שלוש דרכים לבנות סקיל</summary>
+    <div class="rows" style="padding-bottom:14px">
+      <div class="row"><b>פרומפט + דוגמאות</b><span>מצרפים דוגמאות לתוצאה טובה, ומבקשים שינתח את המבנה והטון ויבנה מהן סקיל. מתאים לפוסטים, הצעות מחיר ותשובות.</span></div>
+      <div class="row"><b>משיחה שאהבתם</b><span>"תהפוך את מה שעשינו בשיחה הזו לסקיל, כדי שבפעם הבאה תעשה את זה בדיוק ככה." מתאים כשכבר עבדתם ותיקנתם.</span></div>
+      <div class="row"><b>מקליטים את עצמכם</b><span>עושים את התהליך פעם אחת, ומסבירים בקול למה ככה ומה אסור לשכוח. מתאים לתהליכים עם הרבה צעדים.</span></div>
+    </div>
+    <p>ולכל אחת מהדרכים מוסיפים: "לפני שאתה כותב את הסקיל, תשאל אותי את כל השאלות שאתה צריך."</p>
+  </details>
+  <details><summary>ארבעה דברים שקורים כמעט לכולם, והתיקון</summary>
+    <div class="rows" style="padding-bottom:14px">
+      <div class="row"><b>רחב מדי</b><span>"תטפל לי בכל הלקוחות", והוא לא יודע מאיפה להתחיל. סקיל אחד הוא משימה אחת.</span></div>
+      <div class="row"><b>בלי ה"למה"</b><span>הוא רואה מה עשיתם, אבל לא למה. מסבירים כמו לעובד חדש.</span></div>
+      <div class="row"><b>המובן מאליו</b><span>מה שברור לכם אחרי שנים במקצוע, לא ברור לו. אומרים גם את הדברים "המובנים".</span></div>
+      <div class="row"><b>נבדק פעם אחת</b><span>עובד על הדוגמה, ונשבר על הבאה. מריצים על מקרה חדש, ומשפרים.</span></div>
+    </div>
+  </details>
+</section>
+
+<section id="b-access">
+  <span class="step">חלק 2 · גישה</span>
+  <h2>ארבע רמות <span class="g">של גישה</span></h2>
+  <p class="sub">הסקיל יודע איך עושים. בלי גישה הוא תלוי רק במה שאתם מביאים לו. הכלל: בוחרים את הרמה הנמוכה ביותר שמספיקה למה שרוצים לראות.</p>
+  <div class="rows">
+    <div class="row"><b>תיקייה</b><span>הוא רואה את מה שנמצא בתיקייה שחיברתם. את זה כבר יש לכם ממפגש 1.</span></div>
+    <div class="row"><b>קובץ שייצאתם</b><span>מייצאים מהמערכת קובץ, ומניחים אותו בתיקייה. בלי שום חיבור.</span></div>
+    <div class="row"><b>חיבור מוכן</b><span><span class="ltr">Connector</span>. מתחברים פעם אחת עם החשבון שלכם, ו-<span class="ltr">Claude</span> ניגש ישירות.</span></div>
+    <div class="row"><b>מפתח <span class="ltr">API</span></b><span>למערכת שאין לה חיבור מוכן. יותר גמיש, ודורש יותר זהירות.</span></div>
+  </div>
+  <div class="card">
+    <h3>מה כדאי לי לחבר קודם?</h3>
+    <p>שואלים את <span class="ltr">Claude</span>, והוא ממליץ לפי המידע שאתם מצרפים לו בעצמכם.</p>
+    <div class="say prompt"><span class="body">תעבור על מה שעשינו עד עכשיו ועל הקבצים בתיקייה, ותגיד לי: איזה מידע אני מצרפת לך בעצמי, ומאילו מערכות הוא מגיע? תמליץ לי אילו מערכות כדאי לחבר קודם, ולמה.</span><button class="copy" type="button">העתקה</button></div>
+  </div>
+  <div class="card">
+    <h3>חיבור מוכן, בארבעה צעדים</h3>
+    <ul class="chk">
+      <li><label><input type="checkbox" data-k="b_c1"><span>לוחצים על <span class="ltr">+</span> ליד תיבת ההודעה, בלשונית <span class="ltr">Code</span></span></label></li>
+      <li><label><input type="checkbox" data-k="b_c2"><span>בוחרים <span class="ltr">Connectors</span>, ומחפשים את השירות<small>לא רואים <span class="ltr">Connectors</span>? מחפשים <span class="ltr">Plugins</span> בסרגל הצד.</small></span></label></li>
+      <li><label><input type="checkbox" data-k="b_c3"><span>נפתח חלון התחברות של השירות עצמו, ומאשרים שם<small>את הסיסמה מקלידים בחלון של השירות, ולא בשיחה עם <span class="ltr">Claude</span>.</small></span></label></li>
+      <li><label><input type="checkbox" data-k="b_c4"><span>חוזרים לשיחה, ושואלים שאלה של קריאה בלבד</span></label></li>
+    </ul>
+    <p class="note">את כל החיבורים מנהלים, וגם מנתקים, ב-<span class="ltr">Customize ← Connectors</span>.</p>
+  </div>
+  <div class="card">
+    <h3>גם לחיבור יש רמות</h3>
+    <p>חיבור הוא לא הכול או כלום. נכנסים ל-<span class="ltr">Customize ← Connectors</span>, בוחרים את החיבור, וקובעים לכל פעולה בנפרד: קריאה לחוד, כתיבה ומחיקה לחוד.</p>
+    <div class="rows">
+      <div class="row"><b><span class="ltr">Always allow</span></b><span>עושה בלי לשאול. מתאים לפעולות של קריאה: לחפש, לקרוא, לסכם.</span></div>
+      <div class="row"><b><span class="ltr">Always ask</span></b><span>שואל בכל פעם. מתאים לכתיבה: טיוטה, עדכון, שליחה. אתם קוראים ומאשרים.</span></div>
+      <div class="row"><b><span class="ltr">Blocked</span></b><span>הפעולה לא זמינה לו בכלל. מתאים למחיקה, ולכל מה שלא צריך.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="b-safe">
+  <span class="step">רגע לפני שמחברים</span>
+  <h2>חיבור הוא מפתח <span class="g">לחשבון אמיתי שלכם</span></h2>
+  <div class="four">
+    <div class="card"><h3>זה אתם</h3><p>מה ש-<span class="ltr">Claude</span> עושה דרך החיבור נראה כאילו אתם עשיתם. הוא רואה את מה שהחשבון שלכם רואה.</p></div>
+    <div class="card"><h3>מתחילים בקריאה</h3><p>קודם שאלות וסיכומים. פעולות, רק אחרי שסומכים.</p></div>
+    <div class="card"><h3>טיוטה לפני שליחה</h3><p>הוא מכין, אתם קוראים ושולחים.</p></div>
+    <div class="card"><h3>רק מה שצריך</h3><p>חיבור שלא בשימוש, מנתקים. ומידע של לקוחות נשאר באחריותכם.</p></div>
+  </div>
+  <div class="rows">
+    <div class="row"><b>קריאה</b><span>רואה, מסכם ומציג. לא משנה כלום. לדשבורד זה מספיק.</span></div>
+    <div class="row"><b>כתיבה</b><span>מכין טיוטה, מוסיף שורה, מעדכן רשומה.</span></div>
+    <div class="row"><b>פעולה</b><span>שולח, מוחק, משלם. מה שלא חוזר אחורה.</span></div>
+  </div>
+  <div class="card tint"><p><b>ומתי לא כדאי לחבר?</b> כשהחשבון לא שלכם להחליט עליו, כשיש בו מידע רגיש של לקוחות שאין סיבה שייצא, או כשצריך את הנתון פעם בחודש. שם קובץ מספיק.</p></div>
+  <details><summary>שאלת הבדיקה לפני כל חיבור</summary><p>"מה הדבר הגרוע ביותר שיכול לקרות אם משהו כאן ישתבש?" אם התשובה מפחידה, עוד לא מחברים.</p></details>
+  <details><summary>שלושה מקומות שבהם שולטים בגישה</summary>
+    <div class="rows" style="padding-bottom:14px">
+      <div class="row"><b>במערכת עצמה</b><span>בחלון ההתחברות או בהגדרות המפתח: לאילו נתונים, ורק לקריאה או גם לכתיבה. שם גם מבטלים.</span></div>
+      <div class="row"><b>ב-<span class="ltr">Claude</span></b><span><span class="ltr">Customize ← Connectors</span>: מחברים ומנתקים. ומצב ההרשאות מתחת לתיבת ההודעה: ב-<span class="ltr">Manual</span> הוא שואל לפני כל פעולה.</span></div>
+      <div class="row"><b>בתיקייה שלכם</b><span>כלל קבוע, למשל: "תוסיף כלל: תמיד לשאול אותי לפני שליחת מייל." כלל שנשמר חל בכל שיחה חדשה, גם כששכחתם להזכיר.</span></div>
+    </div>
+  </details>
+</section>
+
+<section id="b-p2">
+  <span class="step pr">תרגול 2 · השיטה</span>
+  <h2>מחברים כל מערכת, <span class="g">גם בלי ידע טכני</span></h2>
+  <p class="sub">בוחרים מערכת אחת מהרשימה שלכם. לא מציינים איך לחבר: מתארים מה צריך, ו-<span class="ltr">Claude</span> מזהה את הדרך ומדריך אתכם.</p>
+  <div class="card">
+    <div class="grid2">
+      <label class="f">המערכת שאני רוצה לחבר<input data-g="csys" placeholder="למשל: יומן גוגל"></label>
+      <label class="f">מה אני רוצה שיראה ממנה<input data-g="cinfo" placeholder="למשל: את הפגישות של השבוע"></label>
+    </div>
+  </div>
+  <div class="prompt"><span class="lbl">הפרומפט שלכם</span><span class="body" data-gen="connect"></span><button class="copy" type="button">העתקה</button></div>
+  <div class="card">
+    <h3>מה אמור לקרות</h3>
+    <ul class="chk">
+      <li><label><input type="checkbox" data-k="b_p2a"><span>הוא הסביר אילו דרכים יש, ולמה</span></label></li>
+      <li><label><input type="checkbox" data-k="b_p2b"><span>הוא עצר בכל שלב שדרש ממני פעולה</span></label></li>
+      <li><label><input type="checkbox" data-k="b_p2c"><span>את ההתחברות ואת אישור ההרשאות עשיתי בעצמי</span></label></li>
+      <li><label><input type="checkbox" data-k="b_p2d"><span>שאלתי שאלה אחת של קריאה, והשוויתי את התשובה למערכת עצמה</span></label></li>
+      <li><label><input type="checkbox" data-k="b_p2e"><span>אני יודע/ת איפה מנתקים את החיבור</span></label></li>
+    </ul>
+    <p class="note">לא סיימתם במפגש? השיטה איתכם, וממשיכים בבית.</p>
+  </div>
+  <div class="card tint"><p><b>למה זה עובד:</b> "תדריך אותי", ולא "תעשה בשבילי". והמשפט שלא מדלגים עליו: "תעצור בכל שלב שדורש ממני פעולה". התחברות ואישור הרשאות הם תמיד שלכם.</p></div>
+  <details><summary>חשבון של העבודה חסום לחיבורים</summary><p>זה קורה, וזו החלטה של הארגון. מתרגלים על חשבון פרטי, או עובדים עם קובץ שייצאתם.</p></details>
+  <details><summary>למערכת שלי אין חיבור מוכן: מפתח <span class="ltr">API</span></summary>
+    <p>לכל מערכת יש שתי דלתות: המסך, שנבנה לבני אדם, וה-<span class="ltr">API</span>, שנבנה לתוכנות. מפתח <span class="ltr">API</span> הוא שורה ארוכה של אותיות ומספרים, ומי שמחזיק בה נכנס למערכת בשמכם. שומרים אותו כמו כרטיס אשראי: לא בצ'אט עם <span class="ltr">Claude</span>, לא בוואטסאפ, לא במייל ולא בצילום מסך. דלף? מוחקים אותו בהגדרות המערכת ויוצרים חדש.</p>
+    <div class="say prompt" style="margin-bottom:14px"><span class="body">אני רוצה לחבר את [שם המערכת] דרך ה-API שלה, לקריאה בלבד.
+תכין בתיקייה קובץ מפתחות, ותגיד לי בדיוק איפה להדביק את המפתח. אני אדביק לבד.
+תוסיף כלל שאוסר עליך לקרוא את הקובץ הזה או להציג אותו בשיחה.</span><button class="copy" type="button">העתקה</button></div>
+    <p>לא לכל מערכת יש <span class="ltr">API</span>, ולפעמים הוא כלול רק בחלק מהחבילות. בודקים בהגדרות המערכת, או שואלים את התמיכה שלה.</p>
+  </details>
+</section>
+
+<section id="b-p3">
+  <span class="step pr">תרגול 3 · במצב תכנון</span>
+  <h2>הדשבורד <span class="g">שלכם</span></h2>
+  <p class="sub">מסך אחד שעונה על שלוש שאלות: מה קורה עכשיו, מה השתנה, ומה דורש טיפול. עוברים למצב <span class="ltr">Plan</span>, ושולחים את הפרומפט. הרשימה מתמלאת ממה שכתבתם למעלה.</p>
+  <details><summary>צריכים רעיון? דוגמאות לדשבורדים</summary>
+    <div class="rows" style="padding-bottom:14px">
+      <div class="row"><b>רווחיות העסק</b><span>הכנסות מול הוצאות, ומה נשאר החודש.</span></div>
+      <div class="row"><b>לקוחות ופניות</b><span>כמה לידים נכנסו, ומי עוד מחכה לתשובה.</span></div>
+      <div class="row"><b>מצב המכירות</b><span>הצעות פתוחות, מה נסגר, ומה תקוע.</span></div>
+      <div class="row"><b>ניהול משימות</b><span>מה פתוח, מה באיחור, ומה להיום.</span></div>
+      <div class="row"><b>ראיית חשבון</b><span>אילו לקוחות עוד לא שלחו מסמכים.</span></div>
+      <div class="row"><b>עיצוב פנים</b><span>סטטוס ותקציב לכל פרויקט.</span></div>
+      <div class="row"><b>יומיום</b><span>הוצאות הבית החודש, מול התקציב.</span></div>
+    </div>
+  </details>
+  <div class="card">
+    <label class="f">מאיפה הנתונים<input data-g="dsrc" placeholder="למשל: יומן גוגל שחיברתי, או הקובץ לקוחות.xlsx שבתיקייה"></label>
+    <p class="note">אין עדיין מקור? משאירים ריק. הוא יבנה עם נתוני דוגמה מסומנים, ובבית מחליפים אותם במידע אמיתי.</p>
+  </div>
+  <div class="prompt"><span class="lbl">הפרומפט שלכם</span><span class="body" data-gen="dash"></span><button class="copy" type="button">העתקה</button></div>
+  <div class="card">
+    <h3>מה אמור לקרות</h3>
+    <ul class="chk">
+      <li><label><input type="checkbox" data-k="b_p3a"><span>הוא שאל שאלות, ואישרתי תכנית</span></label></li>
+      <li><label><input type="checkbox" data-k="b_p3b"><span>נוצר קובץ דשבורד בתיקייה</span></label></li>
+      <li><label><input type="checkbox" data-k="b_p3c"><span>ליד כל נתון מופיעים מקור ושעת עדכון</span></label></li>
+      <li><label><input type="checkbox" data-k="b_p3d"><span>נתוני דוגמה מסומנים כדוגמה<small>מספר מומצא שנראה אמיתי הוא טעות שמחכה לקרות.</small></span></label></li>
+      <li><label><input type="checkbox" data-k="b_p3e"><span>בדקתי נתון אחד מול המערכת, והוא נכון</span></label></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>איפה הדשבורד חי?</h3>
+    <p>הדשבורד הוא קובץ אחד, באותה תיקייה שחיברתם. הוא נפתח בדפדפן בלחיצה כפולה, ואפשר לשמור אותו במועדפים. הוא נמצא רק אצלכם במחשב: הוא לא באינטרנט, ואף אחד אחר לא רואה אותו.</p>
+    <p>הוא מציג את המידע מהפעם האחרונה שעודכן. כדי לרענן:</p>
+    <div class="say prompt"><span class="body">תעדכן את הדשבורד.</span><button class="copy" type="button">העתקה</button></div>
+    <div class="say prompt"><span class="body">תפתח לי את הדשבורד.</span><button class="copy" type="button">העתקה</button></div>
+    <p class="note">ובמפגש הבא: איך יוצרים תוצרים שלא חיים רק אצלנו במחשב.</p>
+  </div>
+  <details><summary>הוא אומר "אין לי גישה"</summary><p>בודקים שהחיבור עדיין מחובר, ומתחברים מחדש. חיבורים מתנתקים מדי פעם, וזה תקין.</p></details>
+  <details><summary>מספר שנראה מוזר</summary><p>שואלים: "תראה לי מאיפה הגיע המספר הזה, ואילו שורות נכללו בו." ואז משווים למערכת.</p></details>
+  <details><summary>נראה שהוא מנחש</summary><p>אומרים: "אם אין לך נתון, תכתוב שאין. אל תשלים מהראש." ומבקשים להוסיף את זה להוראות הקבועות.</p></details>
+</section>
+
+<section id="b-words">
+  <span class="step">לחזור אליו</span>
+  <h2>המילון <span class="g">של מפגש 2</span></h2>
+  <div class="rows">
+    <div class="row"><b>סקיל</b><span>מתכון לתהליך אחד, ש-<span class="ltr">Claude</span> שולף רק כשצריך. נשמר בתיקייה, ונשאר גם בשיחות חדשות.</span></div>
+    <div class="row"><b>חיבור</b><span><span class="ltr">Connector</span>. מתחברים פעם אחת עם החשבון שלכם, ו-<span class="ltr">Claude</span> ניגש למערכת ישירות.</span></div>
+    <div class="row"><b><span class="ltr">API</span></b><span>הדלת של המערכת שנבנתה לתוכנות. אותו מידע, בלי מסך.</span></div>
+    <div class="row"><b>מפתח <span class="ltr">API</span></b><span>שורה של אותיות ומספרים שפותחת את הדלת הזאת בשמכם. שומרים כמו כרטיס אשראי.</span></div>
+    <div class="row"><b>הרשאת קריאה</b><span>רואה ומסכם, לא משנה כלום. מתחילים תמיד ממנה.</span></div>
+    <div class="row"><b>דשבורד</b><span>קובץ אחד בתיקייה שמרכז את המידע שבחרתם, ונפתח בדפדפן.</span></div>
+  </div>
+</section>
+
+<section id="b-mistakes">
+  <span class="step">רגע לפני שנפרדים</span>
+  <h2>שש טעויות נפוצות, <span class="g">ואיך נמנעים מהן</span></h2>
+  <div class="rows">
+    <div class="row"><b>מתקנים רק בשיחה</b><span>התיקון נעלם בשיחה הבאה. מתקנים בסקיל עצמו.</span></div>
+    <div class="row"><b>סקיל אחד לכל דבר</b><span>הוא לא יודע מאיפה להתחיל. סקיל אחד, משימה אחת.</span></div>
+    <div class="row"><b>מחברים הכול בבת אחת</b><span>קשה לדעת מה עובד. מערכת אחת בכל פעם, וקריאה בלבד.</span></div>
+    <div class="row"><b>מפתח או סיסמה בשיחה</b><span>אתם מדביקים בקובץ נפרד, ולא כותבים אותם ל-<span class="ltr">Claude</span>.</span></div>
+    <div class="row"><b>סומכים על מספר בלי לבדוק</b><span>משווים נתון אחד למערכת עצמה, ומסמנים נתוני דוגמה.</span></div>
+    <div class="row"><b>משתפים פרטים של לקוחות</b><span>לפני צילום מסך לקבוצה: גרסה עם נתוני דוגמה.</span></div>
+  </div>
+</section>
+
+<section id="b-check">
+  <span class="step">לפני שנפרדים</span>
+  <h2>איך יודעים <span class="g">שעשיתם נכון?</span></h2>
+  <div class="card">
+    <ul class="chk">
+      <li><label><input type="checkbox" data-k="b_k1"><span>בשיחה חדשה, הסקיל שלי עובד בבקשה של משפט אחד</span></label></li>
+      <li><label><input type="checkbox" data-k="b_k2"><span>אני יודע/ת איך לחבר מערכת חדשה, ואיך לנתק אותה</span></label></li>
+      <li><label><input type="checkbox" data-k="b_k3"><span>יש לי דשבורד שנפתח, ואני מבין/ה כל מספר בו</span></label></li>
+    </ul>
+  </div>
+</section>
+
+<section id="b-home">
+  <span class="step pr">עד המפגש הבא · 22.12</span>
+  <h2>שיעורי <span class="g">הבית</span></h2>
+  <p class="sub">מגישים בקבוצת הוואטסאפ שני דברים: את הסקיל, ואת הדשבורד עם הסבר.</p>
+  <div class="card">
+    <h3>1 · הסקיל שבניתם</h3>
+    <p>שולחים בקבוצה את הסקיל שלכם, ומשפט אחד: מה הוא עושה.</p>
+    <p class="note"><b>לא יודעים על מה לבנות סקיל?</b> שואלים את <span class="ltr">Claude</span>.</p>
+    <div class="say prompt"><span class="body">בהתבסס על מה שאתה יודע עליי ועל השיחות שלנו, אילו תהליכים חוזרים אצלי ששווה להפוך לסקיל?</span><button class="copy" type="button">העתקה</button></div>
+    <ul class="chk" style="margin-top:10px">
+      <li><label><input type="checkbox" data-k="b_h1"><span>הסקיל עובד בשיחה חדשה, בבקשה של משפט אחד</span></label></li>
+      <li><label><input type="checkbox" data-k="b_h2"><span>שלחתי אותו בקבוצה</span></label></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>2 · צילום מסך של הדשבורד, והסבר</h3>
+    <p>תוצר ראשוני. הוא לא צריך להיות מושלם, רק לעבוד. מוסיפים כמה שורות: מה רואים בו, ומאיפה מגיע כל נתון.</p>
+    <label class="f">מה רואים בדשבורד שלי<textarea data-g="hdash" placeholder="למשל:&#10;למעלה: כמה פגישות יש לי השבוע, מהיומן&#10;באמצע: הצעות פתוחות, מקובץ האקסל&#10;למטה: מי מחכה לתשובה ממני"></textarea></label>
+    <p class="note" style="margin-top:14px"><b>לפני שמשתפים:</b> בלי פרטים של לקוחות. מבקשים גרסה עם נתוני דוגמה, ומצלמים אותה.</p>
+    <div class="say prompt"><span class="body">תכין גרסה של הדשבורד עם נתוני דוגמה, לשיתוף.</span><button class="copy" type="button">העתקה</button></div>
+    <ul class="chk" style="margin-top:10px">
+      <li><label><input type="checkbox" data-k="b_h3"><span>שלחתי בקבוצה צילום מסך של הדשבורד</span></label></li>
+      <li><label><input type="checkbox" data-k="b_h4"><span>צירפתי הסבר: מה רואים בו<small>ומקבלים ממור פידבק.</small></span></label></li>
+    </ul>
+  </div>
+  <div class="card locked"><h3>מפגש 3 · 22.12</h3><p>הפרק הזה ייפתח כאן לקראת המפגש.</p></div>
+</section>
+
+</div>
 
 <footer>קורס <span class="ltr">Claude Code</span> למתחילים · מור נסים · <span class="ltr">Flow</span></footer>
 </div>
@@ -400,10 +699,24 @@ footer{margin-top:60px;text-align:center;color:var(--muted);font-size:15px}
   });
 
   /* checkboxes + progress */
-  var boxes=[].slice.call(document.querySelectorAll('input[data-k]'));
-  function prog(){var d=boxes.filter(function(b){return b.checked}).length;
-    document.getElementById('progTxt').textContent=d+' מתוך '+boxes.length+' סומנו';
-    document.getElementById('progBar').style.width=(boxes.length?d/boxes.length*100:0)+'%'}
+  var boxes=[].slice.call(document.querySelectorAll('input[data-k]')), cur='2';
+  function prog(){var vis=boxes.filter(function(b){return b.closest('#s'+cur)});var d=vis.filter(function(b){return b.checked}).length;
+    document.getElementById('progTxt').textContent='מפגש '+cur+' · '+d+' מתוך '+vis.length+' סומנו';
+    document.getElementById('progBar').style.width=(vis.length?d/vis.length*100:0)+'%'}
+  var OPEN2=Date.parse('2026-12-15T10:00:00+02:00'), local=/^(localhost|127\.0\.0\.1)$/.test(location.hostname), q=new URLSearchParams(location.search).get('at');
+  var now=(local&&q)?Date.parse(q):Date.now(), open2=now>=OPEN2;
+  if(!open2){var b2=document.getElementById('s2btn'),d2=document.createElement('div');d2.innerHTML='מפגש 2<small>15.12 · ייפתח בהמשך</small>';b2.replaceWith(d2);
+    var e2=document.getElementById('s2');if(e2)e2.remove();var t2=document.querySelector('.toc[data-s="2"]');if(t2)t2.remove();
+    boxes=boxes.filter(function(b){return document.contains(b)});
+    if(OPEN2-now<2e9)setTimeout(function(){location.reload()},OPEN2-now+1500)}
+  function sess(n,scroll,keep){cur=String(n);
+    document.querySelectorAll('.sx').forEach(function(x){x.hidden=x.id!=='s'+cur});
+    document.querySelectorAll('.toc').forEach(function(x){x.hidden=x.dataset.s!==cur});
+    document.querySelectorAll('.sess button').forEach(function(x){x.classList.toggle('on',x.dataset.s===cur)});
+    if(keep){st.sess=cur;save()}prog();if(scroll)document.querySelector('.sess').scrollIntoView()}
+  document.querySelectorAll('.sess button').forEach(function(b){b.addEventListener('click',function(){sess(b.dataset.s,true,true)})});
+  var h=location.hash.slice(1),t=h&&document.getElementById(h),hs=t&&t.closest('.sx');
+  sess(!open2?'1':hs?hs.id.slice(1):(st.sess||'2'));if(t&&hs)setTimeout(function(){t.scrollIntoView()},0);
   boxes.forEach(function(b){if(st['k_'+b.dataset.k])b.checked=true;
     b.addEventListener('change',function(){st['k_'+b.dataset.k]=b.checked;save();prog()})});
   prog();
@@ -411,13 +724,20 @@ footer{margin-top:60px;text-align:center;color:var(--muted);font-size:15px}
   /* fields + generated prompt */
   var fields=[].slice.call(document.querySelectorAll('[data-g]'));
   var out=document.querySelector('#gPrompt .body');
+  var gen={
+    skill:function(){return 'בוא נבנה סקיל ל'+v('hw1','התהליך שבניתם בבית')+'.\nאני מצרפת את מה שבנינו ועוד <em>[דוגמאות לתוצאה טובה]</em>. תנתח את המבנה והטון, ובנה מזה סקיל.\nבתיאור תכתוב מתי להשתמש בו.\nלפני שאתה כותב את הסקיל, תשאל אותי את כל השאלות שאתה צריך.'},
+    connect:function(){return 'אני עובד/ת עם '+v('csys','שם המערכת')+', ואני רוצה שתוכל לראות ממנה '+v('cinfo','איזה מידע')+'. רק קריאה, בלי לשנות שם שום דבר.\nתגיד לי אילו דרכים יש לתת לך גישה ולמה, ואז תדריך אותי צעד-צעד. תעצור בכל שלב שדורש ממני פעולה, ותסביר לי מה אני עושה ולמה.'},
+    dash:function(){var src=(st.g_dsrc||'').trim();return 'אני רוצה דשבורד בעמוד אחד, בעברית ומימין לשמאל. זו הרשימה של מה שאני רוצה לראות בו:\n'+v('hw2','הרשימה שלכם')+'\n'+(src?'את הנתונים תביא מ: '+esc(src)+'. רק קריאה, בלי לשנות שום דבר במערכת. מה שאין לו מקור: נתוני דוגמה, מסומנים כדוגמה.':'אין לי עדיין מקור נתונים. תשתמש בנתוני דוגמה, ותסמן אותם בבירור כדוגמה.')+'\nהמספרים למעלה, הגרפים באמצע, ומה שדורש טיפול למטה. ליד כל נתון תכתוב מאיפה הוא הגיע ומתי עודכן.\nלפני שאתה בונה, תשאל אותי כל מה שאתה צריך, ואז תציג לי תכנית.'}
+  };
   function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
   function v(k,ph){var x=(st['g_'+k]||'').trim();return x?esc(x):'<em>['+ph+']</em>'}
   function render(){
     out.innerHTML='אני '+v('what','מה אתם עושים')+'. אני רוצה לבנות '+v('prod','התוצר')+', בשביל '+v('who','מי יקבל אותו')+'.\nלפני שאתה בונה, תשאל אותי כל מה שאתה צריך כדי להבין, ואז תציג לי תכנית.';
+    document.querySelectorAll('[data-gen]').forEach(function(e){e.innerHTML=gen[e.dataset.gen]()});
   }
   fields.forEach(function(f){if(st['g_'+f.dataset.g]!=null)f.value=st['g_'+f.dataset.g];
-    f.addEventListener('input',function(){st['g_'+f.dataset.g]=f.value;save();render()})});
+    f.addEventListener('input',function(){st['g_'+f.dataset.g]=f.value;save();
+      fields.forEach(function(o){if(o!==f&&o.dataset.g===f.dataset.g)o.value=f.value});render()})});
   render();
 })();
 </script>
