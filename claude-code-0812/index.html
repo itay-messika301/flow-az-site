@@ -703,7 +703,7 @@ footer{margin-top:60px;text-align:center;color:var(--muted);font-size:15px}
   function prog(){var vis=boxes.filter(function(b){return b.closest('#s'+cur)});var d=vis.filter(function(b){return b.checked}).length;
     document.getElementById('progTxt').textContent='מפגש '+cur+' · '+d+' מתוך '+vis.length+' סומנו';
     document.getElementById('progBar').style.width=(vis.length?d/vis.length*100:0)+'%'}
-  var OPEN2=Date.parse('2026-12-15T10:00:00+02:00'), local=/^(localhost|127\.0\.0\.1)$/.test(location.hostname), q=new URLSearchParams(location.search).get('at');
+  var OPEN2=Date.parse('2026-12-15T09:00:00+02:00'), local=/^(localhost|127\.0\.0\.1)$/.test(location.hostname), q=new URLSearchParams(location.search).get('at');
   var now=(local&&q)?Date.parse(q):Date.now(), open2=now>=OPEN2;
   if(!open2){var b2=document.getElementById('s2btn'),d2=document.createElement('div');d2.innerHTML='מפגש 2<small>15.12 · ייפתח בהמשך</small>';b2.replaceWith(d2);
     var e2=document.getElementById('s2');if(e2)e2.remove();var t2=document.querySelector('.toc[data-s="2"]');if(t2)t2.remove();
