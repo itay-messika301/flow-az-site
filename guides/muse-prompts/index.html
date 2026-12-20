@@ -1,0 +1,224 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>5 פרומפטים למיוז, הסוכן החדש של מטא — מור נסים | Flow</title>
+<meta name="description" content="מדריך חינמי בעברית: 5 פרומפטים מוכנים למיוז (Muse), הסוכן האישי של מטא שעובד כמו עוזרת אישית — מי לא עוקב בחזרה, ניתוח תוכן, סדר בשמורים, השוואת מחירים ותיאום פגישות.">
+<link rel="canonical" href="https://flow-az.com/guides/muse-prompts/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="5 פרומפטים למיוז, הסוכן החדש של מטא">
+<meta property="og:description" content="מדריך חינמי בעברית: 5 פרומפטים מוכנים למיוז (Muse), הסוכן האישי של מטא שעובד כמו עוזרת אישית — מי לא עוקב בחזרה, ניתוח תוכן, סדר בשמורים, השוואת מחירים ותיאום פגישות.">
+<meta property="og:url" content="https://flow-az.com/guides/muse-prompts/">
+<meta property="og:image" content="https://flow-az.com/images/flow-logo.png">
+<meta property="og:locale" content="he_IL">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "5 פרומפטים למיוז, הסוכן החדש של מטא", "description": "מדריך חינמי בעברית: 5 פרומפטים מוכנים למיוז (Muse), הסוכן האישי של מטא שעובד כמו עוזרת אישית — מי לא עוקב בחזרה, ניתוח תוכן, סדר בשמורים, השוואת מחירים ותיאום פגישות.", "inLanguage": "he", "url": "https://flow-az.com/guides/muse-prompts/", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Mor Nissim", "url": "https://flow-az.com/about"}, "publisher": {"@type": "Organization", "name": "Flow", "url": "https://flow-az.com"}}</script>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Rubik:wght@400;500;700;800&display=swap"></head><body>
+<!-- flow topbar -->
+<style>
+.flow-topbar{position:sticky;top:0;z-index:999;display:flex;align-items:center;justify-content:space-between;gap:12px;direction:rtl;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:rgba(255,255,255,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #d6e6f8;font-family:'Satoshi','Rubik',system-ui,-apple-system,sans-serif}
+.flow-topbar a{color:#0C2F57;text-decoration:none;font-size:14.5px;font-weight:600;display:inline-flex;align-items:center;gap:7px}
+.flow-topbar a:hover{text-decoration:underline}
+.flow-topbar .ft-home{opacity:.85;font-weight:500}
+</style>
+<nav class="flow-topbar" aria-label="ניווט מדריכים">
+  <a href="/guides/">→ לכל המדריכים החינמיים</a>
+  <a class="ft-home" href="https://flow-az.com/">flow-az.com</a>
+</nav>
+
+<meta name="claude:viewport-fit-sides" content="cover">
+
+<style>
+  /* Muse prompts guide. Flow light palette: #1A72C8 / #4FA8F5 / #0C2F57 on #F6FAFE. */
+  :root { --bg:#F6FAFE; --ink:#0C2F57; --soft:#3d5878; --dim:#6b83a1; --blue:#1A72C8; --sky:#4FA8F5; --card:#fff; --line:#d6e6f8;
+    --text:'Satoshi','Rubik',system-ui,-apple-system,sans-serif; --hand:'Caveat','Rubik',cursive; color-scheme:light; }
+  * { box-sizing:border-box; }
+  body { margin:0; background: radial-gradient(70% 38% at 100% 0%, #cfe6fd, transparent 70%), var(--bg); background-color:var(--bg);
+         color:var(--ink); font-family:var(--text); direction:rtl;
+         padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block:48px 64px; }
+  main { max-width:720px; margin:24px auto 0; display:flex; flex-direction:column; gap:28px; }
+  header { display:flex; flex-direction:column; gap:12px; }
+  .eyebrow { color:var(--blue); font-weight:700; font-size:15px; }
+  h1 { margin:0; font-weight:800; font-size:clamp(30px, 7vw, 44px); line-height:1.2; text-wrap:balance; }
+  h1 span { background:linear-gradient(transparent 58%, #bfdefc 58%); }
+  .lead b { color:var(--ink); }
+  .lead { margin:0; color:var(--soft); font-size:17px; line-height:1.65; max-width:60ch; }
+  .how { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px 22px; color:var(--soft); font-size:15.5px; line-height:1.65; box-shadow:0 14px 34px -24px rgba(12,47,87,.4); }
+  .how b { color:var(--ink); }
+  .item { border-top:1px solid var(--line); padding-top:24px; display:flex; flex-direction:column; gap:12px; }
+  .item h2 { margin:0; font-size:22px; font-weight:800; }
+  .item h2 small { display:inline-block; background:var(--blue); color:#fff; font-size:13.5px; font-weight:700; margin-bottom:8px; padding:3px 12px 4px; border-radius:999px; }
+  .item h2 small { display:table; }
+  .item .what { margin:0; color:var(--soft); font-size:16px; line-height:1.55; }
+  .prompt { background:var(--card); border:1px solid var(--line); border-right:4px solid var(--blue); border-radius:14px; padding:18px 20px; box-shadow:0 14px 34px -24px rgba(12,47,87,.4); }
+  .prompt p { margin:0; font-size:16.5px; line-height:1.75; min-width:0; white-space:pre-line; }
+  .row { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-top:14px; }
+  .prompt mark { background:#dcecfd; color:var(--blue); font-weight:700; border-radius:6px; padding:0 3px; }
+  button.copy { font:inherit; font-size:14.5px; font-weight:700; color:#fff; background:var(--blue); border:0; border-radius:999px; padding:10px 22px; cursor:pointer; }
+  button.copy:focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
+  button.copy.done { background:var(--ink); }
+  .trick { background:linear-gradient(160deg, #1A72C8, #0C2F57); color:#fff; border-radius:18px; padding:24px 22px; display:flex; flex-direction:column; gap:10px; }
+  .trick .eyebrow { font-size:14px; color:#bfdefc; }
+  .trick p.big { margin:0; font-size:21px; font-weight:700; line-height:1.5; }
+  .trick p.small { margin:0; color:#dcecfd; font-size:15.5px; line-height:1.6; }
+  .trick button.copy { background:#fff; color:var(--blue); }
+  .trick button.copy.done { background:#bfdefc; }
+  footer { text-align:center; display:flex; flex-direction:column; gap:6px; align-items:center; margin-top:8px; }
+  footer .ig { font-family:var(--hand); font-size:34px; direction:ltr; color:var(--blue); }
+  footer .note { color:var(--dim); font-size:14px; }
+  @media (prefers-reduced-motion: no-preference) { button.copy { transition: background .15s; } }
+</style>
+
+<main>
+  <header>
+    <div class="eyebrow">כתבתם "מיוז" בריל שלי? הנה מה שהבטחתי 💙</div>
+    <h1>5 פרומפטים למיוז, <span>הסוכן החדש של מטא</span></h1>
+    <p class="lead"><b>מה זה מיוז?</b> מיוז (Muse) הוא הסוכן האישי החדש של מטא. תחשבו עליו כמו על עוזרת אישית: הוא מבצע בשבילכם את המשימות האדמיניסטרטיביות שגוזלות זמן, כמו לסדר, להשוות, לתאם ולעקוב. הוא עובד באינסטגרם, בפייסבוק, בוואטסאפ, במייל וביומן.</p>
+    <p class="lead"><b>מה יש כאן?</b> בריל הראיתי 5 דברים שמיוז עושה. כאן מחכה לכם הפרומפט המדויק לכל אחד מהם, כלומר מה בדיוק לכתוב לו, מוכן להעתקה בלחיצה.</p>
+  </header>
+
+  <div class="how"><b>איך משתמשים:</b> פותחים שיחה עם מיוז, מעתיקים פרומפט ומדביקים. את החלקים המסומנים בכחול מחליפים בפרטים שלכם.</div>
+
+  <section class="item">
+    <h2><small>פרומפט 1</small>מי לא עוקב אחריי בחזרה</h2>
+    <p class="what">רשימה מסודרת, באופן רשמי דרך מטא, בלי אפליקציות צד שלישי שמסכנות את החשבון.</p>
+    <div class="prompt"><p id="p1">תעבור על רשימת האנשים שאני עוקב/ת אחריהם באינסטגרם, ותכין לי רשימה של כל מי שלא עוקב אחריי בחזרה.
+תסדר את הרשימה כך שבהתחלה יופיעו חשבונות פרטיים של אנשים, ובסוף עסקים, מותגים ויוצרי תוכן גדולים.
+אל תסיר אף אחד בלי לשאול אותי קודם.</p>
+      <div class="row"><span class="attach"></span><button class="copy" data-for="p1">העתקה</button></div></div>
+  </section>
+
+  <section class="item">
+    <h2><small>פרומפט 2</small>אנליסט תוכן לאינסטגרם ולפייסבוק</h2>
+    <p class="what">מה עובד, מה פחות, על מה לשים דגש ומה פשוט להפסיק לפרסם.</p>
+    <div class="prompt"><p id="p2">תנתח את כל התוכן שפרסמתי באינסטגרם ובפייסבוק ב-<mark>[3 החודשים האחרונים]</mark>.
+אני רוצה לקבל ממך ארבעה דברים:
+1. מה עובד: אילו פוסטים וסרטונים הביאו הכי הרבה חשיפה, שמירות ושיתופים, ומה משותף להם.
+2. מה פחות עובד: אילו סוגי תוכן מקבלים תוצאות חלשות באופן קבוע.
+3. על מה לשים דגש: 3 המלצות קונקרטיות לחודש הקרוב.
+4. מה להפסיק לפרסם.
+תסביר כל מסקנה בשורה אחת, עם דוגמה לפוסט ספציפי שלי.</p>
+      <div class="row"><span class="attach"></span><button class="copy" data-for="p2">העתקה</button></div></div>
+  </section>
+
+  <section class="item">
+    <h2><small>פרומפט 3</small>סדר בשמורים</h2>
+    <p class="what">כל הפוסטים ששמרתם "לאחר כך", מחולקים לתיקיות לפי נושא.</p>
+    <div class="prompt"><p id="p3">תעבור על כל הפוסטים והסרטונים ששמרתי באינסטגרם, ותחלק אותם לתיקיות לפי נושא, למשל: <mark>[מתכונים, רעיונות, אימונים, עסק]</mark>.
+אם יש נושא נוסף שחוזר הרבה, תפתח לו תיקייה משלו.
+לפני שאתה מזיז משהו, תראה לי את רשימת התיקיות שאתה מציע וכמה פריטים יהיו בכל אחת, ותחכה לאישור שלי.</p>
+      <div class="row"><span class="attach"></span><button class="copy" data-for="p3">העתקה</button></div></div>
+  </section>
+
+  <section class="item">
+    <h2><small>פרומפט 4</small>השוואת מחירים וחיפוש שממשיך בלעדיי</h2>
+    <p class="what">למיוז יש מחשב ודפדפן משלו, אז הוא ממשיך לעבוד גם כשהטלפון כבוי.</p>
+    <div class="prompt"><p id="p4">אני מחפש/ת טיסה מ-<mark>[תל אביב]</mark> ל-<mark>[יעד]</mark>, בתאריכים <mark>[מתאריך עד תאריך]</mark>, ל-<mark>[מספר]</mark> נוסעים, בתקציב של עד <mark>[סכום]</mark> לאדם.
+תשווה מחירים בין האתרים השונים ותמשיך לעקוב גם כשאני לא מחובר/ת.
+תחזור אליי עם:
+1. הדיל שהכי מתאים לי, ולמה.
+2. למה כדאי לשים לב (כבודה, קונקשנים, תנאי ביטול).
+3. התראה ברגע שיש ירידת מחיר.
+אל תזמין ואל תשלם שום דבר בלי אישור מפורש ממני.</p>
+      <div class="row"><span class="attach"></span><button class="copy" data-for="p4">העתקה</button></div></div>
+  </section>
+
+  <section class="item">
+    <h2><small>פרומפט 5</small>יומן ופגישות, כמו עוזרת אישית</h2>
+    <p class="what">מיוז עובר על המיילים, בודק את היומנים וקובע את הפגישות הבאות.</p>
+    <div class="prompt"><p id="p5">תעבור על המיילים שלי מ-<mark>[השבוע האחרון]</mark> ותמצא שרשורים שבהם מנסים לקבוע איתי פגישה.
+תבדוק את הזמינות שלי בכל היומנים המחוברים, ותציע לכל פגישה 2–3 מועדים פנויים בשעות <mark>[9:00–17:00]</mark>.
+תראה לי את ההצעות לפני שאתה שולח או קובע משהו, ורק אחרי האישור שלי תכניס את הפגישות ליומן.</p>
+      <div class="row"><span class="attach"></span><button class="copy" data-for="p5">העתקה</button></div></div>
+  </section>
+
+  <section class="trick">
+    <div class="eyebrow">הטיפ שמשאיר אתכם בשליטה</div>
+    <p class="big" id="p6">״לפני שאתה מבצע משהו, תראה לי מה אתה מתכנן לעשות ותחכה לאישור שלי.״</p>
+    <p class="small">את השורה הזו אפשר להוסיף לכל בקשה ממיוז. כך הוא מכין את העבודה, ואתם מחליטים מה באמת יוצא לפועל.</p>
+    <div><button class="copy" data-for="p6">העתקה</button></div>
+  </section>
+
+  <footer>
+    <div class="ig">@mornissim_</div>
+    <div class="note">עוד טיפים כאלה באינסטגרם. ניסיתם? ספרו לי מה מיוז עשה בשבילכם.</div>
+  </footer>
+</main>
+
+<script>
+  document.querySelectorAll('button.copy').forEach(b => b.addEventListener('click', () => {
+    const el = document.getElementById(b.dataset.for);
+    const text = el.textContent.replace(/^״|״$/g, '').trim();
+    const done = () => { b.textContent = 'הועתק ✓'; b.classList.add('done'); setTimeout(() => { b.textContent = 'העתקה'; b.classList.remove('done'); }, 1800); };
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'סומן, העתיקו ידנית'; };
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+  }));
+</script>
+
+<!-- flow socials -->
+<style>
+.flow-social{direction:rtl;font-family:'Satoshi','Rubik',system-ui,-apple-system,sans-serif;max-width:680px;margin:40px auto 0;padding:0 16px;text-align:center}
+.flow-social h3{margin:0 0 14px;font-size:19px;font-weight:800;color:inherit}
+.flow-social .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.flow-social a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:15.5px;padding:11px 20px;border-radius:999px;border:1px solid rgba(128,148,180,.45);color:inherit;background:rgba(128,148,180,.08)}
+.flow-social a:hover{border-color:#1A72C8}
+.flow-social a i{width:10px;height:10px;border-radius:50%;flex:none}
+@media print{.flow-social{display:none}}
+</style>
+<div class="flow-social">
+  <h3>בואו נמשיך ביחד 💙</h3>
+  <div class="row">
+    <a href="https://chat.whatsapp.com/Lsso3Pf0vlE8ya2yvNBNpJ" target="_blank" rel="noopener"><i style="background:#25D366"></i>קהילת טכנו-Tips בוואצאפ</a>
+    <a href="https://youtube.com/@MorNissim" target="_blank" rel="noopener"><i style="background:#FF3B30"></i>ערוץ היוטיוב שלי</a>
+    <a href="https://www.instagram.com/mornissim_/" target="_blank" rel="noopener"><i style="background:#E1306C"></i>האינסטגרם שלי</a>
+  </div>
+</div>
+<!-- flow newsletter + tracking -->
+<style>
+.flow-nl{direction:rtl;font-family:'Satoshi','Rubik',system-ui,-apple-system,sans-serif;max-width:680px;margin:48px auto 56px;padding:26px 22px;border-radius:18px;background:#fff;border:1px solid #cfe2f7;color:#0C2F57;box-shadow:0 18px 50px -25px rgba(12,47,87,.35)}
+.flow-nl h3{margin:0 0 6px;font-size:21px;font-weight:800}
+.flow-nl p{margin:0 0 14px;font-size:15px;color:#3d5878;line-height:1.6}
+.flow-nl .row{display:flex;flex-wrap:wrap;gap:10px}
+.flow-nl input[type=text],.flow-nl input[type=email]{flex:1 1 150px;min-width:0;padding:11px 14px;border-radius:12px;border:1px solid #b9d3f0;background:#F6FAFE;color:#0C2F57;font:inherit;font-size:15px}
+.flow-nl input::placeholder{color:#6b83a1}
+.flow-nl button{flex:0 0 auto;padding:11px 22px;border:0;border-radius:999px;background:#1A72C8;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.flow-nl button:disabled{opacity:.6}
+.flow-nl label.consent{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;color:#5b7391;line-height:1.5;margin-top:12px}
+.flow-nl label.consent input{margin-top:3px;flex-shrink:0}
+.flow-nl .ok{display:none;font-size:16px;font-weight:700;color:#12824f;margin-top:8px}
+@media print{.flow-nl,.flow-topbar{display:none}}
+</style>
+<div class="flow-nl" id="flowNl">
+  <h3>רוצים עוד מדריכים כאלה? 💙</h3>
+  <p>הצטרפו לניוזלטר שלי וקבלו טיפים, מדריכים וכלים חדשים ישירות למייל.</p>
+  <form id="flowNlForm" novalidate>
+    <div class="row">
+      <input type="text" name="nlname" placeholder="שם פרטי" autocomplete="given-name" required>
+      <input type="email" name="nlemail" placeholder="אימייל" autocomplete="email" required>
+      <button type="submit">הרשמה</button>
+    </div>
+    <label class="consent"><input type="checkbox" name="nlconsent" required>
+      <span>אני מסכים/ה לקבל דיוורים פרסומיים מ-"flow-az" בהתאם לחוק הספאם, וקראתי והסכמתי לתנאי השימוש ומדיניות הפרטיות. ניתן להסיר את ההרשמה בכל עת.</span></label>
+    <div class="ok" id="flowNlOk">נרשמתם בהצלחה! 🎉 נתראה במייל.</div>
+  </form>
+</div>
+<script src="/js/leads.js"></script>
+<script>
+(function(){
+  var PAGE='muse-prompts';
+  function hit(kind){try{fetch('https://eblogcwzwechjbobarir.supabase.co/functions/v1/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:PAGE,kind:kind}),keepalive:true}).catch(function(){})}catch(e){}}
+  try{if(!sessionStorage.getItem('fg_'+PAGE)){sessionStorage.setItem('fg_'+PAGE,'1');hit('view')}}catch(e){hit('view')}
+  var f=document.getElementById('flowNlForm');
+  if(f)f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var em=f.nlemail.value.trim(),nm=f.nlname.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){f.nlemail.focus();return}
+    if(!f.nlconsent.checked){alert('יש לסמן את תיבת האישור כדי להירשם לניוזלטר.');return}
+    var btn=f.querySelector('button');btn.disabled=true;btn.textContent='שולח…';
+    window.sendFlowLead('ניוזלטר',{'שם':nm,'אימייל':em,'אישור דיוור':'כן'}).then(function(){
+      f.querySelector('.row').style.display='none';f.querySelector('.consent').style.display='none';
+      document.getElementById('flowNlOk').style.display='block';
+    }).catch(function(){btn.disabled=false;btn.textContent='הרשמה';
+      alert('אירעה שגיאה בהרשמה. נסו שוב או כתבו לנו: mor@flow-az.com');});
+  });
+})();
+</script>
+</body></html>
