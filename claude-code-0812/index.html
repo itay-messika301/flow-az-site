@@ -150,7 +150,7 @@ footer{margin-top:60px;text-align:center;color:var(--muted);font-size:15px}
 <div class="sess" aria-label="מפגשי הקורס">
   <button type="button" data-s="1">מפגש 1<small>8.12 · כל הבסיס</small></button>
   <button type="button" data-s="2" id="s2btn">מפגש 2<small>15.12 · סקיל, גישה ודשבורד</small></button>
-  <div>מפגש 3<small>22.12 · ייפתח בהמשך</small></div>
+  <button type="button" data-s="3" id="s3btn">מפגש 3<small>22.12 · לאוויר, ורץ לבד</small></button>
   <div>מפגש 4<small>29.12 · ייפתח בהמשך</small></div>
 </div>
 
@@ -161,6 +161,9 @@ footer{margin-top:60px;text-align:center;color:var(--muted);font-size:15px}
   </nav>
   <nav class="toc" data-s="2" aria-label="תוכן העניינים, מפגש 2" hidden>
     <a href="#b-ready">מה מביאים</a><a href="#b-why">למה סקיל</a><a href="#b-p1">תרגול 1</a><a href="#b-access">גישה</a><a href="#b-safe">לפני שמחברים</a><a href="#b-p2">תרגול 2</a><a href="#b-p3">תרגול 3</a><a href="#b-words">מילון</a><a href="#b-mistakes">טעויות נפוצות</a><a href="#b-check">עשיתי נכון?</a><a href="#b-home">שיעורי בית</a>
+  </nav>
+  <nav class="toc" data-s="3" aria-label="תוכן העניינים, מפגש 3" hidden>
+    <a href="#c-ready">מוכנים?</a><a href="#c-local">לוקאלי ובאוויר</a><a href="#c-share">שיתוף מתוך Claude</a><a href="#c-steps">שישה צעדים</a><a href="#c-p1">תרגול 1</a><a href="#c-p2">תרגול 2</a><a href="#c-mem">זיכרון</a><a href="#c-cost">עלויות</a><a href="#c-sched">תזמון</a><a href="#c-quota">מכסה</a><a href="#c-qa">שאלות</a><a href="#c-words">מילון</a><a href="#c-mistakes">טעויות</a><a href="#c-check">עשיתי נכון?</a><a href="#c-home">שיעורי בית</a>
   </nav>
 </div>
 
@@ -672,7 +675,128 @@ footer{margin-top:60px;text-align:center;color:var(--muted);font-size:15px}
       <li><label><input type="checkbox" data-k="b_h4"><span>צירפתי הסבר: מה רואים בו<small>ומקבלים ממור פידבק.</small></span></label></li>
     </ul>
   </div>
-  <div class="card locked"><h3>מפגש 3 · 22.12</h3><p>הפרק הזה ייפתח כאן לקראת המפגש.</p></div>
+  <div class="card locked" id="s3lock"><h3>מפגש 3 · 22.12</h3><p>הפרק הזה ייפתח כאן לקראת המפגש.</p></div>
+</section>
+
+</div>
+
+<div class="sx" id="s3" hidden>
+
+<section id="c-ready">
+  <span class="step">לפני שמתחילים</span>
+  <h2>מה מביאים <span class="g">למפגש 3</span></h2>
+  <p class="sub">היום אני בונה על המסך ואתם צופים. את התרגולים עושים בבית, והפרומפטים מחכים כאן.</p>
+<div class="card"><label class="f">איזה תוצר אני רוצה להוציא מהמחשב<input data-g="gpage" placeholder="למשל: הצעת מחיר ללקוח, דף פרויקט, תכנון טיול"></label><label class="f">מה חוזר אצלי בזמן קבוע<textarea data-g="srep" style="min-height:80px" placeholder="למשל: לבדוק אילו הצעות מחיר עוד לא נענו&#10;לסכם את הפגישות של היום"></textarea></label><label class="f">מתי<input data-g="swhen" placeholder="למשל: כל בוקר ב-08:00, או כל יום ראשון ב-09:00"></label><p class="note">מה שאתם כותבים נשאר רק בדפדפן שלכם, והפרומפטים בהמשך מתמלאים ממנו לבד.</p><ul class="chk"><li><label><input type="checkbox" data-k="c_r1"><span>יש לי בתיקייה תוצר אחד שבניתי במפגשים הקודמים</span></label></li><li><label><input type="checkbox" data-k="c_r2"><span>אני יודע/ת באיזה מייל נפתחו החשבונות שלי<small>נצטרך אותו כשנפתח שירותים חדשים.</small></span></label></li></ul></div>
+</section>
+
+<section id="c-local">
+  <span class="step">חלק 1 · מהמחשב לעולם</span>
+  <h2>בניתם משהו. <span class="g">מי יכול לראות אותו?</span></h2>
+  <p class="sub">קובץ במחשב נפתח רק אצלכם. כדי שאדם אחר יפתח אותו, הוא צריך לחיות במקום שמחובר תמיד לאינטרנט.</p>
+<div class="rows"><div class="row"><b>לוקאלי</b><span>אצלכם במחשב. רק אתם רואים, וכשהמחשב כבוי אי אפשר להיכנס. מתאים לניסויים ולכלים אישיים, כמו הדשבורד.</span></div><div class="row"><b>באוויר</b><span>באינטרנט. כל מי שיש לו את הכתובת רואה, גם כשהמחשב שלכם כבוי. מתאים לכל מה שאדם אחר צריך לפתוח.</span></div></div><div class="card"><h3>שלושה תפקידים, ושלושה שמות</h3><div class="rows"><div class="row"><b>ארון · <span class="ltr">GitHub</span></b><span><b>שומר.</b> כאן הקבצים נשמרים, עם כל גרסה שהייתה. משהו נשבר? חוזרים לגרסה הקודמת.</span></div><div class="row"><b>חלון ראווה · <span class="ltr">Vercel</span></b><span><b>מציג.</b> לוקח את הקבצים מהארון ומציג אותם בכתובת אמיתית.</span></div><div class="row"><b>פנקס · <span class="ltr">Supabase</span></b><span><b>זוכר.</b> שומר את מה שאנשים ממלאים. לא כל דף צריך אותו.</span></div></div><p class="note">יש עוד שירותים שעושים את אותם תפקידים. מה שחשוב להבין הוא התפקיד.</p></div><div class="card"><h3>מה אתם בונים, ומה זה דורש?</h3><div class="rows"><div class="row"><b>כלי שרק אתם משתמשים בו</b><span>נשאר במחשב. ארון רק לגיבוי.</span></div><div class="row"><b>דף נחיתה, תיק עבודות, הצעת מחיר</b><span>ארון וחלון ראווה.</span></div><div class="row"><b>שאלון, אישורי הגעה, אזור אישי</b><span>שלושתם, כי צריך לזכור מה אנשים מילאו.</span></div></div><p class="note"><b>השאלה שמכריעה:</b> האם המערכת צריכה לזכור משהו אחרי שסוגרים את הדף? אם לא, לא צריך פנקס.</p></div><div class="card"><h3>מה עולה, ומה נשאר אצלכם</h3><div class="rows"><div class="row"><b>מתאים לעלות</b><span>דף שאתם רוצים שלקוחות יראו · תיק עבודות, הזמנה, מדריך · טופס, אחרי שבדקתם לאן הולכות התשובות.</span></div><div class="row"><b>נשאר במחשב</b><span>הדשבורד עם המספרים של העסק · תיקיות ומסמכים של לקוחות · קובץ המפתחות והסיסמאות · טיוטה שעוד לא בדקתם.</span></div></div><div class="card tint" style="margin-top:12px"><p><b>הכלל:</b> אם הייתם נבהלים לראות את זה בגוגל, זה לא עולה.</p></div></div>
+</section>
+
+<section id="c-share">
+  <span class="step">הדרך הקצרה</span>
+  <h2>שיתוף מתוך <span class="ltr">Claude</span>: <span class="g">תוצר, ולא שיחה</span></h2>
+  <p class="sub">הדרך הכי מהירה לתת קישור היא מתוך <span class="ltr">Claude</span> עצמו. היא טובה לדף פשוט, וחשוב לדעת מה בדיוק יוצא החוצה.</p>
+<div class="rows"><div class="row"><b>משתפים תוצר</b><span>התוצר מתחיל פרטי. לוחצים <span class="ltr">Share</span> ובוחרים <span class="ltr">Anyone with the link</span>. כדי לבטל: <span class="ltr">Share</span> ואז <span class="ltr">Only you</span>. למחוק את השיחה לא תמיד מספיק.</span></div><div class="row"><b>משתפים שיחה</b><span>הקישור מציג את כל השיחה עד אותו רגע, כולל התוצרים שבה. מה שכתבתם בדרך נמצא שם: שמות לקוחות, סכומים, התלבטויות.</span></div></div><div class="card"><h3>לפני שמעתיקים קישור</h3><ul class="chk"><li><label><input type="checkbox" data-k="c_s1"><span>אני משתף/ת את התוצר המוגמר, ולא את השיחה</span></label></li><li><label><input type="checkbox" data-k="c_s2"><span>קראתי את כל מה שיש שם, מההתחלה</span></label></li><li><label><input type="checkbox" data-k="c_s3"><span>אני יודע/ת איפה רואים מה שיתפתי<small><span class="ltr">Settings → Privacy → Shared chats</span></small></span></label></li></ul></div>
+</section>
+
+<section id="c-steps">
+  <span class="step">הסדר שלי, בכל פעם מחדש</span>
+  <h2>שישה צעדים. <span class="g">משתפים רק בשישי</span></h2>
+  <p class="sub">אותה שיטה ממפגש 1: מתכננים, בונים, בודקים, מתקנים. נוסף רק השלב שבו זה יוצא החוצה.</p>
+<div class="rows"><div class="row"><b>1 · תכנית</b><span><span class="ltr">Claude</span> שואל ומציע, ואתם מתקנים.</span></div><div class="row"><b>2 · בונים במחשב</b><span>אף אחד עוד לא רואה.</span></div><div class="row"><b>3 · בודקים במחשב</b><span>גם ברוחב של טלפון.</span></div><div class="row"><b>4 · בודקים מה נחשף</b><span>מה אסור שיהיה בקבצים שעולים.</span></div><div class="row"><b>5 · מחברים ומעלים</b><span><span class="ltr">Claude</span> מדריך, אתם מאשרים.</span></div><div class="row"><b>6 · בודקים באוויר</b><span>ורק אז משתפים.</span></div></div>
+</section>
+
+<section id="c-p1">
+  <span class="step pr">תרגול 1 · בבית</span>
+  <h2>גרסה <span class="g">שאפשר לשלוח כקישור</span></h2>
+  <p class="sub">בוחרים תוצר שכבר בניתם ושנשלח היום כקובץ. עוברים למצב <span class="ltr">Plan</span>, ושולחים את הפרומפט. הדוגמה מהמפגש: הצעת מחיר.</p>
+<div class="prompt"><span class="lbl">הפרומפט</span><span class="body">בתיקייה יש <em>[התוצר שלכם]</em>. היום, כדי לשלוח אותו, אני מורידה PDF ומצרפת להודעה.
+אני רוצה גרסה שלו שאפשר לשלוח כקישור, בקובץ חדש: מי שמקבל פותח מהטלפון, קורא, ויכול להדפיס או לשמור כ-PDF.
+הדף בעברית, מימין לשמאל, ונפתח טוב בטלפון. הוא לא שומר שום מידע על מי שפותח אותו.
+התוכן והסכומים נשארים בדיוק כמו בקובץ הקיים. אל תוסיף ואל תמציא. הערות פנימיות שלי לא נכנסות.
+כרגע זה קובץ במחשב שלי בלבד. לאוויר נעלה בנפרד.
+לפני שאתה בונה: תשאל אותי רק מה שאתה לא יכול להחליט לבד, ותציג לי תכנית.</span><button class="copy" type="button">העתקה</button></div><div class="card"><h3>לפני שמעלים: בודקים במחשב</h3><div class="prompt"><span class="lbl">פרומפט הבדיקה</span><span class="body">לפני שמעלים לאוויר, תבדוק את מה שבנית כמו מישהו שרואה אותו בפעם הראשונה:
+1. האם כל כפתור ובחירה עובדים?
+2. איך זה נראה בטלפון, ובעברית?
+3. האם יש בקבצים סיסמאות, מפתחות, או פרטים של אנשים אמיתיים?
+תחזיר לי רשימת בעיות לפי חשיבות. אל תתקן כלום עד שאני מאשרת.</span><button class="copy" type="button">העתקה</button></div><ul class="chk"><li><label><input type="checkbox" data-k="c_p1a"><span>הוא שאל שאלות, ואישרתי תכנית</span></label></li><li><label><input type="checkbox" data-k="c_p1b"><span>נוצר קובץ חדש, והמקורי לא השתנה</span></label></li><li><label><input type="checkbox" data-k="c_p1c"><span>לחצתי על כל כפתור וקישור</span></label></li><li><label><input type="checkbox" data-k="c_p1d"><span>הקטנתי את החלון לרוחב של טלפון, וזה נראה טוב</span></label></li><li><label><input type="checkbox" data-k="c_p1e"><span>קראתי כל מילה, והסכומים והתאריכים נכונים</span></label></li><li><label><input type="checkbox" data-k="c_p1f"><span>אין בדף פרטים של אנשים אמיתיים<small>מתרגלים עם נתונים מומצאים בלבד.</small></span></label></li></ul></div><details><summary>הוא שאל על הפונט, או על עמוד החתימה</summary><p>זה תקין. פונט שנטען מהאינטרנט הוא בקשה לשרת חיצוני, ו-<span class="ltr">Claude</span> ישאל אם להשאיר אותו. עמוד חתימה אי אפשר למלא מקישור: הלקוח מדפיס וחותם, או שמוותרים עליו בגרסה הזאת.</p></details>
+</section>
+
+<section id="c-p2">
+  <span class="step pr">תרגול 2 · בבית</span>
+  <h2>מעלים לאוויר: <span class="g">פרומפט אחד, לכל דבר שתבנו</span></h2>
+  <p class="sub">אתם מתארים מה חשוב לכם, ו-<span class="ltr">Claude</span> מציע את השירותים ומדריך אתכם. חשבונות, סיסמאות ואישורים נשארים אצלכם.</p>
+<div class="prompt"><span class="lbl">הפרומפט שלכם</span><span class="body" data-gen="golive"></span><button class="copy" type="button">העתקה</button></div><div class="card"><h3>למה הפרומפט הזה עובד</h3><div class="rows"><div class="row"><b>"מה שחשוב לי"</b><span>מתארים צורך, ו-<span class="ltr">Claude</span> מתאים לו את השירות.</span></div><div class="row"><b>"למה כל אחד"</b><span>כך לומדים, ולא פותחים חשבון שלא צריך.</span></div><div class="row"><b>"תדריך אותי"</b><span>ולא "תעשה בשבילי". בפעם הבאה כבר תבינו מה קורה.</span></div><div class="row"><b>"תעצור בכל שלב"</b><span>חשבונות, תשלומים ואישורים הם תמיד ההחלטה שלכם.</span></div></div><p class="note"><b>✗ מה לא לכתוב:</b> "תעלה את זה לאוויר". הוא יבחר בשבילכם, ואתם לא תדעו מה נפתח, איפה, ומי רואה.</p></div><div class="card"><h3>ארבע תחנות שבהן אתם מחליטים</h3><ul class="chk"><li><label><input type="checkbox" data-k="c_p2a"><span>פתחתי חשבון בעצמי, עם הסיסמה שלי<small>לא כותבים סיסמה בשיחה.</small></span></label></li><li><label><input type="checkbox" data-k="c_p2b"><span>הארון ב-<span class="ltr">GitHub</span> נפתח כ-<span class="ltr">Private</span><small>כך הקבצים גלויים רק לי.</small></span></label></li><li><label><input type="checkbox" data-k="c_p2c"><span>נתתי ל-<span class="ltr">Vercel</span> גישה רק לפרויקט הזה<small><span class="ltr">Only select repositories</span></small></span></label></li><li><label><input type="checkbox" data-k="c_p2d"><span>לפני ההעלאה ראיתי מה עולה, ולאיזו כתובת</span></label></li></ul><p class="note">לא הבנתם מה הוא מבקש?</p><div class="say prompt"><span class="body">תסביר לי מה אני מאשרת כאן, ומה קורה אם אסרב.</span><button class="copy" type="button">העתקה</button></div></div><div class="card"><h3>זה באוויר. ומה עכשיו?</h3><ul class="chk"><li><label><input type="checkbox" data-k="c_p2e"><span>פתחתי את הקישור מהטלפון, ברשת הסלולרית</span></label></li><li><label><input type="checkbox" data-k="c_p2f"><span>שלחתי לאדם אחד, שיגיד מה לא ברור</span></label></li></ul><p>צריך לשנות משהו? מבקשים, בודקים במחשב, ורק אז מאשרים. הקישור נשאר אותו קישור.</p><div class="say prompt"><span class="body">תעדכן את <em>[מה לשנות]</em>. קודם תראה לי במחשב, ואל תעלה לאוויר עד שאני מאשרת.</span><button class="copy" type="button">העתקה</button></div><div class="say prompt"><span class="body">תחזיר את האתר לגרסה הקודמת.</span><button class="copy" type="button">העתקה</button></div><p class="note"><b>וזוכרים:</b> כל מי שמקבל את הקישור יכול לפתוח אותו, וגם להעביר הלאה.</p></div><details><summary>רק הדף עצמו עולה, לא כל התיקייה</summary><p>הערות עבודה, גרסאות ישנות וקבצים של לקוחות נשארים במחשב. אם לא ברור מה עולה, שואלים: "תראה לי רשימה של כל קובץ שעומד לעלות".</p></details><details><summary>ואם אני מעדיפ/ה שירות אחר?</summary><p>אין בעיה. הפרומפט מבקש מ-<span class="ltr">Claude</span> להציע ולהסביר, ואתם מחליטים. התפקידים נשארים: מישהו שומר, מישהו מציג, ולפעמים מישהו זוכר.</p></details>
+</section>
+
+<section id="c-mem">
+  <span class="step">צעד קדימה · רשות</span>
+  <h2>כשהדף <span class="g">צריך לזכור</span></h2>
+  <p class="sub">דף באוויר לא זוכר כלום. אם אתם רוצים שמי שנכנס ישאיר משהו, למשל אישור של הצעה, ושזה יגיע אליכם, צריך מקום שישמור.</p>
+<div class="prompt"><span class="lbl">הפרומפט</span><span class="body">תוסיף ל<em>[שם הדף]</em> כפתור "אני מאשר/ת", עם שם מלא וטלפון.
+האישור צריך להישמר ולא להיעלם.
+רק אני רואה את האישורים, במסך נפרד עם כניסה.
+ליד הכפתור תכתוב למי הפרטים מגיעים, ולמה.
+כרגע נעבוד עם פרטים מומצאים בלבד.
+תשאל אותי מה חסר לך, ותציג תכנית לפני שאתה בונה.</span><button class="copy" type="button">העתקה</button></div><div class="card"><h3>ברגע שיש פרטים של אנשים: מי רואה מה?</h3><div class="rows"><div class="row"><b>מי שממלא</b><span>רואה רק את הדף, ויכול רק לשלוח. לא רואה מה אחרים שלחו.</span></div><div class="row"><b>אתם</b><span>נכנסים עם קוד או סיסמה, ורואים הכול.</span></div></div><div class="prompt"><span class="lbl">פרומפט ההרשאות</span><span class="body">תגדיר ב-Supabase הרשאות לכל טבלה (RLS): מי שממלא יכול רק לשלוח, ורק אני, אחרי כניסה, יכולה לראות מה נשלח. אחר כך תנסה לקרוא את הנתונים בלי להיכנס, ותראה לי שזה נחסם.</span><button class="copy" type="button">העתקה</button></div></div><div class="card"><h3>שלוש בדיקות לפני הלקוח הראשון</h3><ul class="chk"><li><label><input type="checkbox" data-k="c_m1"><span>פתחתי את המסך שלי בחלון גלישה בסתר, בלי להיכנס, ולא ראיתי כלום</span></label></li><li><label><input type="checkbox" data-k="c_m2"><span>שלחתי אישור מומצא מהטלפון, והוא הגיע למסך שלי</span></label></li><li><label><input type="checkbox" data-k="c_m3"><span>רעננתי ונכנסתי ממחשב אחר, והכול עדיין שם</span></label></li></ul><p class="note">רק אחרי ששלושתן עברו, מוחקים את הנתונים המומצאים ושולחים ללקוח הראשון.</p></div>
+</section>
+
+<section id="c-cost">
+  <span class="step">השאלה שתמיד מגיעה</span>
+  <h2>כמה זה עולה, <span class="g">ומתי מתחילים לשלם?</span></h2>
+  <p class="sub">לומדים ומתרגלים בחינם. לפני שלקוחות אמיתיים נכנסים, שואלים את <span class="ltr">Claude</span> מה צריך לשדרג ולמה.</p>
+<div class="rows"><div class="row"><b><span class="ltr">GitHub</span></b><span>ארון פרטי בחינם. מספיק לכל מה שראינו.</span></div><div class="row"><b><span class="ltr">Vercel</span></b><span>חבילת <span class="ltr">Hobby</span> בחינם, <b>לשימוש אישי ולא מסחרי.</b> לאתר של עסק: <span class="ltr">Pro</span>, החל מ-$20 לחודש.</span></div><div class="row"><b><span class="ltr">Supabase</span></b><span>עד 2 פרויקטים פעילים בחינם. פרויקט נעצר אחרי שבוע בלי שימוש, ואין גיבוי אוטומטי. <span class="ltr">Pro</span> החל מ-$25 לחודש.</span></div><div class="row"><b>דומיין</b><span>כתובת חינמית מ-<span class="ltr">Vercel</span>. כתובת משלכם עולה תשלום שנתי.</span></div></div><p class="note">לפי האתרים הרשמיים, דצמבר 2026. המחירים והתנאים משתנים, בודקים לפני שמשלמים.</p>
+</section>
+
+<section id="c-sched">
+  <span class="step pr">חלק 2 · רץ לבד</span>
+  <h2>משימה מתוזמנת: <span class="g">בקשה שחוזרת בזמן קבוע</span></h2>
+  <p class="sub">מעקב, סיכום, בדיקה, עדכון. כל מה שאתם מבקשים שוב ושוב באותה שעה יכול לרוץ בלי שתבקשו.</p>
+<div class="card"><h3>שלוש רמות, ושאלה אחת: איפה זה רץ?</h3><div class="rows"><div class="row"><b>בתוך השיחה</b><span>"תבדוק את זה כל 10 דקות". רץ כל עוד השיחה פתוחה.</span></div><div class="row"><b>במחשב שלכם</b><span>רואה את הקבצים, החיבורים והסקילים שלכם. <b>המחשב צריך להיות ער, והאפליקציה פתוחה.</b> מתחילים מכאן.</span></div><div class="row"><b>בענן</b><span>רץ גם כשהמחשב כבוי. לא רואה את הקבצים שבמחשב, אלא רק את מה שחיברתם. לכל היותר פעם בשעה.</span></div></div></div><div class="card tint"><p><b>הנוסחה:</b> בקשה שחוזרת + מקור מידע שכבר מחובר + שעה קבועה. לא מתזמנים משהו שעוד לא הצליח פעם אחת ידנית.</p></div><details><summary>צריכים רעיון? דוגמאות לפי תחום</summary><div class="rows"><div class="row"><b>ראיית חשבון</b><span>כל יום ראשון: מי עוד לא שלח מסמכים.</span></div><div class="row"><b>עריכת דין</b><span>כל בוקר: סיכום של הפגישות היום, ומה להכין לכל אחת.</span></div><div class="row"><b>עיצוב פנים</b><span>כל יום חמישי: טיוטת עדכון שבועי לכל לקוח, שמחכה לאישור.</span></div><div class="row"><b>עיצוב גרפי</b><span>כל יום ראשון: רשימת הצעות מחיר שעוד לא נענו.</span></div><div class="row"><b>יומיום</b><span>בראשון לכל חודש: סיכום ההוצאות של החודש שעבר.</span></div></div></details><div class="prompt"><span class="lbl">הפרומפט שלכם</span><span class="body" data-gen="sched"></span><button class="copy" type="button">העתקה</button></div><p class="note">או ידנית, בלשונית <span class="ltr">Code</span>: <span class="ltr">Scheduled → New task</span>, ומפעילים <span class="ltr">Only on this computer</span>.</p><div class="card"><h3>שלושה צעדים, תמיד</h3><ul class="chk"><li><label><input type="checkbox" data-k="c_t1"><span>הגדרתי משימה אחת</span></label></li><li><label><input type="checkbox" data-k="c_t2"><span>הרצתי אותה פעם אחת מיד, וראיתי אילו אישורים היא מבקשת</span></label></li><li><label><input type="checkbox" data-k="c_t3"><span>בדקתי את התוצאה, כמו כל תוצר אחר</span></label></li><li><label><input type="checkbox" data-k="c_t4"><span>המשימה מכינה טיוטה, ולא שולחת, מוחקת או משלמת</span></label></li></ul></div><div class="card"><h3>לפני שסומכים על זה</h3><div class="rows"><div class="row"><b>המחשב צריך להיות ער</b><span>מחשב ישן? הריצה מדולגת, ויש השלמה אחת כשהוא מתעורר.</span></div><div class="row"><b>בודקים שזה רץ</b><span>ברשימת המשימות רואים מתי רצה כל אחת. בשבוע הראשון בודקים כל ריצה.</span></div><div class="row"><b>זה צורך מהמכסה</b><span>כל ריצה נספרת, גם כשאתם לא ליד המחשב. פעם בשבוע עדיף על פעם בשעה.</span></div></div></div><details><summary>לא ליד המחשב? ענן, ו-<span class="ltr">Remote Control</span></summary><p><b>משימה בענן:</b> <span class="ltr">Scheduled → New task → Cloud</span>. רצה גם כשהמחשב כבוי, ועובדת רק עם החיבורים. זו עדיין גרסת ניסיון, והפרטים עשויים להשתנות.</p><p><b><span class="ltr">Remote Control</span>:</b> ממשיכים מהטלפון שיחה שרצה במחשב. כותבים <span class="ltr">/remote-control</span> בשיחה, ופותחים אותה באפליקציית <span class="ltr">Claude</span> בטלפון. הקבצים נשארים במחשב, ולכן הוא צריך להישאר דולק.</p></details>
+</section>
+
+<section id="c-quota">
+  <span class="step">חלק 3 · עובדים חכם</span>
+  <h2>שהמכסה <span class="g">תספיק לכל השבוע</span></h2>
+  <p class="sub">כל שיחה, כל קובץ וכל ריצה מתוזמנת צורכים מהמכסה של המנוי. כמה הרגלים פשוטים קובעים אם היא תספיק.</p>
+<div class="card"><h3>חלון הקונטקסט: הזיכרון של השיחה</h3><p>כל מה ש-<span class="ltr">Claude</span> "יודע" כרגע נמצא בחלון אחד: היסטוריית השיחה, הקבצים שנקראו, תוצאות של כלים וחיבורים, ההוראות הקבועות והסקילים. בכל הודעה הוא קורא מחדש את כל החלון, ולכן ההודעה החמישים עולה יותר מהראשונה.</p><div class="rows"><div class="row"><b><span class="ltr">/context</span></b><span>מראה מה תופס מקום עכשיו.</span></div><div class="row"><b><span class="ltr">/usage</span></b><span>מראה כמה נשאר: חלון הקונטקסט, מגבלת 5 השעות והמגבלה השבועית. אותם נתונים מופיעים גם ב-<span class="ltr">Settings → Usage</span>.</span></div><div class="row"><b><span class="ltr">/compact</span></b><span>מסכם את השיחה ומפנה מקום.</span></div></div><p class="note">המכסה אחת לכולם: הצ'אט, <span class="ltr">Code</span> ו-<span class="ltr">Duet</span> צורכים מאותו מקום.</p></div><div class="card"><h3>קובץ כבד? מקשרים, לא מצרפים</h3><p>קובץ שמצרפים לשיחה נכנס אליה כולו, ומכביד על כל הודעה שבאה אחריו. קובץ שמחכה בתיקייה או בדרייב המחובר זמין בכל שיחה, ואתם קובעים כמה ממנו נקרא.</p><div class="prompt"><span class="lbl">הפרומפט</span><span class="body">בתיקייה יש קובץ בשם <em>[שם הקובץ]</em>. אל תקרא את כולו. תמצא בו רק את <em>[החלק שצריך]</em>, ותסכם לי אותו.</span><button class="copy" type="button">העתקה</button></div></div><div class="card"><h3>שמונה הרגלים שחוסכים מכסה</h3><ul class="chk"><li><label><input type="checkbox" data-k="c_q1"><span>נושא חדש, שיחה חדשה</span></label></li><li><label><input type="checkbox" data-k="c_q2"><span>מתכננים לפני שבונים<small>תכנית מאושרת חוסכת סבבי תיקונים.</small></span></label></li><li><label><input type="checkbox" data-k="c_q3"><span>בקשה מדויקת<small>"תשפר את זה" שולח אותו לחפש בכל התיקייה.</small></span></label></li><li><label><input type="checkbox" data-k="c_q4"><span>כמה בקשות, הודעה אחת</span></label></li><li><label><input type="checkbox" data-k="c_q5"><span>מודל לפי המשימה<small>למשימה פשוטה בוחרים מודל קל יותר.</small></span></label></li><li><label><input type="checkbox" data-k="c_q6"><span>מנתקים חיבור שלא צריך כרגע</span></label></li><li><label><input type="checkbox" data-k="c_q7"><span>הוראות ארוכות הופכים לסקיל<small>סקיל נטען רק כשצריך אותו.</small></span></label></li><li><label><input type="checkbox" data-k="c_q8"><span>חזרתם אחרי הפסקה? סיכום לקובץ, ושיחה חדשה</span></label></li></ul><p class="note"><b>✗ מה לא:</b> לא חוסכים על בדיקות. בדיקה שדילגתם עליה תעלה יותר בתיקונים.</p></div><div class="card"><h3>השיחה התמלאה, ואני באמצע</h3><p>לא פותחים שיחה חדשה ומתחילים מאפס. מבקשים חפיפה, כמו עובד שמעביר משמרת.</p><div class="prompt"><span class="lbl">הפרומפט</span><span class="body">אני רוצה להמשיך את העבודה בשיחה חדשה, כי השיחה הזאת מתמלאת. תדריך אותי שלב אחרי שלב מה אני צריכה לעשות.</span><button class="copy" type="button">העתקה</button></div><div class="say prompt"><span class="body">תקרא את קובץ הסיכום, ותמשיך מאיפה שעצרנו.</span><button class="copy" type="button">העתקה</button></div><p class="note">צ'אט נגמר, קבצים נשארים.</p></div>
+</section>
+
+<section id="c-qa">
+  <span class="step">שאלות שעלו בקבוצה</span>
+  <h2>שלוש שאלות, <span class="g">ותשובה לכל אחת</span></h2>
+<details><summary>"לתוכנה שלי אין חיבור"</summary><p>לא לכל תוכנה יש. אם אפשר לייצא ממנה קובץ, שמים אותו בתיקייה, והסקיל ממשיך משם. צעד ידני אחד הוא לא כישלון.</p></details><details><summary>"איפה הדברים שלי?"</summary><p>מה שבתיקייה נשאר: קבצים, סקילים והוראות קבועות. מה שנאמר רק בשיחה, נשאר בשיחה. חשוב לכם? כותבים: "תשמור את זה כקובץ בתיקייה".</p></details><details open><summary>"סקירה מקיפה, בלי להאכיל בכפית"</summary><p>נותנים נושא ושאלות, ולא רשימת חשבונות. לרשתות חברתיות ולחלק מהסרטונים הוא לא נכנס: שם מדביקים לו את הטקסט או התמלול. בנושאי בריאות ותזונה, טענה בלי מקור לא נכנסת לסקירה.</p><div class="say prompt"><span class="body">אני רוצה סקירה שבועית על <em>[נושא]</em>. מה שמעניין אותי: <em>[שלוש שאלות]</em>.
+תציע לי אילו מקורות לבדוק ולמה, ותציג תכנית לפני שאתה מתחיל.
+לכל טענה תצרף מקור. תכתוב במפורש לאילו מקורות לא הצלחת להיכנס, ואל תשלים מהזיכרון.</span><button class="copy" type="button">העתקה</button></div><p></p></details>
+</section>
+
+<section id="c-words">
+  <span class="step">לחזור אליו</span>
+  <h2>המילון <span class="g">של מפגש 3</span></h2>
+<div class="rows"><div class="row"><b>לוקאלי</b><span>קובץ שנמצא רק במחשב שלכם.</span></div><div class="row"><b>באוויר</b><span>דף שחי באינטרנט, ונפתח מכל מכשיר עם הכתובת.</span></div><div class="row"><b><span class="ltr">GitHub</span></b><span>הארון. שומר את הקבצים ואת כל הגרסאות שלהם.</span></div><div class="row"><b><span class="ltr">Private</span></b><span>מאגר פרטי. רק אתם רואים את הקבצים.</span></div><div class="row"><b><span class="ltr">Vercel</span></b><span>חלון הראווה. מציג את הדף בכתובת אמיתית.</span></div><div class="row"><b><span class="ltr">Supabase</span></b><span>הפנקס. שומר את מה שאנשים ממלאים.</span></div><div class="row"><b><span class="ltr">RLS</span></b><span>הכללים שקובעים מי רואה איזו שורה. בלעדיהם, הטבלה עלולה להיות פתוחה גם לזרים.</span></div><div class="row"><b>דומיין</b><span>כתובת משלכם, שמשלמים עליה פעם בשנה.</span></div><div class="row"><b>משימה מתוזמנת</b><span>בקשה ש-<span class="ltr">Claude</span> מריץ לבד, בזמן שקבעתם.</span></div><div class="row"><b>חלון הקונטקסט</b><span>הזיכרון של השיחה הנוכחית. כל דבר תופס בו מקום.</span></div><div class="row"><b><span class="ltr">Remote Control</span></b><span>ממשיכים מהטלפון שיחה שרצה במחשב שלכם.</span></div></div>
+</section>
+
+<section id="c-mistakes">
+  <span class="step">רגע לפני שנפרדים</span>
+  <h2>שש טעויות <span class="g">שלא כדאי לעשות</span></h2>
+<div class="rows"><div class="row"><b>מפתח סודי בתוך הדף</b><span>כל גולש יכול לראות אותו. המפתח הסודי נשאר מחוץ לקבצים שעולים.</span></div><div class="row"><b>ארון פתוח לכולם</b><span>ב-<span class="ltr">GitHub</span>, <span class="ltr">Public</span> אומר שכולם רואים את הקבצים. בוחרים <span class="ltr">Private</span>.</span></div><div class="row"><b>פרטי לקוחות בגרסת ניסיון</b><span>נתונים מומצאים, עד שכל הבדיקות עוברות.</span></div><div class="row"><b>שינוי ישר באוויר</b><span>לקוח עלול להיכנס באמצע. קודם במחשב, אחר כך מעלים.</span></div><div class="row"><b>שינוי בנתונים בלי גיבוי</b><span>קבצים חוזרים מ-<span class="ltr">GitHub</span>. נתונים לא. קודם מייצאים עותק.</span></div><div class="row"><b>טופס בלי הסבר</b><span>אנשים צריכים לדעת מי מקבל את הפרטים ולמה. מוסיפים מדיניות פרטיות.</span></div></div>
+</section>
+
+<section id="c-check">
+  <span class="step">לפני שנפרדים</span>
+  <h2>איך יודעים <span class="g">שעשיתם נכון?</span></h2>
+<div class="card"><ul class="chk"><li><label><input type="checkbox" data-k="c_k1"><span>יש לי קישור שנפתח מהטלפון, ואין בו שום פרט שלא רציתי לחשוף</span></label></li><li><label><input type="checkbox" data-k="c_k2"><span>משימה אחת רצה לבד לפחות פעם אחת, ובדקתי את התוצאה</span></label></li><li><label><input type="checkbox" data-k="c_k3"><span>בדשבורד יש לפחות נתון אחד שמגיע ממקור אמיתי</span></label></li></ul></div>
+</section>
+
+<section id="c-home">
+  <span class="step pr">עד המפגש הבא · 29.12</span>
+  <h2>שיעורי <span class="g">הבית</span></h2>
+  <p class="sub">התהליך שלכם יוצא החוצה, ורץ לבד. מגישים בקבוצת הוואטסאפ שלושה דברים.</p>
+<div class="card"><h3>1 · מעלים לאוויר</h3><p>לוקחים תוצר שכבר בניתם, ומעלים אותו עם <span class="ltr">GitHub</span> ו-<span class="ltr">Vercel</span>, בעזרת הפרומפט מתרגול 2. נתונים מומצאים בלבד.</p><ul class="chk"><li><label><input type="checkbox" data-k="c_h1"><span>הדף באוויר, ופתחתי אותו מהטלפון</span></label></li><li><label><input type="checkbox" data-k="c_h2"><span>שלחתי את הקישור בקבוצה</span></label></li></ul></div><div class="card"><h3>2 · מתזמנים</h3><p>בקשה אחת שחוזרת אצלכם בזמן קבוע. אפשר גם כזאת שמפעילה את הסקיל או מעדכנת את הדשבורד.</p><ul class="chk"><li><label><input type="checkbox" data-k="c_h3"><span>המשימה רצה פעם אחת, ובדקתי את התוצאה</span></label></li><li><label><input type="checkbox" data-k="c_h4"><span>שלחתי בקבוצה צילום של ריצה אחת</span></label></li></ul></div><div class="card"><h3>3 · מחברים למקור אמיתי</h3><p>נתון אחד לפחות בדשבורד שמגיע מחיבור או מקובץ אמיתי.</p><label class="f">איפה נתקעתי<textarea data-g="hstuck" style="min-height:80px" placeholder="משפט אחד: מה לא הלך, ואיפה עצרתי"></textarea></label><p class="note" style="margin-top:14px"><b>לפני שמשתפים צילום של הדשבורד:</b> גרסה עם נתוני דוגמה, בלי פרטים של לקוחות.</p><ul class="chk"><li><label><input type="checkbox" data-k="c_h5"><span>שלחתי בקבוצה, עם משפט על איפה נתקעתי</span></label></li></ul></div><div class="card tint"><p><b>לא הצלחתם?</b> שולחים צילום מסך של המקום שבו נעצרתם. גם זו הגשה, ומשם אני עוזרת.</p></div><div class="card locked"><h3>מפגש 4 · 29.12</h3><p>הפרק הזה ייפתח כאן לקראת המפגש.</p></div>
 </section>
 
 </div>
@@ -709,6 +833,12 @@ footer{margin-top:60px;text-align:center;color:var(--muted);font-size:15px}
     var e2=document.getElementById('s2');if(e2)e2.remove();var t2=document.querySelector('.toc[data-s="2"]');if(t2)t2.remove();
     boxes=boxes.filter(function(b){return document.contains(b)});
     if(OPEN2-now<2e9)setTimeout(function(){location.reload()},OPEN2-now+1500)}
+  var OPEN3=Date.parse('2026-12-22T10:00:00+02:00'), open3=open2&&now>=OPEN3;
+  if(!open3){var b3=document.getElementById('s3btn'),d3=document.createElement('div');d3.innerHTML='מפגש 3<small>22.12 · ייפתח בהמשך</small>';b3.replaceWith(d3);
+    var e3=document.getElementById('s3');if(e3)e3.remove();var t3=document.querySelector('.toc[data-s="3"]');if(t3)t3.remove();
+    boxes=boxes.filter(function(b){return document.contains(b)});
+    if(OPEN3-now>0&&OPEN3-now<2e9)setTimeout(function(){location.reload()},OPEN3-now+1500)}
+  else{var l3=document.getElementById('s3lock');if(l3)l3.remove();if(!st.seen3){st.seen3=1;st.sess='3';save()}}
   function sess(n,scroll,keep){cur=String(n);
     document.querySelectorAll('.sx').forEach(function(x){x.hidden=x.id!=='s'+cur});
     document.querySelectorAll('.toc').forEach(function(x){x.hidden=x.dataset.s!==cur});
@@ -716,7 +846,7 @@ footer{margin-top:60px;text-align:center;color:var(--muted);font-size:15px}
     if(keep){st.sess=cur;save()}prog();if(scroll)document.querySelector('.sess').scrollIntoView()}
   document.querySelectorAll('.sess button').forEach(function(b){b.addEventListener('click',function(){sess(b.dataset.s,true,true)})});
   var h=location.hash.slice(1),t=h&&document.getElementById(h),hs=t&&t.closest('.sx');
-  sess(!open2?'1':hs?hs.id.slice(1):(st.sess||'2'));if(t&&hs)setTimeout(function(){t.scrollIntoView()},0);
+  sess(!open2?'1':hs?hs.id.slice(1):(st.sess||(open3?'3':'2')));if(t&&hs)setTimeout(function(){t.scrollIntoView()},0);
   boxes.forEach(function(b){if(st['k_'+b.dataset.k])b.checked=true;
     b.addEventListener('change',function(){st['k_'+b.dataset.k]=b.checked;save();prog()})});
   prog();
@@ -729,6 +859,8 @@ footer{margin-top:60px;text-align:center;color:var(--muted);font-size:15px}
     connect:function(){return 'אני עובד/ת עם '+v('csys','שם המערכת')+', ואני רוצה שתוכל לראות ממנה '+v('cinfo','איזה מידע')+'. רק קריאה, בלי לשנות שם שום דבר.\nתגיד לי אילו דרכים יש לתת לך גישה ולמה, ואז תדריך אותי צעד-צעד. תעצור בכל שלב שדורש ממני פעולה, ותסביר לי מה אני עושה ולמה.'},
     dash:function(){var src=(st.g_dsrc||'').trim();return 'אני רוצה דשבורד בעמוד אחד, בעברית ומימין לשמאל. זו הרשימה של מה שאני רוצה לראות בו:\n'+v('hw2','הרשימה שלכם')+'\n'+(src?'את הנתונים תביא מ: '+esc(src)+'. רק קריאה, בלי לשנות שום דבר במערכת. מה שאין לו מקור: נתוני דוגמה, מסומנים כדוגמה.':'אין לי עדיין מקור נתונים. תשתמש בנתוני דוגמה, ותסמן אותם בבירור כדוגמה.')+'\nהמספרים למעלה, הגרפים באמצע, ומה שדורש טיפול למטה. ליד כל נתון תכתוב מאיפה הוא הגיע ומתי עודכן.\nלפני שאתה בונה, תשאל אותי כל מה שאתה צריך, ואז תציג לי תכנית.'}
   };
+  gen.golive=function(){return 'אני רוצה להעלות לאוויר את '+v('gpage','שם הדף')+'. רק אותו: שאר הקבצים בתיקייה הם קבצי עבודה, ולא עולים.\nמה שחשוב לי:\n• שהקבצים יישמרו במקום פרטי, שאפשר לחזור ממנו לגרסה קודמת\n• שתהיה כתובת שאפשר לשלוח ללקוח. כתובת חינמית מספיקה לי כרגע\n• <em>[אם צריך לזכור: שמה שאנשים ממלאים יישמר, ושרק אני אראה את זה]</em>\nתגיד לי אילו שירותים צריך בשביל זה, למה כל אחד, וכמה זה עולה לעסק קטן. תבדוק בדפים הרשמיים, ותגיד לי מה לא הצלחת לאשר.\nאל תתחיל לפני שאישרתי. אחר כך תדריך אותי צעד-צעד. חשבונות, סיסמאות, הרשאות ותשלומים אני עושה בעצמי: תעצור בכל שלב שדורש ממני פעולה, ותסביר לי מה אני עושה ולמה.'};
+  gen.sched=function(){return 'תגדיר משימה מתוזמנת במחשב שלי, '+v('swhen','מתי: למשל כל בוקר ב-08:00')+':\n'+v('srep','מה לעשות: למשל לבדוק במייל אילו הצעות מחיר שלחתי ועוד לא קיבלו תשובה אחרי שלושה ימים, ולהכין לכל אחת טיוטת תזכורת')+'\nאת התוצאה תשמור כקובץ בתיקייה הזאת.\nאם חסר לך נתון, תכתוב שהוא חסר ואל תנחש. אל תשלח כלום לאף אחד: טיוטות בלבד.\nלפני שאתה מגדיר, תגיד לי אילו אישורים המשימה תצטרך.'};
   function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
   function v(k,ph){var x=(st['g_'+k]||'').trim();return x?esc(x):'<em>['+ph+']</em>'}
   function render(){
