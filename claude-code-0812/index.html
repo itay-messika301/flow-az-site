@@ -131,6 +131,19 @@ footer{margin-top:60px;text-align:center;color:var(--muted);font-size:15px}
   .prompt .body{font-size:17px}
 }
 @media print{.bar,.copy{display:none}.card,.prompt,.row{break-inside:avoid}body{background:#fff}}
+
+.stairs{display:flex;align-items:flex-end;gap:8px;margin-top:14px}
+.stairs>div{flex:1;min-width:0;height:var(--h);border-radius:16px 16px 8px 8px;color:#fff;padding:14px 6px 10px;text-align:center;position:relative;display:flex;flex-direction:column;align-items:center}
+.stairs b{position:absolute;top:-12px;right:8px;width:28px;height:28px;line-height:28px;border-radius:50%;background:#fff;color:var(--navy);font-size:15px;font-weight:900;box-shadow:0 3px 8px rgba(12,47,87,.25)}
+.stairs i{font-style:normal;font-size:26px;line-height:1.1}.stairs strong{font-size:16px;font-weight:900}.stairs span{font-size:13px;line-height:1.3;margin-top:4px;color:#E3F0FD}
+.dtree{margin-top:12px}.dq{display:flex;align-items:center;gap:10px}
+.dq .q{flex:1;background:var(--tint);border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-weight:800;color:var(--navy)}
+.dq .q.start{background:var(--navy);border-color:var(--navy);color:#fff}
+.dq em{font-style:normal;font-weight:900;color:var(--blue);white-space:nowrap}
+.dq .res{background:var(--blue);color:#fff;border-radius:999px;padding:9px 16px;font-weight:900;white-space:nowrap}
+.dn{text-align:center;color:var(--blue);font-weight:900;font-size:20px;line-height:1.3;padding-left:45%}
+@media(max-width:640px){.stairs{flex-direction:column;align-items:stretch;gap:6px}.stairs>div{height:auto;flex-direction:row;gap:8px;border-radius:14px;padding:10px 12px;text-align:right;flex-wrap:wrap}.stairs b{position:static;flex:none}.stairs span{flex-basis:100%;margin:0 36px 0 0}
+.dq{flex-wrap:wrap}.dq .q{flex-basis:100%}.dq em{margin-right:auto}.dn{padding-left:0}}
 </style>
 </head>
 <body>
@@ -151,7 +164,7 @@ footer{margin-top:60px;text-align:center;color:var(--muted);font-size:15px}
   <button type="button" data-s="1">מפגש 1<small>8.12 · כל הבסיס</small></button>
   <button type="button" data-s="2" id="s2btn">מפגש 2<small>15.12 · סקיל, גישה ודשבורד</small></button>
   <button type="button" data-s="3" id="s3btn">מפגש 3<small>22.12 · לאוויר, ורץ לבד</small></button>
-  <div>מפגש 4<small>29.12 · ייפתח בהמשך</small></div>
+  <button type="button" data-s="4" id="s4btn">מפגש 4<small>29.12 · הכול מתחבר</small></button>
 </div>
 
 <div class="bar">
@@ -164,6 +177,9 @@ footer{margin-top:60px;text-align:center;color:var(--muted);font-size:15px}
   </nav>
   <nav class="toc" data-s="3" aria-label="תוכן העניינים, מפגש 3" hidden>
     <a href="#c-ready">מוכנים?</a><a href="#c-local">לוקאלי ובאוויר</a><a href="#c-share">שיתוף מתוך Claude</a><a href="#c-steps">שישה צעדים</a><a href="#c-p1">תרגול 1</a><a href="#c-p2">תרגול 2</a><a href="#c-mem">זיכרון</a><a href="#c-cost">עלויות</a><a href="#c-sched">תזמון</a><a href="#c-quota">מכסה</a><a href="#c-qa">שאלות</a><a href="#c-words">מילון</a><a href="#c-mistakes">טעויות</a><a href="#c-check">עשיתי נכון?</a><a href="#c-home">שיעורי בית</a>
+  </nav>
+  <nav class="toc" data-s="4" aria-label="תוכן העניינים, מפגש 4" hidden>
+    <a href="#d-map">המפה</a><a href="#d-cases">מה צריך כאן?</a><a href="#d-flow">תהליך שלם</a><a href="#d-duet">Claude Duet</a><a href="#d-fail">דפוסי כישלון</a><a href="#d-keep">אחרי הקורס</a><a href="#d-next">התהליך הבא שלי</a>
   </nav>
 </div>
 
@@ -796,7 +812,88 @@ footer{margin-top:60px;text-align:center;color:var(--muted);font-size:15px}
   <span class="step pr">עד המפגש הבא · 29.12</span>
   <h2>שיעורי <span class="g">הבית</span></h2>
   <p class="sub">התהליך שלכם יוצא החוצה, ורץ לבד. מגישים בקבוצת הוואטסאפ שלושה דברים.</p>
-<div class="card"><h3>1 · מעלים לאוויר</h3><p>לוקחים תוצר שכבר בניתם, ומעלים אותו עם <span class="ltr">GitHub</span> ו-<span class="ltr">Vercel</span>, בעזרת הפרומפט מתרגול 2. נתונים מומצאים בלבד.</p><ul class="chk"><li><label><input type="checkbox" data-k="c_h1"><span>הדף באוויר, ופתחתי אותו מהטלפון</span></label></li><li><label><input type="checkbox" data-k="c_h2"><span>שלחתי את הקישור בקבוצה</span></label></li></ul></div><div class="card"><h3>2 · מתזמנים</h3><p>בקשה אחת שחוזרת אצלכם בזמן קבוע. אפשר גם כזאת שמפעילה את הסקיל או מעדכנת את הדשבורד.</p><ul class="chk"><li><label><input type="checkbox" data-k="c_h3"><span>המשימה רצה פעם אחת, ובדקתי את התוצאה</span></label></li><li><label><input type="checkbox" data-k="c_h4"><span>שלחתי בקבוצה צילום של ריצה אחת</span></label></li></ul></div><div class="card"><h3>3 · מחברים למקור אמיתי</h3><p>נתון אחד לפחות בדשבורד שמגיע מחיבור או מקובץ אמיתי.</p><label class="f">איפה נתקעתי<textarea data-g="hstuck" style="min-height:80px" placeholder="משפט אחד: מה לא הלך, ואיפה עצרתי"></textarea></label><p class="note" style="margin-top:14px"><b>לפני שמשתפים צילום של הדשבורד:</b> גרסה עם נתוני דוגמה, בלי פרטים של לקוחות.</p><ul class="chk"><li><label><input type="checkbox" data-k="c_h5"><span>שלחתי בקבוצה, עם משפט על איפה נתקעתי</span></label></li></ul></div><div class="card tint"><p><b>לא הצלחתם?</b> שולחים צילום מסך של המקום שבו נעצרתם. גם זו הגשה, ומשם אני עוזרת.</p></div><div class="card locked"><h3>מפגש 4 · 29.12</h3><p>הפרק הזה ייפתח כאן לקראת המפגש.</p></div>
+<div class="card"><h3>1 · מעלים לאוויר</h3><p>לוקחים תוצר שכבר בניתם, ומעלים אותו עם <span class="ltr">GitHub</span> ו-<span class="ltr">Vercel</span>, בעזרת הפרומפט מתרגול 2. נתונים מומצאים בלבד.</p><ul class="chk"><li><label><input type="checkbox" data-k="c_h1"><span>הדף באוויר, ופתחתי אותו מהטלפון</span></label></li><li><label><input type="checkbox" data-k="c_h2"><span>שלחתי את הקישור בקבוצה</span></label></li></ul></div><div class="card"><h3>2 · מתזמנים</h3><p>בקשה אחת שחוזרת אצלכם בזמן קבוע. אפשר גם כזאת שמפעילה את הסקיל או מעדכנת את הדשבורד.</p><ul class="chk"><li><label><input type="checkbox" data-k="c_h3"><span>המשימה רצה פעם אחת, ובדקתי את התוצאה</span></label></li><li><label><input type="checkbox" data-k="c_h4"><span>שלחתי בקבוצה צילום של ריצה אחת</span></label></li></ul></div><div class="card"><h3>3 · מחברים למקור אמיתי</h3><p>נתון אחד לפחות בדשבורד שמגיע מחיבור או מקובץ אמיתי.</p><label class="f">איפה נתקעתי<textarea data-g="hstuck" style="min-height:80px" placeholder="משפט אחד: מה לא הלך, ואיפה עצרתי"></textarea></label><p class="note" style="margin-top:14px"><b>לפני שמשתפים צילום של הדשבורד:</b> גרסה עם נתוני דוגמה, בלי פרטים של לקוחות.</p><ul class="chk"><li><label><input type="checkbox" data-k="c_h5"><span>שלחתי בקבוצה, עם משפט על איפה נתקעתי</span></label></li></ul></div><div class="card tint"><p><b>לא הצלחתם?</b> שולחים צילום מסך של המקום שבו נעצרתם. גם זו הגשה, ומשם אני עוזרת.</p></div><div class="card locked" id="s4lock"><h3>מפגש 4 · 29.12</h3><p>הפרק הזה ייפתח כאן לקראת המפגש.</p></div>
+</section>
+
+</div>
+
+<div class="sx" id="s4" hidden>
+
+<section id="d-map">
+  <span class="step">חלק א · המפה</span>
+  <h2>המפה: <span class="g">שש קומות</span>, כל אחת נשענת על הקודמת</h2>
+  <p class="sub">שישה דברים למדנו בשלושה מפגשים. כל קומה נבנית על זו שלפניה.</p>
+<div class="stairs"><div style="--h:118px;background:#0C2F57"><b>1</b><i>💬</i><strong>בקשה רגילה</strong><span>מתארים מה רוצים, ומקבלים תכנית</span></div><div style="--h:144px;background:#124784"><b>2</b><i>📌</i><strong>הוראות קבועות</strong><span>מי אני, ואיך אני עובדת</span></div><div style="--h:170px;background:#165EA8"><b>3</b><i>📚</i><strong>סקיל</strong><span>מתכון לתהליך שחוזר</span></div><div style="--h:196px;background:#1A72C8"><b>4</b><i>🔌</i><strong>חיבור</strong><span>קורא מהיומן, מהמייל ומהקבצים</span></div><div style="--h:222px;background:#2F86DA"><b>5</b><i>⏰</i><strong>תזמון</strong><span>רץ בלי שביקשתי</span></div><div style="--h:248px;background:#4698EA"><b>6</b><i>🌍</i><strong>באוויר</strong><span>קישור שכל אחד יכול לפתוח</span></div></div>
+<h3 style="margin-top:26px">עץ ההחלטה: משימה חדשה? חמש שאלות, לפי הסדר</h3>
+<p class="sub">"כן" מוסיף שכבה. "לא" מדלג עליה, וממשיכים לשאלה הבאה.</p>
+<div class="dtree"><div class="dq"><div class="q start">משימה חדשה</div><em>תמיד ←</em><div class="res">💬 בקשה רגילה</div></div><div class="dn">↓</div><div class="dq"><div class="q">זה נכון לכל משימה שלי?</div><em>כן ←</em><div class="res">+ 📌 הוראות קבועות</div></div><div class="dn">↓</div><div class="dq"><div class="q">זה חוזר, ויש לי דרך קבועה לעשות את זה?</div><em>כן ←</em><div class="res">+ 📚 סקיל</div></div><div class="dn">↓</div><div class="dq"><div class="q">המידע נמצא במערכת אחרת?</div><em>כן ←</em><div class="res">+ 🔌 חיבור</div></div><div class="dn">↓</div><div class="dq"><div class="q">זה חוזר בזמן קבוע?</div><em>כן ←</em><div class="res">+ ⏰ תזמון</div></div><div class="dn">↓</div><div class="dq"><div class="q">מישהו אחר צריך לפתוח את זה?</div><em>כן ←</em><div class="res">+ 🌍 באוויר</div></div></div>
+<div class="card tint"><p><b><span style="color:#D92D20">✗</span> מה לא עושים:</b> לא מוסיפים שכבה לפני שהבקשה הרגילה הצליחה פעם אחת. בוחרים תמיד את השכבה הנמוכה ביותר שפותרת את הבעיה.</p></div><div class="card"><h3>דף השיטה</h3><p>המפה, ארבעת הצעדים ושני הפרומפטים, בעמוד אחד להדפסה.</p><p><a href="method.html" target="_blank" style="font-weight:700;color:var(--blue)">לפתיחת דף השיטה ←</a></p></div>
+</section>
+
+<section id="d-cases">
+  <span class="step">חלק א · מקרים ותגובות</span>
+  <h2>שמונה מקרים, <span class="g">והתשובה לכל אחד</span></h2>
+  <p class="sub">קוראים את המקרה, מחליטים איזו שכבה, ורק אז פותחים את התשובה.</p>
+<details><summary>רואת חשבון: "בכל פעם שאני מבקשת מייל ללקוח, אני מתקנת את אותו דבר: בלי 'שלום רב', ולחתום בשם המשרד."</summary><p><b>הוראות קבועות (2).</b> זה נכון לכל מייל ולכל משימה. מבקשים: "תוסיף את זה להוראות הקבועות".</p></details><details><summary>עורך דין: "מחר יש לי פגישה חד-פעמית עם לקוח, ולקראתה אני צריך סיכום של חוזה אחד בן 40 עמודים. זה לא משהו שאני עושה בדרך כלל."</summary><p><b>בקשה רגילה (1).</b> זה קורה פעם אחת. שמים את הקובץ בתיקייה ומבקשים. מה שעושים פעם אחת הוא לא סקיל.</p></details><details><summary>מעצבת פנים: "לכל לקוח חדש אני מכינה הצעת מחיר באותו מבנה, עם המחירון שלי ואותם סעיפים."</summary><p><b>סקיל (3).</b> זה חוזר, ויש לה דרך קבועה לעשות את זה. המבנה, המחירון והתיקונים נשמרים פעם אחת.</p></details><details><summary>מעצב גרפי: "אני רוצה שלקוחות יוכלו לראות את תיק העבודות שלי מהטלפון."</summary><p><b>באוויר (6).</b> מספיקים ארון וחלון ראווה (<span class="ltr">GitHub</span> ו-<span class="ltr">Vercel</span>). אין מה לזכור, ולכן לא צריך פנקס.</p></details><details><summary>רואה חשבון: "אני רוצה לראות בדשבורד את הפגישות של השבוע, ישר מהיומן."</summary><p><b>חיבור (4).</b> מחברים את היומן פעם אחת, בהרשאת קריאה בלבד, והדשבורד קורא ממנו.</p></details><details><summary>עורכת דין: "כל יום ראשון בבוקר אני עוברת על התיקים ובודקת מי עוד לא שלח מסמכים."</summary><p><b>תזמון, וגם חיבור (5 ו-4).</b> זה חוזר בזמן קבוע, והמידע נמצא במייל או בקובץ. קודם מוודאים שהבקשה עובדת ידנית, ורק אז מתזמנים.</p></details><details><summary>יומיום: "ביקשתי תכנון ארוחות לשבוע, ויצא מצוין. לבנות מזה סקיל?"</summary><p><b>עדיין לא (1).</b> מבקשים "תשמור את זה כקובץ בתיקייה". אם תבקשו שוב בשבוע הבא ותתקנו את אותם דברים, זה הסימן לסקיל.</p></details><details><summary>מעצבת פנים: "אני פותחת סדנה, ורוצה טופס הרשמה: אנשים ממלאים, ואני רואה מי נרשם."</summary><p><b>באוויר, והפעם עם פנקס (6).</b> הדף צריך לזכור מה אנשים מילאו, ולכן צריך גם <span class="ltr">Supabase</span>. ברגע שיש פרטים של אנשים: מגדירים מי רואה מה, ובודקים.</p></details><div class="card tint"><p><b>המילה שמכריעה:</b> "פעם אחת", "בכל פעם", "כל יום ראשון", "לקוחות יראו". מקשיבים לה, והיא מצביעה על השכבה.</p></div>
+</section>
+
+<section id="d-flow">
+  <span class="step pr">חלק ב · תהליך שלם</span>
+  <h2>מזמינים לאירוע: <span class="g">חמש תחנות</span></h2>
+  <p class="sub">במפגש בניתי הזמנה לאירוע עם אישורי הגעה. אותו מבנה עובד להרשמה לסדנה, לשאלון ללקוח חדש ולדף "דברו איתי": מחליפים את הטופס, והסדר נשאר. עובדים עם פרטים מומצאים עד שכל הבדיקות עוברות.</p>
+<div class="card"><label class="f">התהליך שלי<input data-g="nproc" placeholder="למשל: הזמנה לאירוע, הרשמה לסדנה, קליטת לקוח חדש"></label><label class="f">מה ממלאים בטופס<textarea data-g="nq" style="min-height:90px" placeholder="למשל:&#10;שם פרטי&#10;מגיע או לא מגיע&#10;משפט אחד שחשוב לי לדעת"></textarea></label><p class="note">הפרומפט הראשון מתמלא ממה שכתבתם.</p></div><div class="card"><h3>1 · תכנית ובנייה</h3><div class="prompt"><span class="lbl">הפרומפט שלכם</span><span class="body" data-gen="intake"></span><button class="copy" type="button">העתקה</button></div><ul class="chk"><li><label><input type="checkbox" data-k="d_f1"><span>הוא שאל שאלות, ואישרתי תכנית</span></label></li><li><label><input type="checkbox" data-k="d_f2"><span>בדקתי את הדף במחשב, גם ברוחב של טלפון</span></label></li></ul></div><div class="card"><h3>2 · סקיל</h3><div class="prompt"><span class="lbl">הפרומפט</span><span class="body">בוא נבנה סקיל ל<em>[התהליך שלכם]</em>.
+ממה שאנשים מילאו הוא מכין שלושה דברים: הודעה ראשונה, הודעת תזכורת למי שלא ענה, וסיכום מצב: מי ענה, מי לא, ומה חסר.
+אני מצרפת דוגמה להודעה שאני מרוצה ממנה. תנתח את המבנה והטון.
+בתיאור תכתוב מתי להשתמש בו.
+אם חסרה תשובה, תכתוב שהיא חסרה, ואל תשלים מהראש.
+לפני שאתה כותב את הסקיל, תשאל אותי את כל השאלות.</span><button class="copy" type="button">העתקה</button></div><ul class="chk"><li><label><input type="checkbox" data-k="d_f3"><span>בשיחה חדשה, הסקיל עובד בבקשה של משפט אחד</span></label></li></ul></div><div class="card"><h3>3 · חיבור</h3><div class="prompt"><span class="lbl">הפרומפט</span><span class="body">תבדוק ביומן שלי, ותציע שלושה מועדים פנויים ל<em>[האירוע או הפגישה]</em>, בשבועיים הקרובים, בין <em>[שעה]</em> ל<em>[שעה]</em>.
+אחרי שאבחר, תעדכן את המועד בדף, ותשתמש בסקיל כדי להכין את ההודעה הראשונה.
+רק קריאה מהיומן. אל תקבע אירוע ואל תשלח הודעה: טיוטה בלבד, שאני מאשרת.</span><button class="copy" type="button">העתקה</button></div><ul class="chk"><li><label><input type="checkbox" data-k="d_f4"><span>בדקתי מועד אחד מול היומן עצמו</span></label></li></ul><p class="note"><b>✗ מה לא:</b> לא נותנים הרשאת כתיבה בשביל קריאה.</p></div><div class="card"><h3>4 · באוויר</h3><div class="prompt"><span class="lbl">הפרומפט</span><span class="body">אני רוצה להעלות לאוויר את <em>[שם הדף]</em>. רק אותו: שאר הקבצים בתיקייה הם קבצי עבודה, ולא עולים.
+מה שחשוב לי:
+• שהקבצים יישמרו במקום פרטי, שאפשר לחזור ממנו לגרסה קודמת
+• שתהיה כתובת שאפשר לשלוח בוואטסאפ
+• שמה שאנשים ממלאים יישמר, ושרק אני אראה את זה, אחרי כניסה
+תגיד לי אילו שירותים צריך, למה כל אחד, וכמה זה עולה.
+אל תתחיל לפני שאישרתי. אחר כך תדריך אותי צעד-צעד, ותעצור בכל שלב שדורש ממני פעולה.</span><button class="copy" type="button">העתקה</button></div><ul class="chk"><li><label><input type="checkbox" data-k="d_f5"><span>פתחתי את הקישור מהטלפון, ומילאתי תשובה מומצאת</span></label></li><li><label><input type="checkbox" data-k="d_f6"><span>ניסיתי לראות את התשובות בלי להיכנס, וזה נחסם</span></label></li></ul></div><div class="card"><h3>5 · תזמון</h3><div class="prompt"><span class="lbl">הפרומפט</span><span class="body">תגדיר משימה מתוזמנת במחשב שלי, בכל בוקר ב-08:00:
+1. תבדוק מי מילא את הטופס מאז אתמול.
+2. תפעיל את הסקיל, ותשמור בתיקייה סיכום מצב: מי ענה, ומי מהרשימה שלי עוד לא.
+3. למי שלא ענה כבר שלושה ימים, תכין טיוטת תזכורת.
+אם חסר לך נתון, תכתוב שהוא חסר, ואל תנחש.
+אל תשלח כלום לאף אחד: טיוטות בלבד.
+לפני שאתה מגדיר, תגיד לי אילו אישורים המשימה תצטרך.</span><button class="copy" type="button">העתקה</button></div><ul class="chk"><li><label><input type="checkbox" data-k="d_f7"><span>הרצתי את המשימה פעם אחת מיד, ובדקתי את התוצאה</span></label></li></ul><p class="note">המחשב צריך להיות ער והאפליקציה פתוחה, וכל ריצה צורכת מהמכסה.</p></div>
+</section>
+
+<section id="d-duet">
+  <span class="step">ומה הלאה · <span class="ltr">Claude Duet</span></span>
+  <h2><span class="ltr">Duet</span> עושה סידורים. <span class="g"><span class="ltr">Code</span> בונה כלים</span></h2>
+  <p class="sub">כותבים לו כמו לאדם, והוא עובד באפליקציות שחיברתם. אותו חשבון, ולכן הזיכרון, הסקילים והחיבורים שלכם עוברים איתכם.</p>
+<div class="rows"><div class="row"><b>איפה פותחים</b><span>באפליקציה לאייפון, לאנדרואיד ולמק, או בדפדפן. נכנסים עם חשבון ה-<span class="ltr">Claude</span> שלכם. עובד גם בעברית.</span></div><div class="row"><b>איפה הוא עובד</b><span>במחשב משלו בענן, ולכן הוא ממשיך גם אחרי שסגרתם את האפליקציה. את הקבצים שבמחשב שלכם הוא לא רואה, חוץ ממה שצירפתם.</span></div><div class="row"><b>מה הוא עושה לבד</b><span>תקציר בוקר, מעקב אחרי שיחות שנשארו בלי תשובה, ושגרות בזמן קבוע.</span></div><div class="row"><b>לפני פעולה חשובה</b><span>מציג מה הוא עומד לעשות, ומחכה לאישור. גם הוא טועה: קוראים כל טיוטה לפני שמאשרים.</span></div><div class="row"><b>כמה זה עולה</b><span>כלול במנויי <span class="ltr">Pro, Max, Ultra</span> ו-<span class="ltr">Team</span>, בלי תוספת תשלום. צורך מאותה מכסה, והעבודה שהוא עושה לבד נספרת במכסה השבועית.</span></div></div><div class="card"><h3>שלוש בקשות לנסות</h3><div class="say prompt"><span class="body">תכין לי תקציר על <em>[שם החברה]</em> לפני הפגישה שלי מחר.</span><button class="copy" type="button">העתקה</button></div><div class="say prompt"><span class="body">תעבור על תיבת המייל שלי, ותראה לי מה מחכה לתשובה ממני. אל תשלח כלום.</span><button class="copy" type="button">העתקה</button></div><div class="say prompt"><span class="body">כל יום חמישי ב-15:00, תכין לי רשימה של מה שהתחייבתי אליו השבוע.</span><button class="copy" type="button">העתקה</button></div></div><p class="note">לפי התיעוד הרשמי, דצמבר 2026. הפרטים עשויים להשתנות.</p>
+</section>
+
+<section id="d-fail">
+  <span class="step">מה לא עושים</span>
+  <h2>חמישה דפוסי כישלון, <span class="g">ואיך יוצאים מהם</span></h2>
+<div class="rows"><div class="row"><b>שיחה של "הכול בפנים"</b><span>משימה, שאלה לא קשורה, וחזרה. <b>נושא חדש, שיחה חדשה.</b></span></div><div class="row"><b>תיקון על תיקון</b><span>כל ניסיון שנכשל נשאר בשיחה ומבלבל. <b>אחרי שני תיקונים: שיחה חדשה, ובקשה מדויקת יותר.</b></span></div><div class="row"><b>הוראות קבועות מנופחות</b><span>הכללים החשובים הולכים לאיבוד. <b>מקצרים, והוראות לתהליך אחד עוברות לסקיל.</b></span></div><div class="row"><b>סומכים בלי לבדוק</b><span>התוצאה נראית סבירה, ויש בה מספר שגוי. <b>בודקים נתון אחד מול המקור. אי אפשר לבדוק? לא שולחים.</b></span></div><div class="row"><b>בקשה בלי גבולות</b><span>"תבדוק את כל התיקייה" קורא מאות קבצים. <b>אומרים איפה לחפש, ומה בדיוק.</b></span></div></div>
+</section>
+
+<section id="d-keep">
+  <span class="step">אחרי הקורס</span>
+  <h2>שומרים שזה <span class="g">ימשיך לעבוד</span></h2>
+  <p class="sub">מה שבניתם לא נשבר ברעש. הוא מפסיק לעבוד בשקט. פעם בחודש, חמש דקות.</p>
+<div class="card"><h3>בדיקה חודשית</h3><div class="rows"><div class="row"><b>חיבורים</b><span>החיבור מתנתק, והוא מפסיק לקרוא מהיומן או מהמייל. <b>שואלים שאלה אחת שדורשת את החיבור.</b></span></div><div class="row"><b>משימות מתוזמנות</b><span>המחשב היה כבוי או ישן, והמשימה לא רצה. <b>בודקים מתי היא רצה בפעם האחרונה.</b></span></div><div class="row"><b>מה שבאוויר</b><span>פרויקט חינמי ב-Supabase נעצר אחרי שבוע בלי שימוש. <b>פותחים את הקישור מהטלפון, וממלאים פעם אחת.</b></span></div><div class="row"><b>סקילים והוראות קבועות</b><span>המחירון או הנוסח השתנו. <b>מעדכנים במקום שנשאר, לא בשיחה.</b></span></div><div class="row"><b>עלויות והרשאות</b><span>משלמים על שירות שכבר לא בשימוש. <b>מבטלים, ומנתקים חיבור מיותר.</b></span></div></div><div class="prompt"><span class="lbl">הפרומפט</span><span class="body">תעשה איתי בדיקה חודשית של מה שבניתי:
+1. תעבור על הסקילים ועל ההוראות הקבועות, ותגיד לי מה נראה לא מעודכן.
+2. תבדוק שהחיבורים שלי עדיין עובדים, בקריאה בלבד.
+3. תראה לי אילו משימות מתוזמנות קיימות, ומתי כל אחת רצה בפעם האחרונה.
+אל תשנה ואל תשלח כלום. בסוף תן לי רשימה של מה שדורש טיפול.</span><button class="copy" type="button">העתקה</button></div></div>
+<div class="card"><h3>מה לא בונים לבד</h3><div class="rows"><div class="row"><b>תשלומים</b><span>לא בונים סליקה, ולא שומרים פרטי אשראי. מקשרים לדף תשלום מוכן של חברת סליקה.</span></div><div class="row"><b>מידע רגיש</b><span>מידע רפואי, פיננסי או מספרי זהות של לקוחות לא עולה לאוויר במערכת שבניתם לבד.</span></div><div class="row"><b>מערכת לרבים</b><span>הרבה משתמשים, ולכל אחד חשבון וסיסמה: זה כבר מוצר, וצריך מי שיבדוק אבטחה.</span></div><div class="row"><b>שליחה בלי אישור</b><span>דיווח, מסמך משפטי או הודעה ללקוחות לא נשלחים אוטומטית. טיוטה, ואתם מאשרים.</span></div></div><p class="note"><b>הכלל:</b> אם טעות שם פוגעת במישהו אחר או עולה כסף, לא בונים לבד. מתייעצים עם איש מקצוע.</p></div>
+<div class="card"><h3>כללי עבודה לאחר בניית תוצר</h3><p class="note">שלוש בקשות לזמן שאחרי הבנייה:</p><div class="prompt"><span class="lbl">הפרומפט</span><span class="body">תסביר לי מה עשית ולמה, בשפה פשוטה. מה כדאי לי לדעת כדי לבקש את זה טוב יותר בפעם הבאה?</span><button class="copy" type="button">העתקה</button></div><div class="prompt"><span class="lbl">הפרומפט</span><span class="body">יש דרך פשוטה יותר לעשות את זה ב-Claude Code? תבדוק בתיעוד הרשמי, ואל תענה מהזיכרון.</span><button class="copy" type="button">העתקה</button></div><div class="prompt"><span class="lbl">הפרומפט</span><span class="body">מה חדש ב-Claude Code בחודש האחרון, שרלוונטי למה שבניתי בתיקייה הזו? תבדוק בתיעוד הרשמי.</span><button class="copy" type="button">העתקה</button></div></div>
+</section>
+
+<section id="d-next">
+  <span class="step pr">במקום שיעורי בית</span>
+  <h2>התהליך <span class="g">הבא שלי</span></h2>
+  <p class="sub">אין שיעורי בית אחרי המפגש הזה. יוצאים עם תכנית: תהליך אחד, השכבות שהוא צריך, ומתי מתחילים.</p>
+<div class="card"><label class="f">מה חוזר אצלי<textarea data-g="nx1" style="min-height:80px" placeholder="תהליך אחד שאני עושה שוב ושוב, ועוד לא נגעתי בו"></textarea></label><h3 style="margin-top:14px">אילו שכבות הוא צריך</h3><ul class="chk"><li><label><input type="checkbox" data-k="d_n2"><span><b>הוראות קבועות:</b> יש בו משהו שנכון לכל משימה שלי</span></label></li><li><label><input type="checkbox" data-k="d_n3"><span><b>סקיל:</b> הוא חוזר, ויש לי דרך לעשות אותו</span></label></li><li><label><input type="checkbox" data-k="d_n4"><span><b>חיבור:</b> המידע נמצא במערכת אחרת</span></label></li><li><label><input type="checkbox" data-k="d_n5"><span><b>תזמון:</b> הוא חוזר בזמן קבוע</span></label></li><li><label><input type="checkbox" data-k="d_n6"><span><b>באוויר:</b> מישהו אחר צריך לפתוח אותו</span></label></li></ul><label class="f" style="margin-top:14px">מתי אני מתחיל/ה<input data-g="nx2" placeholder="יום ושעה. שעה אחת מספיקה לצעד הראשון"></label><p class="note">מתחילים תמיד מבקשה רגילה ותכנית, ועולים קומה רק כשצריך.</p></div><div class="card tint"><p><b>החוברת נשארת אצלכם.</b> כל הפרומפטים של ארבעת המפגשים מחכים כאן, ו<a href="method.html" target="_blank" style="font-weight:700;color:var(--blue)">דף השיטה</a> מוכן להדפסה.</p></div>
 </section>
 
 </div>
@@ -839,6 +936,12 @@ footer{margin-top:60px;text-align:center;color:var(--muted);font-size:15px}
     boxes=boxes.filter(function(b){return document.contains(b)});
     if(OPEN3-now>0&&OPEN3-now<2e9)setTimeout(function(){location.reload()},OPEN3-now+1500)}
   else{var l3=document.getElementById('s3lock');if(l3)l3.remove();if(!st.seen3){st.seen3=1;st.sess='3';save()}}
+  var OPEN4=Date.parse('2026-12-29T10:00:00+02:00'), open4=open3&&now>=OPEN4;
+  if(!open4){var b4=document.getElementById('s4btn'),d4=document.createElement('div');d4.innerHTML='מפגש 4<small>29.12 · ייפתח בהמשך</small>';b4.replaceWith(d4);
+    var e4=document.getElementById('s4');if(e4)e4.remove();var t4=document.querySelector('.toc[data-s="4"]');if(t4)t4.remove();
+    boxes=boxes.filter(function(b){return document.contains(b)});
+    if(OPEN4-now>0&&OPEN4-now<2e9)setTimeout(function(){location.reload()},OPEN4-now+1500)}
+  else{var l4=document.getElementById('s4lock');if(l4)l4.remove();if(!st.seen4){st.seen4=1;st.sess='4';save()}}
   function sess(n,scroll,keep){cur=String(n);
     document.querySelectorAll('.sx').forEach(function(x){x.hidden=x.id!=='s'+cur});
     document.querySelectorAll('.toc').forEach(function(x){x.hidden=x.dataset.s!==cur});
@@ -846,7 +949,7 @@ footer{margin-top:60px;text-align:center;color:var(--muted);font-size:15px}
     if(keep){st.sess=cur;save()}prog();if(scroll)document.querySelector('.sess').scrollIntoView()}
   document.querySelectorAll('.sess button').forEach(function(b){b.addEventListener('click',function(){sess(b.dataset.s,true,true)})});
   var h=location.hash.slice(1),t=h&&document.getElementById(h),hs=t&&t.closest('.sx');
-  sess(!open2?'1':hs?hs.id.slice(1):(st.sess||(open3?'3':'2')));if(t&&hs)setTimeout(function(){t.scrollIntoView()},0);
+  sess(!open2?'1':hs?hs.id.slice(1):(st.sess||(open4?'4':open3?'3':'2')));if(t&&hs)setTimeout(function(){t.scrollIntoView()},0);
   boxes.forEach(function(b){if(st['k_'+b.dataset.k])b.checked=true;
     b.addEventListener('change',function(){st['k_'+b.dataset.k]=b.checked;save();prog()})});
   prog();
@@ -859,6 +962,7 @@ footer{margin-top:60px;text-align:center;color:var(--muted);font-size:15px}
     connect:function(){return 'אני עובד/ת עם '+v('csys','שם המערכת')+', ואני רוצה שתוכל לראות ממנה '+v('cinfo','איזה מידע')+'. רק קריאה, בלי לשנות שם שום דבר.\nתגיד לי אילו דרכים יש לתת לך גישה ולמה, ואז תדריך אותי צעד-צעד. תעצור בכל שלב שדורש ממני פעולה, ותסביר לי מה אני עושה ולמה.'},
     dash:function(){var src=(st.g_dsrc||'').trim();return 'אני רוצה דשבורד בעמוד אחד, בעברית ומימין לשמאל. זו הרשימה של מה שאני רוצה לראות בו:\n'+v('hw2','הרשימה שלכם')+'\n'+(src?'את הנתונים תביא מ: '+esc(src)+'. רק קריאה, בלי לשנות שום דבר במערכת. מה שאין לו מקור: נתוני דוגמה, מסומנים כדוגמה.':'אין לי עדיין מקור נתונים. תשתמש בנתוני דוגמה, ותסמן אותם בבירור כדוגמה.')+'\nהמספרים למעלה, הגרפים באמצע, ומה שדורש טיפול למטה. ליד כל נתון תכתוב מאיפה הוא הגיע ומתי עודכן.\nלפני שאתה בונה, תשאל אותי כל מה שאתה צריך, ואז תציג לי תכנית.'}
   };
+  gen.intake=function(){return 'אני רוצה לבנות את השלב הראשון של '+v('nproc','התהליך שלכם')+'. היום אני שולחת הודעה, ומרכזת את התשובות בעצמי.\nאני רוצה דף אחד עם טופס, שנפתח וממלאים מהטלפון. בעברית, מימין לשמאל.\nזה מה שממלאים בטופס:\n'+v('nq','הרשימה שלכם')+'\nליד כפתור השליחה תכתוב למי הפרטים מגיעים, ולמה.\nכרגע זה קובץ במחשב שלי בלבד, עם פרטים מומצאים.\nלפני שאתה בונה: תשאל אותי מה חסר לך, ותציג תכנית.'};
   gen.golive=function(){return 'אני רוצה להעלות לאוויר את '+v('gpage','שם הדף')+'. רק אותו: שאר הקבצים בתיקייה הם קבצי עבודה, ולא עולים.\nמה שחשוב לי:\n• שהקבצים יישמרו במקום פרטי, שאפשר לחזור ממנו לגרסה קודמת\n• שתהיה כתובת שאפשר לשלוח ללקוח. כתובת חינמית מספיקה לי כרגע\n• <em>[אם צריך לזכור: שמה שאנשים ממלאים יישמר, ושרק אני אראה את זה]</em>\nתגיד לי אילו שירותים צריך בשביל זה, למה כל אחד, וכמה זה עולה לעסק קטן. תבדוק בדפים הרשמיים, ותגיד לי מה לא הצלחת לאשר.\nאל תתחיל לפני שאישרתי. אחר כך תדריך אותי צעד-צעד. חשבונות, סיסמאות, הרשאות ותשלומים אני עושה בעצמי: תעצור בכל שלב שדורש ממני פעולה, ותסביר לי מה אני עושה ולמה.'};
   gen.sched=function(){return 'תגדיר משימה מתוזמנת במחשב שלי, '+v('swhen','מתי: למשל כל בוקר ב-08:00')+':\n'+v('srep','מה לעשות: למשל לבדוק במייל אילו הצעות מחיר שלחתי ועוד לא קיבלו תשובה אחרי שלושה ימים, ולהכין לכל אחת טיוטת תזכורת')+'\nאת התוצאה תשמור כקובץ בתיקייה הזאת.\nאם חסר לך נתון, תכתוב שהוא חסר ואל תנחש. אל תשלח כלום לאף אחד: טיוטות בלבד.\nלפני שאתה מגדיר, תגיד לי אילו אישורים המשימה תצטרך.'};
   function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
