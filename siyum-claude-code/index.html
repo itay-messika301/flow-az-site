@@ -267,7 +267,8 @@ const EVENT = {
   time:    "19:30",
   place:   "קניון עזריאלי",
   address: "",                              // נקודת מפגש מדויקת, אם רוצים
-  sheetUrl: "https://script.google.com/macros/s/AKfycbzWkbPn3I8HLuzhKQEUGA16OHumwR30Km0ufapp2aQtdGGQDpl_Ykhx8hnRQ9l181FiAA/exec"                            // כתובת ה-Apps Script. ריק = מצב הדגמה, כלום לא נשלח
+  sheetUrl: "https://script.google.com/macros/s/AKfycbzWkbPn3I8HLuzhKQEUGA16OHumwR30Km0ufapp2aQtdGGQDpl_Ykhx8hnRQ9l181FiAA/exec",
+  expires: "2026-12-31T12:13:00+02:00"      // מהרגע הזה הדף נסגר: בלי פרטים ובלי טופס
 };
 /* ========================================= */
 
@@ -280,6 +281,17 @@ if (EVENT.date) { $("evDate").textContent = EVENT.date; }
 else { $("evDate").textContent = "יעודכן בקרוב"; $("evDate").classList.add("pending"); }
 if (!EVENT.sheetUrl) $("demoBar").hidden = false;
 
+/* תפוגה: אחרי EVENT.expires הדף מציג הודעת סגירה בלבד, והטופס לא קיים */
+const expired = () => EVENT.expires && Date.now() >= new Date(EVENT.expires).getTime();
+function closePage() {
+  document.querySelector(".lead").textContent = "ההזמנה הזו כבר לא פעילה.";
+  const main = document.querySelector("main");
+  main.hidden = true;
+  main.querySelectorAll(".value, .sub").forEach(el => { el.textContent = ""; });
+}
+if (expired()) closePage();
+else if (EVENT.expires) setTimeout(() => { if (expired()) closePage(); }, Math.min(new Date(EVENT.expires).getTime() - Date.now(), 2147483647));
+
 /* מונה תווים */
 const build = $("build");
 build.addEventListener("input", () => { $("count").textContent = build.value.length + "/140"; });
@@ -288,6 +300,7 @@ build.addEventListener("input", () => { $("count").textContent = build.value.len
 const form = $("rsvp");
 form.addEventListener("submit", async e => {
   e.preventDefault();
+  if (expired()) { closePage(); return; }
   const name = $("name").value.trim();
   const attend = form.elements.attend.value;
 
