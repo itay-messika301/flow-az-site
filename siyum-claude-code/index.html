@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>מפגש סיום · Claude Code למתחילים 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1A72C8;
+    --sky: #4FA8F5;
+    --navy: #0C2F57;
+    --bg: #F6FAFE;
+    --line: #D6E6F7;
+    --muted: #4A6585;
+    --error: #B3261E;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: "Rubik", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--navy);
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+  #confetti {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 50;
+  }
+  .demo-bar {
+    background: var(--navy); color: #fff;
+    text-align: center; font-size: 14px; padding: 8px 16px;
+  }
+  .demo-bar[hidden] { display: none; }
+
+  /* פתיחה */
+  .hero {
+    position: relative;
+    padding: 56px 20px 72px;
+    text-align: center;
+    background:
+      radial-gradient(circle at 85% 10%, rgba(79,168,245,.35), transparent 45%),
+      radial-gradient(circle at 10% 90%, rgba(26,114,200,.18), transparent 50%),
+      linear-gradient(180deg, #E6F2FD 0%, var(--bg) 100%);
+    overflow: hidden;
+  }
+  .blob {
+    position: absolute; border-radius: 50%; filter: blur(2px); opacity: .5;
+    animation: float 9s ease-in-out infinite;
+  }
+  .blob.b1 { width: 120px; height: 120px; background: var(--sky); top: -30px; left: -30px; }
+  .blob.b2 { width: 70px; height: 70px; background: var(--blue); bottom: 30px; right: -20px; animation-delay: -3s; }
+  .blob.b3 { width: 36px; height: 36px; background: var(--sky); top: 40%; left: 12%; animation-delay: -6s; }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+
+  .sticker {
+    display: inline-block;
+    background: var(--blue); color: #fff;
+    font-weight: 700; font-size: 18px;
+    padding: 8px 20px; border-radius: 12px;
+    transform: rotate(-4deg);
+    box-shadow: 0 8px 20px rgba(26,114,200,.35);
+    animation: pop .7s cubic-bezier(.2,1.6,.4,1) both;
+  }
+  @keyframes pop { from { transform: rotate(-4deg) scale(0); } to { transform: rotate(-4deg) scale(1); } }
+  h1 {
+    position: relative;
+    margin: 22px 0 10px;
+    font-size: clamp(44px, 13vw, 84px);
+    font-weight: 900; line-height: 1.05; letter-spacing: -1px;
+  }
+  .course {
+    position: relative;
+    display: inline;
+    font-size: clamp(20px, 5.6vw, 30px);
+    font-weight: 700;
+    background: linear-gradient(transparent 58%, rgba(79,168,245,.55) 58%);
+    padding: 0 6px;
+  }
+  .lead {
+    position: relative;
+    max-width: 30em; margin: 22px auto 0;
+    font-size: 18px; color: var(--muted);
+  }
+
+  /* מתי ואיפה */
+  main { max-width: 640px; margin: 0 auto; padding: 0 16px 56px; }
+  .facts {
+    display: grid; gap: 12px;
+    grid-template-columns: 1fr 1fr;
+    margin-top: -40px; position: relative;
+  }
+  .fact {
+    background: #fff; border: 1px solid var(--line); border-radius: 18px;
+    padding: 16px; box-shadow: 0 6px 18px rgba(12,47,87,.06);
+  }
+  .fact.wide { grid-column: 1 / -1; }
+  .fact .label { font-size: 14px; font-weight: 500; color: var(--blue); }
+  .fact .value { font-size: 20px; font-weight: 700; margin-top: 2px; }
+  .fact .value.pending { color: var(--muted); font-weight: 500; }
+  .fact .sub { font-size: 15px; color: var(--muted); }
+
+  /* טופס */
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 22px;
+    padding: 24px 20px; margin-top: 24px;
+    box-shadow: 0 10px 30px rgba(12,47,87,.08);
+  }
+  h2 { margin: 0 0 4px; font-size: 26px; font-weight: 900; }
+  h2 mark { background: linear-gradient(transparent 58%, rgba(79,168,245,.55) 58%); color: inherit; padding: 0 4px; }
+  .card > p.hint { margin: 0 0 20px; color: var(--muted); }
+  .field { margin-bottom: 20px; }
+  label.title, legend {
+    display: block; font-weight: 700; font-size: 17px; margin-bottom: 8px; padding: 0;
+  }
+  fieldset { border: 0; padding: 0; margin: 0 0 20px; min-width: 0; }
+  input[type="text"], textarea {
+    width: 100%; font: inherit; font-size: 17px; color: var(--navy);
+    background: var(--bg); border: 2px solid var(--line); border-radius: 14px;
+    padding: 13px 14px; min-height: 52px;
+  }
+  textarea { resize: vertical; min-height: 84px; }
+  input[type="text"]:focus, textarea:focus { outline: none; border-color: var(--blue); background: #fff; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .choice { position: relative; }
+  .choice input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .choice span {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    min-height: 60px; padding: 10px;
+    border: 2px solid var(--line); border-radius: 14px; background: var(--bg);
+    font-weight: 700; font-size: 17px;
+    transition: transform .12s, background .12s, border-color .12s;
+  }
+  .choice input:checked + span { background: var(--blue); border-color: var(--blue); color: #fff; transform: scale(1.02); }
+  .choice input:focus-visible + span { outline: 3px solid var(--sky); outline-offset: 2px; }
+  .row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--muted); margin-top: 6px; }
+  .err { color: var(--error); font-size: 15px; font-weight: 500; margin-top: 6px; }
+  .err:empty { display: none; }
+  .invalid input[type="text"], .invalid .choice span { border-color: var(--error); }
+
+  .privacy {
+    background: #EAF4FE; border-radius: 14px; border-inline-start: 5px solid var(--blue);
+    padding: 14px 16px; font-size: 16px; margin-bottom: 14px;
+  }
+  .privacy strong { display: block; margin-bottom: 2px; }
+  button.send {
+    width: 100%; min-height: 58px; border: 0; border-radius: 16px;
+    background: linear-gradient(135deg, var(--blue), var(--sky));
+    color: #fff; font: inherit; font-size: 20px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 10px 24px rgba(26,114,200,.35);
+    transition: transform .12s;
+  }
+  button.send:active { transform: scale(.98); }
+  button.send:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+  button.send[disabled] { opacity: .6; cursor: default; }
+
+  /* תודה */
+  .thanks { text-align: center; padding: 40px 20px; }
+  .thanks .big { font-size: 56px; line-height: 1; }
+  .thanks h2 { font-size: 30px; margin-top: 12px; }
+  .thanks p { color: var(--muted); font-size: 18px; margin: 8px 0 0; }
+  .thanks button {
+    margin-top: 22px; background: none; border: 0; font: inherit; font-size: 16px;
+    color: var(--blue); text-decoration: underline; cursor: pointer; min-height: 44px;
+  }
+  [hidden] { display: none !important; }
+  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 0 16px 32px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blob, .sticker { animation: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="demo-bar" id="demoBar" hidden>מצב הדגמה: הטופס עדיין לא מחובר לגיליון, ושום פרט לא נשלח.</div>
+
+<header class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <span class="sticker">סיימנו! 🎉</span>
+  <h1>מפגש סיום</h1>
+  <span class="course" id="courseName"></span>
+  <p class="lead">התחלנו עם מסך ריק, ומסיימים עם דברים שעובדים. בואו לחגוג, להראות מה בניתם ולהיפרד כמו שצריך.</p>
+</header>
+
+<main>
+  <section class="facts" aria-label="מתי ואיפה">
+    <div class="fact">
+      <div class="label">תאריך</div>
+      <div class="value" id="evDate"></div>
+    </div>
+    <div class="fact">
+      <div class="label">שעה</div>
+      <div class="value" id="evTime"></div>
+    </div>
+    <div class="fact wide">
+      <div class="label">איפה</div>
+      <div class="value" id="evPlace"></div>
+      <div class="sub" id="evAddress"></div>
+    </div>
+  </section>
+
+  <section class="card" id="formCard">
+    <h2>מגיעים? <mark>ספרו לי</mark></h2>
+    <p class="hint">לוקח חצי דקה.</p>
+
+    <form id="rsvp" novalidate>
+      <div class="field" id="fName">
+        <label class="title" for="name">שם פרטי</label>
+        <input type="text" id="name" name="name" autocomplete="given-name" maxlength="40" required aria-describedby="nameErr">
+        <div class="err" id="nameErr" role="alert"></div>
+      </div>
+
+      <fieldset id="fAttend" aria-describedby="attendErr">
+        <legend>אני…</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="attend" value="מגיע/ה" required><span>מגיע/ה 🙌</span></label>
+          <label class="choice"><input type="radio" name="attend" value="לא מגיע/ה"><span>לא מגיע/ה</span></label>
+        </div>
+        <div class="err" id="attendErr" role="alert"></div>
+      </fieldset>
+
+      <div class="field">
+        <label class="title" for="build">משפט אחד: מה אבנה אחרי הקורס?</label>
+        <textarea id="build" name="build" maxlength="140" rows="2" placeholder="למשל: בוט שעונה ללקוחות שלי בוואטסאפ" aria-describedby="buildHint"></textarea>
+        <div class="row"><span id="buildHint">לא חובה, אבל אני סקרנית.</span><span id="count" aria-live="polite">0/140</span></div>
+      </div>
+
+      <div class="privacy">
+        <strong>למי הפרטים מגיעים, ולמה?</strong>
+        הפרטים מגיעים למור נסים בלבד, ונשמרים בגיליון גוגל פרטי שלה. המטרה: לדעת כמה מגיעים ולהכין את המפגש. הם לא משמשים לדיוור ולא מועברים לאף אחד אחר.
+      </div>
+      <button type="submit" class="send" id="sendBtn">שליחה</button>
+      <div class="err" id="sendErr" role="alert"></div>
+    </form>
+  </section>
+
+  <section class="card thanks" id="thanks" hidden tabindex="-1" aria-live="polite">
+    <div class="big" id="thanksIcon"></div>
+    <h2 id="thanksTitle"></h2>
+    <p id="thanksText"></p>
+    <button type="button" id="again">טעיתי, רוצה לתקן</button>
+  </section>
+</main>
+
+<footer>מור נסים · Flow</footer>
+
+<script>
+/* ===== כל הפרטים שמחליפים נמצאים כאן ===== */
+const EVENT = {
+  course:  "Claude Code למתחילים 2026",
+  date:    "",                              // ריק = "יעודכן בקרוב". למשל: "יום שלישי, 12.1.2027"
+  time:    "19:30",
+  place:   "מתחם Flow",                     // מומצא
+  address: "רחוב הדוגמה 1, תל אביב",        // מומצא
+  sheetUrl: ""                              // כתובת ה-Apps Script. ריק = מצב הדגמה, כלום לא נשלח
+};
+/* ========================================= */
+
+const $ = id => document.getElementById(id);
+$("courseName").textContent = EVENT.course;
+$("evTime").textContent = EVENT.time;
+$("evPlace").textContent = EVENT.place;
+$("evAddress").textContent = EVENT.address;
+if (EVENT.date) { $("evDate").textContent = EVENT.date; }
+else { $("evDate").textContent = "יעודכן בקרוב"; $("evDate").classList.add("pending"); }
+if (!EVENT.sheetUrl) $("demoBar").hidden = false;
+
+/* מונה תווים */
+const build = $("build");
+build.addEventListener("input", () => { $("count").textContent = build.value.length + "/140"; });
+
+/* שליחה */
+const form = $("rsvp");
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = $("name").value.trim();
+  const attend = form.elements.attend.value;
+
+  $("nameErr").textContent = name ? "" : "חסר שם פרטי.";
+  $("attendErr").textContent = attend ? "" : "צריך לבחור: מגיע/ה או לא מגיע/ה.";
+  $("fName").classList.toggle("invalid", !name);
+  $("fAttend").classList.toggle("invalid", !attend);
+  if (!name) { $("name").focus(); return; }
+  if (!attend) { form.elements.attend[0].focus(); return; }
+
+  const btn = $("sendBtn");
+  btn.disabled = true; btn.textContent = "שולח…"; $("sendErr").textContent = "";
+  try {
+    if (EVENT.sheetUrl) {
+      await fetch(EVENT.sheetUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ name, attend, build: build.value.trim() })
+      });
+    }
+    showThanks(name, attend === "מגיע/ה");
+  } catch (err) {
+    $("sendErr").textContent = "השליחה לא הצליחה. בדקו את החיבור לאינטרנט ונסו שוב.";
+  } finally {
+    btn.disabled = false; btn.textContent = "שליחה";
+  }
+});
+
+function showThanks(name, coming) {
+  $("thanksIcon").textContent = coming ? "🎉" : "💙";
+  $("thanksTitle").textContent = coming ? `מעולה ${name}, נתראה שם!` : `תודה שעדכנת, ${name}`;
+  $("thanksText").textContent = coming
+    ? "רשמתי אותך. את התאריך המדויק אשלח בקבוצה."
+    : "נתגעגע. אם משהו משתנה, אפשר למלא שוב.";
+  $("formCard").hidden = true;
+  $("thanks").hidden = false;
+  $("thanks").focus();
+  $("thanks").scrollIntoView({ behavior: "smooth", block: "center" });
+  if (coming) confetti(140);
+}
+$("again").addEventListener("click", () => {
+  $("thanks").hidden = true; $("formCard").hidden = false; $("name").focus();
+});
+
+/* קונפטי בצבעי Flow */
+const cv = $("confetti"), ctx = cv.getContext("2d");
+let bits = [], running = false;
+function size() { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }
+addEventListener("resize", size); size();
+function confetti(n) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const colors = ["#1A72C8", "#4FA8F5", "#0C2F57", "#BFE0FB", "#FFFFFF"];
+  for (let i = 0; i < n; i++) bits.push({
+    x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * .4,
+    w: (6 + Math.random() * 8) * devicePixelRatio, h: (4 + Math.random() * 6) * devicePixelRatio,
+    vx: (Math.random() - .5) * 3 * devicePixelRatio, vy: (2 + Math.random() * 4) * devicePixelRatio,
+    r: Math.random() * 6.28, vr: (Math.random() - .5) * .3,
+    c: colors[i % colors.length]
+  });
+  if (!running) { running = true; requestAnimationFrame(tick); }
+}
+function tick() {
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  bits = bits.filter(b => b.y < cv.height + 30);
+  for (const b of bits) {
+    b.x += b.vx; b.y += b.vy; b.r += b.vr; b.vy += .03 * devicePixelRatio;
+    ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.r);
+    ctx.fillStyle = b.c; ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); ctx.restore();
+  }
+  if (bits.length) requestAnimationFrame(tick); else running = false;
+}
+addEventListener("load", () => confetti(90));
+</script>
+</body>
+</html>
