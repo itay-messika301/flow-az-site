@@ -263,10 +263,10 @@
 /* ===== כל הפרטים שמחליפים נמצאים כאן ===== */
 const EVENT = {
   course:  "Claude Code למתחילים 2026",
-  date:    "",                              // ריק = "יעודכן בקרוב". למשל: "יום שלישי, 12.1.2027"
+  date:    "יום שלישי, 29.12.2026",
   time:    "19:30",
-  place:   "מתחם Flow",                     // מומצא
-  address: "רחוב הדוגמה 1, תל אביב",        // מומצא
+  place:   "קניון עזריאלי",
+  address: "",                              // נקודת מפגש מדויקת, אם רוצים
   sheetUrl: "https://script.google.com/macros/s/AKfycbzWkbPn3I8HLuzhKQEUGA16OHumwR30Km0ufapp2aQtdGGQDpl_Ykhx8hnRQ9l181FiAA/exec"                            // כתובת ה-Apps Script. ריק = מצב הדגמה, כלום לא נשלח
 };
 /* ========================================= */
@@ -321,7 +321,7 @@ function showThanks(name, coming) {
   $("thanksIcon").textContent = coming ? "🎉" : "💙";
   $("thanksTitle").textContent = coming ? `מעולה ${name}, נתראה שם!` : `תודה שעדכנת, ${name}`;
   $("thanksText").textContent = coming
-    ? "רשמתי אותך. את התאריך המדויק אשלח בקבוצה."
+    ? `רשמתי אותך. נתראה ב-${EVENT.time}, ${EVENT.place}.`
     : "נתגעגע. אם משהו משתנה, אפשר למלא שוב.";
   $("formCard").hidden = true;
   $("thanks").hidden = false;
