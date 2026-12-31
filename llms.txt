@@ -23,7 +23,7 @@ Flow מציע מדריכים חינמיים ומעשיים בעברית על AI 
 ## Learning
 
 - [קורסים אונליין](https://flow-az.com/online-courses): Online courses by Mor Nissim
-- [Claude Code למתחילים](https://flow-az.com/claude-code): Live Claude Code course for beginners
+- [Claude Code למתחילים · סדנה מוקלטת](https://flow-az.com/claude-code): Recorded Claude Code workshop for beginners: 4 recorded sessions and a full workbook, in Hebrew
 - [Claude Code למתקדמים · קורס לייב](https://flow-az.com/claude-code-advanced/): Live advanced Claude Code course for non-programmers, 3 Zoom sessions in January-February 2027, in Hebrew
 - [הרצאות וסדנאות](https://flow-az.com/lectures): Lectures and workshops for organizations
 
